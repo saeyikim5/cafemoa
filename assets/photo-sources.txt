@@ -1,9 +1,9 @@
 카페모아(cafemoa) — 카페 사진 출처 메모
 ==============================================
 
-과제용으로 카페 37곳의 공개된 매장 사진을 내려받아 카드·상세 대표 사진으로 사용했습니다.
+과제용으로 카페 34곳의 공개된 매장 사진을 내려받아 카드·상세 대표 사진으로 사용했습니다.
 아래는 2026년 12월 11일 기준으로 확인한 장소·사진 주소입니다.
-직접 방문해 찍은 사진(assets/visit-01~10.jpg)은 이 목록에 없습니다.
+직접 방문해 찍은 사진 27장(assets/visit-01~27.jpg)은 이 목록에 없습니다.
 
 · cafe-12.jpg  어반플랜트 합정
     장소: 어반플랜트 합정 (서울 마포구 독막로6길 35)
@@ -38,9 +38,6 @@
 · cafe-05.jpg  나무사이로 내자
     장소: 나무사이로 (서울 종로구 사직로8길 21)
     사진: http://t1.kakaocdn.net/mystore/EFBAC7475A3440508727B606E715863C
-· cafe-11.jpg  눕카페 & 피자펍
-    장소: NOOP PIZZA (서울 용산구 신흥로26길 20)
-    사진: http://t1.kakaocdn.net/mystore/5A400D9EE15242C1824E77D866F2AE23
 · cafe-16.jpg  마일스톤 커피 한남점
     장소: 마일스톤 커피 한남 (서울 용산구 한남대로27가길 26)
     사진: http://t1.kakaocdn.net/local/kakaomapPhoto/review/897feab8e55a147995800e16fa8f993a4831e9f0
@@ -74,18 +71,12 @@
 · cafe-33.jpg  보사노바 커피로스터스 강릉점
     장소: 보사노바 커피로스터스 강릉점 (강원특별자치도 강릉시 창해로14번길 28)
     사진: http://t1.kakaocdn.net/local/kakaomapPhoto/review/db54ac6c5c7b06d47dfa8bda8028a1078030e76d
-· cafe-35.jpg  카페감자밭
-    장소: 카페감자밭 본점 (강원특별자치도 춘천시 신북읍 신샘밭로 674)
-    사진: http://t1.kakaocdn.net/mystore/F1C80D6DB2BD4DA1A9CFD84CD8B20724
 · cafe-30.jpg  고은당
     장소: 고은당 (충북 청주시 상당구 문의면 남계2길 35-11)
     사진: http://t1.kakaocdn.net/local/kakaomapPhoto/review/81b53f1c9b6290484a2f03c18156a06a8005f9b1
 · cafe-32.jpg  온더기와
     장소: 온더기와 (충남 공주시 반포면 밀목재길 27-14)
     사진: http://t1.kakaocdn.net/local/kakaomapPhoto/review/14bd027a076eea40046b1c649aeb62a857e0983b
-· cafe-36.jpg  전망
-    장소: 전망 (전북특별자치도 전주시 완산구 한지길 89)
-    사진: http://t1.kakaocdn.net/local/kakaomapPhoto/review/f500ecfe5d02b5b29cd937f125f12713f1ac5545
 · cafe-37.jpg  목련을 부탁해
     장소: 목련을부탁해 (전북특별자치도 전주시 완산구 전주객사3길 46-35)
     사진: http://t1.kakaocdn.net/local/kakaomapPhoto/review/290450313bc924df494c37f760da343081b59f9f
@@ -118,10 +109,11 @@
     사진: http://t1.kakaocdn.net/mystore/EEFB3B975F924FC7B059C95431C4CA5C
 
 
-메뉴 사진 (16장)
+메뉴 사진 (7장)
 ==============================================
 카페 상세의 메뉴 사진으로 쓰는 공용 사진입니다. 위키미디어 공용(Wikimedia Commons)의
 자유 이용 라이선스 사진을 내려받아 640×640 JPEG로 줄였습니다. (2026년 12월 11일 확인)
+메뉴 이름이 여러 가지라 사진 7장을 돌려 씁니다: 커피 · 라떼 · 말차 · 에이드 · 크루아상 · 케이크 · 파르페.
 아래 파일명 · 라이선스 · 촬영자 · 원본 주소를 함께 적었습니다. 재배포 시 같은 라이선스가 적용됩니다.
 
 · menu-americano.jpg  아메리카노
@@ -140,51 +132,15 @@
     라이선스: CC BY-SA 2.0 · 촬영자: dana robinson from los angeles, ca, usa
     원본: https://commons.wikimedia.org/wiki/File:Basil_lemonade_(3609257528).jpg
     파일: 위키미디어 공용 · Basil lemonade (3609257528).jpg
-· menu-tea.jpg  홍차
-    라이선스: CC BY-SA 3.0 · 촬영자: File:Nice_Cup_of_Tea.jpg: Vanderdecken File:Darjeeling-tea-first-flush-in-cup.jpg: David J. Fred derivative work: Ian Smith
-    원본: https://commons.wikimedia.org/wiki/File:Nice_Cup_of_Black_Tea.jpg
-    파일: 위키미디어 공용 · Nice Cup of Black Tea.jpg
 · menu-croissant.jpg  크루아상
     라이선스: CC BY-SA 4.0 · 촬영자: DromoTetteh
     원본: https://commons.wikimedia.org/wiki/File:PLAIN_CROISSANT.jpg
     파일: 위키미디어 공용 · PLAIN CROISSANT.jpg
-· menu-saltbread.jpg  소금빵·롤빵
-    라이선스: Public domain · 촬영자: Daniel Sone (Photographer)
-    원본: https://commons.wikimedia.org/wiki/File:Basket_of_rolls.jpg
-    파일: 위키미디어 공용 · Basket of rolls.jpg
 · menu-cake.jpg  케이크
     라이선스: CC0 · 촬영자: Andy Li
     원본: https://commons.wikimedia.org/wiki/File:Strawberry_cream_cake_-_Rawlab_2025-08-31.jpg
     파일: 위키미디어 공용 · Strawberry cream cake - Rawlab 2025-08-31.jpg
-· menu-cheesecake.jpg  치즈케이크
-    라이선스: CC0 · 촬영자: Andy Li
-    원본: https://commons.wikimedia.org/wiki/File:Chestnut_Basque_Cheesecake_-_MOGUMOGU_2024-11-02.jpg
-    파일: 위키미디어 공용 · Chestnut Basque Cheesecake - MOGUMOGU 2024-11-02.jpg
 · menu-parfait.jpg  파르페·아이스크림
     라이선스: CC BY 2.0 · 촬영자: jonsson from Göteborg, Sweden
     원본: https://commons.wikimedia.org/wiki/File:Ice_cream_(9050893671).jpg
     파일: 위키미디어 공용 · Ice cream (9050893671).jpg
-· menu-pudding.jpg  푸딩
-    라이선스: CC BY-SA 4.0 · 촬영자: Donvikro
-    원본: https://commons.wikimedia.org/wiki/File:Cr%C3%A8me_Caramel_(Caramel_Custard).jpg
-    파일: 위키미디어 공용 · Crème Caramel (Caramel Custard).jpg
-· menu-cookie.jpg  쿠키·휘낭시에
-    라이선스: CC BY-SA 4.0 · 촬영자: Hannah Clover
-    원본: https://commons.wikimedia.org/wiki/File:Seven_maple_leaf_cookies_on_a_plate.jpg
-    파일: 위키미디어 공용 · Seven maple leaf cookies on a plate.jpg
-· menu-bingsu.jpg  빙수
-    라이선스: CC BY-SA 2.0 kr · 촬영자: 국립국어원
-    원본: https://commons.wikimedia.org/wiki/File:Patbingsu.jpg
-    파일: 위키미디어 공용 · Patbingsu.jpg
-· menu-brunch.jpg  브런치
-    라이선스: CC BY-SA 4.0 · 촬영자: Sannidhishetty
-    원본: https://commons.wikimedia.org/wiki/File:Avocado_%26_Scrambled_Egg_Toast_Duo.jpg
-    파일: 위키미디어 공용 · Avocado & Scrambled Egg Toast Duo.jpg
-· menu-milktea.jpg  밀크티
-    라이선스: CC BY-SA 4.0 · 촬영자: Gaurav Dhwaj Khadka
-    원본: https://commons.wikimedia.org/wiki/File:Cup_of_Milk_Tea.jpg
-    파일: 위키미디어 공용 · Cup of Milk Tea.jpg
-· menu-smoothie.jpg  스무디
-    라이선스: CC BY 2.0 · 촬영자: woodleywonderworks
-    원본: https://commons.wikimedia.org/wiki/File:Glass_of_strawberry_smoothie_(6828826294).jpg
-    파일: 위키미디어 공용 · Glass of strawberry smoothie (6828826294).jpg

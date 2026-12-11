@@ -38,6 +38,11 @@ VAL_BINS = 8
 # 대표 사진 외에 같은 카페의 사진이 더 있으면 함께 넣는다 (커뮤니티 '내 피드' 사진)
 EXTRA_PHOTOS = {
     "미뉴브": ["assets/visit-06.jpg"],
+    "테르소": ["assets/visit-12.jpg", "assets/visit-13.jpg"],
+    "더 티 캐디": ["assets/visit-15.jpg", "assets/visit-16.jpg", "assets/visit-17.jpg", "assets/visit-18.jpg"],
+    "어스17": ["assets/visit-19.jpg", "assets/visit-20.jpg", "assets/visit-21.jpg"],
+    "샤르망": ["assets/visit-22.jpg", "assets/visit-23.jpg", "assets/visit-24.jpg"],
+    "로크하우스": ["assets/visit-25.jpg", "assets/visit-26.jpg"],
 }
 
 
@@ -170,7 +175,7 @@ def main():
         f"    {cid}: [{', '.join(json.dumps(s, separators=(',', ':')) for s in v)}],"
         for cid, v in sigs.items()
     )
-    js = ("// 사진으로 카페 찾기 — 대표 사진 특징 벡터 (tools/build-img-sigs.py 로 생성)\n"
+    js = ("// 사진으로 카페 찾기 — 대표 사진·방문 사진 특징 벡터 (tools/build-img-sigs.py 로 생성)\n"
           "// g: 8×8 RGB 평균 그리드 · h: 색조 24칸 · s: 채도 8칸 · v: 명도 8칸\n"
           "  var CAFE_IMG_SIGS = {\n" + out + "\n  };\n")
     (ROOT / "img-sigs.js").write_text(js, encoding="utf-8")
