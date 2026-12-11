@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>카페모아 cafemoa — 취향으로 고르는 카페 큐레이션</title>
+<meta name="description" content="감성샷부터 카공, 조용한 휴식까지. 목적과 분위기, 예산으로 카페를 골라 주는 카페 큐레이션 서비스 카페모아(cafemoa).">
+<meta name="theme-color" content="#FFF8FA">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23E86A92'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='34' fill='%23FFF8FA' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============================================================
+     카페모아 (cafemoa) — 홈페이지와 제작 기말 과제
+     구조: 상단 GNB(홈·카페 찾기·커뮤니티·마이페이지) / 4개 뷰
+           / 공用 모달 / 토스트
+     ============================================================ -->
+
+<a class="skip" href="#main">본문으로 바로가기</a>
+
+<!-- ======================= 상단 GNB ======================= -->
+<header class="gnb">
+  <div class="gnb__inner">
+    <button class="brand" type="button" data-view="home" aria-label="카페모아 홈으로 이동">
+      <svg class="brand__mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true" focusable="false">
+        <circle cx="16" cy="16" r="15" fill="#FDECF1"/>
+        <circle cx="16" cy="16" r="14.2" fill="none" stroke="#F5D8E2" stroke-width="1"/>
+        <path d="M9.6 13.9h11v4.9a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z" fill="#FFFDFE" stroke="#E86A92" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M20.6 15.3h1.5a2.5 2.5 0 0 1 0 5h-1.5" fill="none" stroke="#E86A92" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M12.5 10.8c-.8-1 .8-1.6 0-2.6M16 10.8c-.8-1 .8-1.6 0-2.6M19.5 10.8c-.8-1 .8-1.6 0-2.6" fill="none" stroke="#E86A92" stroke-width="1.4" stroke-linecap="round"/>
+        <path d="M11.7 26.4h8.6" fill="none" stroke="#E86A92" stroke-width="1.4" stroke-linecap="round" opacity=".6"/>
+      </svg>
+      <span class="brand__text">
+        <span class="brand__word">CAFEMOA</span>
+        <span class="brand__kr">카페모아</span>
+      </span>
+    </button>
+
+    <nav class="gnb__nav" aria-label="주요 메뉴">
+      <button class="gnb__link is-active" type="button" data-view="home" aria-current="page">홈</button>
+      <button class="gnb__link" type="button" data-view="find">카페 찾기</button>
+      <button class="gnb__link" type="button" data-view="community">커뮤니티</button>
+      <button class="gnb__link" type="button" data-view="mypage">마이페이지</button>
+    </nav>
+
+    <button class="gnb__account" id="accountBtn" type="button">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20.2c.9-3.6 3.8-5.6 7.2-5.6s6.3 2 7.2 5.6"/></svg>
+      <span id="accountLabel">로그인</span>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ============================================================
+       뷰 1. 홈 — 사이트 소개 · 취향 알고리즘 · 인기 랭킹 · 이용 안내
+       ============================================================ -->
+  <section class="view is-active" id="view-home" data-view-panel="home">
+
+    <!-- ---------- 1) 히어로 ---------- -->
+    <div class="hero">
+      <div class="hero__inner">
+        <div class="hero__copy">
+          <p class="eyebrow">
+              <svg class="ico ico--tiny" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20.4 4.6 13a4.7 4.7 0 0 1 6.6-6.7l.8.8.8-.8A4.7 4.7 0 1 1 19.4 13Z"/></svg>
+              카페 큐레이션 · 전국 8개 권역 46곳
+            </p>
+          <h1 class="hero__title">취향으로 고르는<br><span class="hero__title-accent">오늘의 카페</span></h1>
+          <p class="hero__lede">
+            감성 사진부터 몰입 카공, 조용한 휴식, 디저트까지.<br>
+            목적과 분위기, 함께 가는 사람을 고르면 지금 갈 만한 카페 세 곳을 골라 드립니다.
+          </p>
+          <dl class="hero__stats">
+            <div class="hero__stat"><dt>등록 카페</dt><dd id="statCafes">46곳</dd></div>
+            <div class="hero__stat"><dt>모인 리뷰</dt><dd id="statReviews">93개</dd></div>
+            <div class="hero__stat"><dt>커뮤니티 글</dt><dd id="statPosts">10개</dd></div>
+          </dl>
+        </div>
+
+        <!-- 커뮤니티 사진 피드에서 매번 랜덤으로 골라 자동으로 넘어가는 슬라이드 -->
+        <figure class="hero__figure">
+          <div class="hero__photo hero__slides" id="heroSlides" role="group" aria-roledescription="carousel" aria-label="커뮤니티 카페 사진 모음">
+            <div class="hero__track" id="heroTrack">
+              <div class="hero__slide">
+                <img src="assets/hero.jpg" alt="딸기 케이크와 핑크 라떼가 놓인 카페 테이블" width="900" height="1125" decoding="async">
+              </div>
+            </div>
+            <div class="hero__dots" id="heroDots" role="group" aria-label="사진 선택"></div>
+          </div>
+        </figure>
+      </div>
+
+      <div class="ribbon">
+        <span class="ribbon__item">명동 · 연남 · 송도 · 행궁동 · 안목 · 전주 · 광안리 · 애월</span>
+        <span class="ribbon__item">전국 8개 권역 46곳의 큐레이션 카페</span>
+        <span class="ribbon__item">리뷰와 평점으로 검증한 곳</span>
+      </div>
+    </div>
+
+    <!-- ---------- 2) 취향 알고리즘 추천 (검색 필터와 다른 영역) ---------- -->
+    <section class="band" id="taste" aria-labelledby="tasteTitle">
+      <div class="band__inner">
+        <header class="sec-head sec-head--row sec-head--taste">
+          <span class="sec-head__num">01</span>
+          <div class="sec-head__text">
+            <p class="badge"><svg class="ico ico--tiny" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.4 13.5 9l5.6 1.5L13.5 12 12 17.6 10.5 12 4.9 10.5 10.5 9Z"/><path d="M18.4 15.6 19 18l2.4.6-2.4.6-.6 2.4-.6-2.4-2.4-.6 2.4-.6Z"/></svg>취향 알고리즘 추천 · AI 큐레이션</p>
+            <h2 class="sec-head__title" id="tasteTitle">세 가지 질문으로 고르는 오늘의 카페</h2>
+            <p class="sec-head__desc">조건을 좁히는 검색이 아닙니다. 오늘의 목적과 원하는 분위기, 함께 가는 사람을 고르면 가중치 알고리즘이 맞춤 카페 TOP 3를 일치율과 추천 이유로 제안합니다.</p>
+          </div>
+          <button class="link link--arrow" type="button" data-view="find">조건으로 직접 찾기</button>
+        </header>
+
+        <div class="taste">
+          <div class="taste__form" id="tasteForm">
+            <div class="taste__group" role="group" aria-labelledby="recPurposeLabel">
+              <p class="taste__label" id="recPurposeLabel"><span class="taste__step">Q1</span>오늘의 방문 목적</p>
+              <div class="chips" id="recPurpose"></div>
+            </div>
+
+            <div class="taste__group" role="group" aria-labelledby="recMoodLabel">
+              <p class="taste__label" id="recMoodLabel"><span class="taste__step">Q2</span>원하는 분위기 <span class="taste__hint">선택</span></p>
+              <div class="chips" id="recMood"></div>
+            </div>
+
+            <div class="taste__group" role="group" aria-labelledby="recCompanionLabel">
+              <p class="taste__label" id="recCompanionLabel"><span class="taste__step">Q3</span>함께 가는 사람 <span class="taste__hint">선택</span></p>
+              <div class="chips" id="recCompanion"></div>
+            </div>
+
+            <div class="taste__foot">
+              <p class="taste__note">목적만 골라도 추천이 시작됩니다. 별점과 리뷰 수가 가산점으로 반영됩니다.</p>
+              <button class="link" type="reset" id="recReset">선택 초기화</button>
+            </div>
+          </div>
+
+          <div class="taste__result">
+            <div class="taste__empty" id="recEmpty">
+              <p class="taste__empty-title">목적을 하나 골라 보세요</p>
+              <p class="taste__empty-desc">고르는 즉시 후보 세 곳과 추천 이유가 나타납니다.<br>분위기와 함께 가는 사람은 원하면 더하면 됩니다.</p>
+              <ol class="taste__steps">
+                <li><span class="taste__steps-num">01</span><b>목적</b><em>무엇을 하러 가나요</em></li>
+                <li><span class="taste__steps-num">02</span><b>분위기</b><em>어떤 공간이 좋나요</em></li>
+                <li><span class="taste__steps-num">03</span><b>동행</b><em>누구와 함께 가나요</em></li>
+              </ol>
+              <p class="taste__formula">목적 40 · 분위기 30 · 동행 20 · 평점 가산 10 → 100% 환산</p>
+            </div>
+            <div id="recResultBox" hidden>
+              <div class="rec-summary" id="recSummary"></div>
+              <div class="rec-cards" id="recCards"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ---------- 3) 인기 랭킹 ---------- -->
+    <section class="band band--tint" id="ranking" aria-labelledby="rankingTitle">
+      <div class="band__inner">
+        <header class="sec-head sec-head--row">
+          <span class="sec-head__num">02</span>
+          <div class="sec-head__text">
+            <h2 class="sec-head__title" id="rankingTitle">지금 인기 있는 카페</h2>
+            <p class="sec-head__desc">평점과 리뷰, 즐겨찾기를 합산한 인기 점수 순위입니다. 리뷰를 남기면 순위가 바로 바뀝니다.</p>
+          </div>
+          <div class="segment" role="group" aria-label="집계 기준">
+            <button class="segment__btn" type="button" data-ranking="weekly">이번 주</button>
+            <button class="segment__btn is-active" type="button" data-ranking="live">실시간</button>
+          </div>
+        </header>
+
+        <ol class="rank" id="rankingList"></ol>
+        <p class="fineprint" id="rankingMeta"></p>
+      </div>
+    </section>
+
+    <!-- ---------- 4) 이용 안내 ---------- -->
+    <section class="band" id="guide" aria-labelledby="guideTitle">
+      <div class="band__inner">
+        <header class="sec-head">
+          <span class="sec-head__num">03</span>
+          <div class="sec-head__text">
+            <h2 class="sec-head__title" id="guideTitle">카페모아 이용 안내</h2>
+            <p class="sec-head__desc">찾고, 고르고, 다녀온 뒤 기록을 남기는 곳. 세 가지만 기억하면 됩니다.</p>
+          </div>
+        </header>
+
+        <div class="guide">
+          <article class="guide__item">
+            <span class="guide__num">01</span>
+            <h3 class="guide__title">목적별 큐레이션</h3>
+            <p class="guide__text">감성 사진, 몰입 카공, 조용한 휴식, 디저트 — 네 가지 목적별로 검증된 카페를 모았습니다. 정확한 조건으로 찾을 때는 카페 찾기에서 전국 권역 → 세부 지역, 가격대, 분위기로 좁힙니다.</p>
+          </article>
+          <article class="guide__item">
+            <span class="guide__num">02</span>
+            <h3 class="guide__title">가중치 알고리즘</h3>
+            <p class="guide__text">목적 40점, 분위기 30점, 함께 가는 사람 20점에 평점·리뷰 가산점 10점. 고른 조건의 만점을 100%로 환산해 추천 순위를 정합니다.</p>
+          </article>
+          <article class="guide__item">
+            <span class="guide__num">03</span>
+            <h3 class="guide__title">리뷰와 커뮤니티</h3>
+            <p class="guide__text">직접 다녀온 리뷰가 평점과 순위를 바꿉니다. 같은 목적의 카페 이야기는 커뮤니티에서 나눠 보세요.</p>
+          </article>
+        </div>
+
+        <div class="cta">
+          <div class="cta__text">
+            <p class="cta__title">오늘 갈 카페, 아직 정하지 못했다면</p>
+            <p class="cta__desc">권역과 세부 지역, 가격대, 분위기로 전국 46곳을 좁혀 보세요.</p>
+          </div>
+          <button class="btn btn--solid" type="button" data-view="find">카페 찾기</button>
+        </div>
+      </div>
+    </section>
+  </section>
+
+  <!-- ============================================================
+       뷰 2. 카페 찾기
+       ============================================================ -->
+  <section class="view" id="view-find" data-view-panel="find" hidden>
+    <div class="page">
+      <header class="page-head page-head--row">
+        <div>
+          <p class="eyebrow">조건 검색 · Filter</p>
+          <h1 class="page-head__title">카페 찾기</h1>
+          <p class="page-head__desc">권역을 고르면 세부 지역이 나타납니다. 지역·가격대·분위기를 조합하거나, 사람들이 남긴 #해시태그로 찾아보세요. 카드를 누르면 리뷰와 상세 정보가 열립니다. 목록과 지도 중 편한 보기로 전국 46곳을 볼 수 있어요.</p>
+        </div>
+        <button class="link link--arrow" type="button" data-view="home" data-scroll="taste">취향으로 추천받기</button>
+      </header>
+
+      <div class="searchbar">
+        <svg class="ico searchbar__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <label class="sr-only" for="searchInput">카페 검색</label>
+        <input class="searchbar__input" id="searchInput" type="search" placeholder="카페 이름, 지역, 메뉴, 태그로 검색" maxlength="40" autocomplete="off">
+        <button class="searchbar__clear" id="clearSearch" type="button" hidden>지우기</button>
+      </div>
+
+      <div class="filters">
+        <div class="filters__row filters__row--hashtag">
+          <span class="filters__label">분위기 #</span>
+          <div class="tagsearch">
+            <div class="tagsearch__field">
+              <svg class="ico tagsearch__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.3 12.1 12.1 20.3a2 2 0 0 1-2.8 0L3.7 14.7V3.7h11l5.6 5.6a2 2 0 0 1 0 2.8Z"/><circle cx="8.1" cy="8.1" r="1.3"/></svg>
+              <label class="sr-only" for="tagInput">분위기 해시태그 검색</label>
+              <input class="tagsearch__input" id="tagInput" type="text" maxlength="80" autocomplete="off" placeholder="#일본풍, #햇살맛집처럼 분위기와 해시태그를 검색해 보세요">
+              <button class="tagsearch__clear" id="clearTags" type="button" hidden>지우기</button>
+            </div>
+            <p class="tagsearch__hint">카페의 분위기 태그와 사람들이 커뮤니티·리뷰에 남긴 #해시태그를 함께 찾습니다. # 없이 쓰거나 쉼표·띄어쓰기로 여러 개를 넣어도 됩니다.</p>
+            <div class="tagsearch__suggest" id="tagSuggest" hidden></div>
+            <div class="tagsearch__popular">
+              <span class="tagsearch__popular-label">사람들이 자주 남긴</span>
+              <div class="chips chips--hash" id="tagPopular" role="group" aria-label="인기 해시태그"></div>
+            </div>
+          </div>
+        </div>
+        <div class="filters__row filters__row--region">
+          <span class="filters__label">지역</span>
+          <div class="region-filter">
+            <div class="chips chips--area" id="areaChips" role="group" aria-label="권역 필터"></div>
+            <div class="subarea" id="districtWrap">
+              <span class="subarea__label">세부 지역</span>
+              <div class="chips chips--district" id="districtChips"></div>
+            </div>
+          </div>
+        </div>
+        <div class="filters__row">
+          <span class="filters__label">가격대</span>
+          <div class="chips" id="priceChips" role="group" aria-label="가격대 필터"></div>
+        </div>
+        <div class="filters__row">
+          <span class="filters__label">분위기</span>
+          <div class="chips" id="moodChips" role="group" aria-label="분위기 필터"></div>
+        </div>
+        <div class="filters__foot">
+          <p class="filters__summary" id="filterSummary"></p>
+          <div class="filters__tools">
+            <button class="link" id="resetFilters" type="button">필터 초기화</button>
+            <label class="filters__sortlabel" for="sortSelect">정렬</label>
+            <select class="select select--sm" id="sortSelect">
+              <option value="recommend">추천순</option>
+              <option value="rating">평점 높은 순</option>
+              <option value="reviews">리뷰 많은 순</option>
+              <option value="favorites">즐겨찾기 많은 순</option>
+              <option value="price">가격 낮은 순</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="results">
+        <div class="results__head">
+          <h2 class="results__title">카페 <span class="results__count" id="resultCount">46곳</span></h2>
+          <div class="segment segment--view" role="group" aria-label="보기 방식">
+            <button class="segment__btn is-active" type="button" data-find-mode="list" aria-pressed="true">📋 목록 보기</button>
+            <button class="segment__btn" type="button" data-find-mode="map" aria-pressed="false">🗺️ 지도 보기</button>
+          </div>
+        </div>
+        <div class="grid grid--cafes" id="cafeGrid"></div>
+
+        <!-- 페이지 자체 지도 — 외부 지도 서비스로 나가지 않고 사이트 안에서 권역·핀으로 찾습니다 -->
+        <div class="mapview" id="mapView" hidden>
+          <div class="mapview__top">
+            <div class="segment segment--map" role="group" aria-label="지도에 표시할 카페">
+              <button class="segment__btn is-active" type="button" data-map-fav="all" aria-pressed="true">전체 카페</button>
+              <button class="segment__btn" type="button" data-map-fav="fav" aria-pressed="false">❤️ 내가 찜한 카페만</button>
+            </div>
+            <p class="mapview__hint" id="mapHint">권역을 누르면 그 권역만 보이고, 핀을 누르면 카페 카드가 열립니다.</p>
+          </div>
+          <div class="mapview__body">
+            <div class="mapview__canvas" id="mapCanvas"></div>
+            <aside class="mapview__side" id="mapPreview" aria-live="polite"></aside>
+          </div>
+        </div>
+        <div class="empty" id="emptyState" hidden>
+          <svg class="ico empty__ico" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <path d="M8 12h14v7.5A5.5 5.5 0 0 1 16.5 25h-3A5.5 5.5 0 0 1 8 19.5Z"/>
+            <path d="M22 14h2.4a3 3 0 0 1 0 6H22"/>
+            <path d="M12 8.5c0-1.2 1.4-1.4 1.4-2.6M17 8.5c0-1.2 1.4-1.4 1.4-2.6"/>
+            <path d="M7 27.5h16"/>
+          </svg>
+          <p class="empty__title">조건에 맞는 카페가 없습니다</p>
+          <p class="empty__desc">필터를 조금 풀거나 다른 키워드로 찾아보세요.</p>
+          <button class="btn btn--line btn--sm" type="button" id="emptyReset">필터 초기화</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       뷰 3. 커뮤니티
+       ============================================================ -->
+  <section class="view" id="view-community" data-view-panel="community" hidden>
+    <div class="page">
+      <header class="page-head page-head--row">
+        <div>
+          <p class="eyebrow">Community</p>
+          <h1 class="page-head__title">커뮤니티</h1>
+          <p class="page-head__desc">직접 다녀온 카페 이야기를 나눕니다. 게시판에 후기와 코스를 남기고, 오픈 채팅방에서 실시간으로 이야기하거나 글쓴이와 1:1로 물어보세요.</p>
+        </div>
+        <button class="btn btn--solid" id="writePostBtn" type="button">글쓰기</button>
+      </header>
+
+      <div class="subtabs" role="tablist" aria-label="커뮤니티 메뉴">
+        <button class="subtab is-active" type="button" role="tab" data-ctab="board" aria-selected="true">
+          피드 · 게시판<span class="subtab__n" id="subtabBoardN">0</span>
+        </button>
+        <button class="subtab" type="button" role="tab" data-ctab="rooms" aria-selected="false">
+          오픈 채팅방<span class="subtab__n" id="subtabRoomN">3</span>
+        </button>
+        <button class="subtab" type="button" role="tab" data-ctab="dm" aria-selected="false">
+          1:1 메시지<span class="subtab__n" id="subtabDmN">0</span>
+        </button>
+      </div>
+
+      <div class="ctab-panel" data-ctab-panel="board">
+      <div class="board">
+        <aside class="board__side">
+          <h2 class="board__side-title">게시판</h2>
+          <div class="board__cats" id="communityCats" role="group" aria-label="게시판 카테고리"></div>
+          <div class="board__sort">
+            <label class="filters__sortlabel" for="communitySort">정렬</label>
+            <select class="select select--sm" id="communitySort">
+              <option value="new">최신순</option>
+              <option value="likes">좋아요순</option>
+              <option value="comments">댓글 많은 순</option>
+            </select>
+          </div>
+          <p class="board__note">직접 가본 카페 이야기를 남겨 주세요. 광고·비방 글은 운영 정책에 따라 삭제될 수 있습니다.</p>
+        </aside>
+
+        <div class="board__main">
+          <div class="board__head">
+            <h2 class="results__title">피드 · 게시글 <span class="results__count" id="postCount">0개</span></h2>
+          </div>
+          <div class="board__kinds" id="boardFilters" role="group" aria-label="글 종류"></div>
+          <div class="posts" id="postList"></div>
+          <div class="empty" id="postEmpty" hidden>
+            <p class="empty__title">아직 글이 없습니다</p>
+            <p class="empty__desc">첫 번째 이야기를 남겨 보세요.</p>
+          </div>
+        </div>
+      </div>
+      </div>
+
+      <!-- ---------- 오픈 채팅방 ---------- -->
+      <div class="ctab-panel" data-ctab-panel="rooms" hidden>
+        <div class="rooms">
+          <aside class="rooms__side">
+            <p class="rooms__side-title">오픈 채팅방 <span class="rooms__side-n">3</span></p>
+            <div class="rooms__list" id="roomList" role="group" aria-label="채팅방 목록"></div>
+            <p class="rooms__note">누구나 들어와 이야기하는 공개 채팅방입니다. 대화는 이 브라우저의 저장 공간에만 남습니다.</p>
+          </aside>
+
+          <div class="rooms__main">
+            <header class="chathead" id="chatHead"></header>
+            <div class="chatlog" id="chatLog" aria-live="polite"></div>
+            <form class="chatcompose" id="chatForm" novalidate>
+              <label class="sr-only" for="chatInput">채팅 메시지</label>
+              <input class="chatcompose__input" id="chatInput" maxlength="200" placeholder="메시지를 입력해 주세요" autocomplete="off">
+              <button class="chatcompose__send" type="submit">보내기</button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- ---------- 1:1 메시지 ---------- -->
+      <div class="ctab-panel" data-ctab-panel="dm" hidden>
+        <div class="dm">
+          <aside class="dm__side">
+            <p class="dm__side-title">내 대화 <span class="dm__side-n" id="dmCount">0</span></p>
+            <div class="dm__list" id="dmList" role="group" aria-label="1:1 대화 목록"></div>
+            <p class="dm__note">1:1 대화는 나와 상대에게만 보입니다. 이 브라우저의 저장 공간에만 남습니다.</p>
+          </aside>
+
+          <div class="dm__main">
+            <header class="chathead" id="dmHead"></header>
+            <div class="chatlog" id="dmLog" aria-live="polite"></div>
+            <form class="chatcompose" id="dmForm" novalidate hidden>
+              <label class="sr-only" for="dmInput">1:1 메시지 입력</label>
+              <input class="chatcompose__input" id="dmInput" maxlength="200" placeholder="메시지를 입력해 주세요" autocomplete="off">
+              <button class="chatcompose__send" type="submit">보내기</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       뷰 4. 마이페이지 (비로그인 → 로그인 화면)
+       ============================================================ -->
+  <section class="view" id="view-mypage" data-view-panel="mypage" hidden>
+    <div class="page" id="mypageRoot"></div>
+  </section>
+
+</main>
+
+<!-- ======================= 푸터 ======================= -->
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__brand">
+      <span class="footer__word">CAFEMOA</span>
+      <p class="footer__tagline">취향으로 카페를 모아 주는 큐레이션 서비스</p>
+    </div>
+    <nav class="footer__nav" aria-label="바닥 메뉴">
+      <button class="footer__link" type="button" data-view="home">홈</button>
+      <button class="footer__link" type="button" data-view="find">카페 찾기</button>
+      <button class="footer__link" type="button" data-view="community">커뮤니티</button>
+      <button class="footer__link" type="button" data-view="mypage">마이페이지</button>
+    </nav>
+    <div class="footer__note">
+      <p>
+        홈페이지와 제작 기말 과제 제출용 사이트입니다. 카페 상호·주소·영업시간·메뉴는 2026년 12월에 확인한 실제 정보이고,
+        리뷰·게시글·찜 수는 과제용 예시 데이터입니다. 사진은 직접 방문해 찍은 사진 10장과 AI로 만든 예시 이미지이며,
+        가격과 영업시간은 매장 사정에 따라 달라질 수 있습니다. 모든 기록은 이 브라우저의 저장 공간에만 남습니다.
+      </p>
+      <p class="footer__copy">본 홈페이지는 목원대학교 교양 수업의 일환으로 제작된 실습용 데모(목업)작업 홈페이지입니다. 2026년 12월 31일까지 한시적으로 운영됩니다. 본 홈페이지 내 직접 촬영 콘텐츠의 저작권은 운영자에게 있습니다. 무단 도용시 처벌될 수 있습니다.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ======================= 공용 모달 ======================= -->
+<div class="modal" id="modal" hidden>
+  <div class="modal__backdrop" data-modal-close="1"></div>
+  <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle" tabindex="-1">
+    <div class="modal__head">
+      <h2 class="modal__title" id="modalTitle">제목</h2>
+      <button class="modal__close" id="modalClose" type="button" aria-label="닫기">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="modal__body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- 알림용 토스트 (브라우저 기본 대화상자 대신 사용) -->
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
