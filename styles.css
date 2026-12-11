@@ -3887,3 +3887,313 @@ a { color: inherit; }
 
 .mpin__hit { fill: none; }
 .mpin__halo, .mpin__ring { pointer-events: none; }
+
+/* ============================================================
+   카페 찾기 · 사진으로 카페 찾기 (이미지 유사도 검색)
+   ============================================================ */
+.findsearch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.findsearch .searchbar { flex: 1 1 auto; min-width: 0; }
+
+.photobtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 54px;
+  padding: 0 22px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--rose) 0%, var(--rose-deep) 100%);
+  color: #FFFFFF;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  box-shadow: 0 14px 24px -16px rgba(212, 81, 124, .85);
+  transition: transform .2s var(--ease), box-shadow .2s var(--ease), filter .2s var(--ease);
+}
+.photobtn:hover { transform: translateY(-1px); box-shadow: 0 18px 28px -16px rgba(212, 81, 124, .95); filter: saturate(1.06); }
+.photobtn:active { transform: translateY(0); }
+.photobtn__ico { font-size: 15px; line-height: 1; }
+
+/* 사진이 없어도 체험하는 샘플 */
+.photosamples {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
+}
+.photosamples__label {
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.photosamples__hint { font-size: 11.5px; color: var(--muted); }
+.photosample {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 12px 4px 4px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 12.5px;
+  color: var(--ink-2);
+  transition: border-color .2s var(--ease), color .2s var(--ease), background .2s var(--ease), transform .2s var(--ease);
+}
+.photosample img {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, .9);
+}
+.photosample:hover {
+  border-color: var(--rose);
+  color: var(--rose-deep);
+  background: var(--blush-2);
+  transform: translateY(-1px);
+}
+
+/* 결과 패널 */
+.photofind {
+  margin-top: 26px;
+  padding: clamp(18px, 2.6vw, 28px);
+  border: 1px solid var(--line-2);
+  border-radius: 24px;
+  background:
+    radial-gradient(120% 90% at 100% 0%, #FFFFFF 0%, rgba(255, 255, 255, 0) 60%),
+    linear-gradient(180deg, #FFFFFF 0%, var(--blush-2) 100%);
+  box-shadow: 0 34px 54px -46px rgba(186, 104, 132, .7);
+  scroll-margin-top: 84px;
+}
+.photofind__head {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr) auto;
+  gap: clamp(14px, 2vw, 22px);
+  align-items: center;
+}
+.photofind__query { min-width: 0; }
+.photofind__query img {
+  width: 104px;
+  height: 104px;
+  object-fit: cover;
+  border-radius: 18px;
+  border: 3px solid #FFFFFF;
+  background: var(--paper-2);
+  box-shadow: 0 16px 26px -20px rgba(58, 41, 46, .8);
+  transform: rotate(-1.4deg);
+}
+.photofind__query figcaption {
+  margin-top: 7px;
+  font-size: 10.5px;
+  color: var(--muted);
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.photofind__copy { min-width: 0; }
+.photofind__eyebrow {
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: var(--rose-deep);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+.photofind__title {
+  margin-top: 5px;
+  font-family: var(--display);
+  font-size: clamp(20px, 2.3vw, 27px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+.photofind__n {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 10px 3px;
+  border-radius: 999px;
+  background: var(--blush);
+  color: var(--rose-deep);
+  font-family: var(--sans);
+  font-size: 11.5px;
+  font-weight: 600;
+  vertical-align: 3px;
+}
+.photofind__desc {
+  margin-top: 7px;
+  font-size: 12.5px;
+  line-height: 1.62;
+  color: var(--ink-2);
+  max-width: 54em;
+}
+.photofind__close {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 12.5px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  transition: border-color .2s var(--ease), color .2s var(--ease), background .2s var(--ease);
+}
+.photofind__close:hover { border-color: var(--rose); color: var(--rose-deep); background: #FFFFFF; }
+
+.pmatch {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+.pmatch__item { position: relative; min-width: 0; }
+.pmatch__open {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  text-align: left;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: border-color .22s var(--ease), transform .22s var(--ease), box-shadow .22s var(--ease);
+}
+.pmatch__open:hover {
+  border-color: var(--line-2);
+  transform: translateY(-2px);
+  box-shadow: 0 26px 36px -32px rgba(186, 104, 132, .7);
+}
+.pmatch__item.is-best .pmatch__open {
+  border-color: #F0B4C8;
+  box-shadow: 0 0 0 2px rgba(232, 106, 146, .13), 0 28px 40px -34px rgba(212, 81, 124, .75);
+}
+.pmatch__media {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--paper-2);
+}
+.pmatch__media img { width: 100%; height: 100%; object-fit: cover; }
+.pmatch__pct {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  display: inline-flex;
+  align-items: baseline;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(58, 41, 46, .8);
+  color: #FFFFFF;
+  font-size: 10.5px;
+  line-height: 1.2;
+  backdrop-filter: blur(4px);
+}
+.pmatch__pct b { font-size: 14px; font-weight: 700; font-feature-settings: "tnum"; }
+.pmatch__pct em { font-style: normal; margin-left: 2px; font-size: 9.5px; opacity: .82; }
+.pmatch__item.is-best .pmatch__pct { background: linear-gradient(135deg, var(--rose), var(--rose-deep)); }
+.pmatch__ribbon {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  box-shadow: 0 10px 18px -12px rgba(212, 81, 124, .9);
+}
+.pmatch__body { display: block; padding: 12px 15px 15px; min-width: 0; }
+.pmatch__rank {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--rose-deep);
+}
+.pmatch__name {
+  display: block;
+  margin-top: 2px;
+  font-size: 15.5px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
+}
+.pmatch__meta {
+  display: block;
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.pmatch__one {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-top: 7px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.pmatch__foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 9px;
+}
+.pmatch__reviews { font-size: 11px; color: var(--muted); }
+.pmatch__fav {
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+}
+.pmatch__fav .ico { width: 15px; height: 15px; }
+
+/* 사진 결과를 보는 동안에는 조건 필터·목록을 잠시 감춥니다 */
+.page.is-photofind .filters,
+.page.is-photofind .results { display: none; }
+.page.is-photofind .photofind { animation: photoIn .32s var(--ease) both; }
+
+@keyframes photoIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 960px) {
+  .pmatch { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .photofind__head { grid-template-columns: 88px minmax(0, 1fr); }
+  .photofind__query img { width: 88px; height: 88px; }
+  .photofind__close { grid-column: 1 / -1; justify-self: start; }
+}
+
+@media (max-width: 640px) {
+  .findsearch { flex-wrap: wrap; gap: 8px; }
+  .findsearch .searchbar { flex: 1 1 100%; height: 50px; }
+  .photobtn { width: 100%; justify-content: center; height: 46px; }
+  .photosamples { gap: 7px; }
+  .photosamples__hint { flex-basis: 100%; }
+  .photofind { margin-top: 20px; padding: 16px; border-radius: 20px; }
+  .photofind__head { grid-template-columns: 1fr; gap: 12px; }
+  .photofind__query { display: flex; align-items: center; gap: 12px; }
+  .photofind__query img { width: 72px; height: 72px; transform: none; }
+  .photofind__query figcaption { margin-top: 0; text-align: left; font-size: 11px; }
+  .photofind__close { justify-self: stretch; justify-content: center; }
+  .pmatch { grid-template-columns: 1fr; gap: 11px; }
+  .pmatch__open { flex-direction: row; border-radius: 16px; }
+  .pmatch__media { width: 116px; flex: 0 0 116px; aspect-ratio: 1 / 1; }
+  .pmatch__body { padding: 10px 12px 11px; }
+  .pmatch__name { font-size: 14px; }
+  .pmatch__one { -webkit-line-clamp: 2; margin-top: 5px; font-size: 11.5px; }
+  .pmatch__foot { margin-top: 6px; }
+  .pmatch__fav { top: 6px; right: 6px; width: 28px; height: 28px; }
+}
