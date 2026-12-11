@@ -3759,32 +3759,38 @@
     { id: 'seed-2', img: 'assets/visit-03.jpg', cafe: '더 티 캐디', region: '서울 마포구 연남', caption: '3단 트레이 애프터눈티. 오이 샌드위치가 제일 맛있었다.', likes: 118, createdAt: '2026-12-07T11:40:00' },
     { id: 'seed-3', img: 'assets/visit-05.jpg', cafe: '미뉴브', region: '대전 중구 대흥', caption: '꿈돌이 크레이프 케이크. 자르기 전에 사진부터.', likes: 96, createdAt: '2026-12-06T13:10:00' },
     { id: 'seed-4', img: 'assets/visit-08.jpg', cafe: '로크하우스', region: '대전 중구 은행동', caption: '꿈돌이과일파르페는 과일이 진짜 산처럼 올라간다.', likes: 131, createdAt: '2026-12-05T18:05:00' },
-    { id: 'seed-5', img: 'assets/visit-10.jpg', cafe: '어스17', region: '강원 춘천', caption: '소양강 보면서 아인슈페너. 창가 자리는 일찍 가야 한다.', likes: 154, createdAt: '2026-12-04T17:30:00' }
+    { id: 'seed-5', img: 'assets/visit-10.jpg', cafe: '어스17', region: '강원 춘천', caption: '소양강 보면서 아인슈페너. 창가 자리는 일찍 가야 한다.', likes: 154, createdAt: '2026-12-04T17:30:00' },
+    { id: 'seed-6', img: 'assets/visit-02.jpg', cafe: '시나모롤 스위트카페', region: '서울 마포구 홍대', caption: '들어가자마자 시나모롤 천국. 컵케이크부터 피치소다까지 다 귀여워서 사진만 열 장 찍었다.', likes: 138, createdAt: '2026-12-09T16:40:00' },
+    { id: 'seed-7', img: 'assets/visit-04.jpg', cafe: '토끼풀하우스', region: '인천 연수구 송도', caption: '송도 토끼풀하우스. 토끼 케이크에 파스텔 소품, 거울 포토존까지 한 바퀴 돌았다.', likes: 121, createdAt: '2026-12-03T15:10:00' },
+    { id: 'seed-8', img: 'assets/visit-06.jpg', cafe: '미뉴브', region: '대전 중구 대흥', caption: '대흥동 미뉴브 두 번째 방문. 계절 메뉴가 바뀌어서 또 갔는데 이번에도 성공.', likes: 87, createdAt: '2026-12-02T13:25:00' },
+    { id: 'seed-9', img: 'assets/visit-07.jpg', cafe: '샤르망', region: '대전 중구 은행동', caption: '은행동 샤르망 메론파르페. 과일이 진짜 산처럼 올라가서 어디부터 먹을지 한참 고민했다.', likes: 133, createdAt: '2026-12-01T19:05:00' },
+    { id: 'seed-10', img: 'assets/visit-09.jpg', cafe: '카페 데오', region: '대전 서구 도안', caption: '도안동 카페 데오. 자정까지 해서 늦게 들르기 좋고, 딸기 빙수는 여름이 아니어도 맛있다.', likes: 104, createdAt: '2026-11-30T21:15:00' }
   ];
 
   var FEED_PICKS = [
-    'assets/visit-01.jpg', 'assets/visit-03.jpg', 'assets/visit-04.jpg', 'assets/visit-07.jpg', 'assets/visit-09.jpg', 'assets/visit-10.jpg'
+    'assets/visit-01.jpg', 'assets/visit-02.jpg', 'assets/visit-03.jpg', 'assets/visit-04.jpg', 'assets/visit-05.jpg',
+    'assets/visit-06.jpg', 'assets/visit-07.jpg', 'assets/visit-08.jpg', 'assets/visit-09.jpg', 'assets/visit-10.jpg'
   ];
 
-  /* --- 커뮤니티에 미리 들어가 있는 다른 사람들의 사진 피드 (가상) --- */
+  /* --- 커뮤니티에 미리 들어가 있는 다른 사람들의 사진 피드 (가상) ---
+     방문 사진(visit-01~10)은 모두 내 피드에 올라가 있으므로, 여기서는 다른 카페 사진만 씁니다 */
   var SEED_FEEDS = [
-    { id: 'cf1', nick: '키티덕후', userId: 'seed-kitty', img: 'assets/visit-02.jpg', cafe: '시나모롤 스위트카페', region: '서울 마포구 홍대', caption: '시나모롤 컵케이크랑 피치소다. 매장 전체가 시나모롤이라 들어가자마자 사진부터. #감성샷 #캐릭터카페', likes: 88, createdAt: '2026-12-09T14:10:00' },
-    { id: 'cf2', nick: '송도러', userId: 'seed-songdo2', img: 'assets/visit-04.jpg', cafe: '토끼풀하우스', region: '인천 연수구 송도', caption: '토끼 케이크에 멜론 파르페. 파스텔 소품이랑 거울 포토존이 있어요. #감성샷 #디저트', likes: 74, createdAt: '2026-12-09T11:05:00' },
-    { id: 'cf3', nick: '대전나들이', userId: 'seed-daejeon', img: 'assets/visit-06.jpg', cafe: '미뉴브', region: '대전 중구 대흥', caption: '얇은 크레이프 사이로 과일이 가득. 성심당 들른 김에 코스로. #디저트 #꿈돌이', likes: 63, createdAt: '2026-12-08T16:40:00' },
-    { id: 'cf4', nick: '파르페러버', userId: 'seed-parfait', img: 'assets/visit-07.jpg', cafe: '샤르망', region: '대전 중구 은행동', caption: '메론파르페에 뉴 젤리소다. 캐릭터 소품이 가득해서 사진 찍기 좋아요. #파르페 #감성샷', likes: 91, createdAt: '2026-12-08T19:20:00' },
-    { id: 'cf5', nick: '빙수러버', userId: 'seed-bingsu', img: 'assets/visit-09.jpg', cafe: '카페 데오', region: '대전 서구 도안', caption: '딸기 빙수가 산처럼. 자정까지 해서 늦게 들르기 편해요. #디저트 #빙수', likes: 70, createdAt: '2026-12-07T13:30:00' },
     { id: 'cf6', nick: '필름러버', userId: 'seed-film', img: 'assets/cafe-01.jpg', cafe: '센터커피 서울숲점', region: '서울 성동구 성수', caption: '서울숲이 창에 걸린 자리. 오전 햇살이 제일 좋아요. #햇살맛집 #감성샷', likes: 58, createdAt: '2026-12-09T09:40:00' },
     { id: 'cf7', nick: '삼청동주민', userId: 'seed-samcheong', img: 'assets/cafe-05.jpg', cafe: '나무사이로 내자', region: '서울 종로구 서촌', caption: '한옥 마당 자리. 이 시간이 제일 예뻐요. #한옥카페 #조용한카공', likes: 47, createdAt: '2026-12-08T11:05:00' },
     { id: 'cf8', nick: '송도러', userId: 'seed-songdo', img: 'assets/cafe-23.jpg', cafe: '스탠다드 스퀘어', region: '인천 연수구 송도', caption: '송도 대로변 통창 자리. 평일 오전이 한적해요. #감성샷 #조용한카공', likes: 39, createdAt: '2026-12-08T08:40:00' },
     { id: 'cf9', nick: '부산필름', userId: 'seed-busan', img: 'assets/cafe-40.jpg', cafe: '워킹홀리데이', region: '부산 수영구 광안리', caption: '광안대교 노을. 필름으로 담으니 더 좋았습니다. #오션뷰 #노을맛집', likes: 96, createdAt: '2026-12-07T19:20:00' },
     { id: 'cf10', nick: '말차러버', userId: 'seed-matcha', img: 'assets/cafe-33.jpg', cafe: '보사노바 커피로스터스 강릉점', region: '강원 강릉 안목', caption: '안목 바다가 창을 가득 채워요. 조용해서 좋았습니다. #오션뷰 #감성샷', likes: 71, createdAt: '2026-12-06T13:30:00' },
-    { id: 'cf11', nick: '애월한달', userId: 'seed-aewol', img: 'assets/cafe-45.jpg', cafe: '봄날', region: '제주 제주시 애월', caption: '돌담 너머 바다. 오늘 파도 색 진짜 예뻤어요. #오션뷰 #우드톤', likes: 84, createdAt: '2026-12-06T17:50:00' }
+    { id: 'cf11', nick: '애월한달', userId: 'seed-aewol', img: 'assets/cafe-45.jpg', cafe: '봄날', region: '제주 제주시 애월', caption: '돌담 너머 바다. 오늘 파도 색 진짜 예뻤어요. #오션뷰 #우드톤', likes: 84, createdAt: '2026-12-06T17:50:00' },
+    { id: 'cf12', nick: '성수산책', userId: 'seed-seongsu', img: 'assets/cafe-04.jpg', cafe: '어니언 성수', region: '서울 성동구 성수', caption: '벽돌 공장에 큼직한 onion 간판. 팡도르 나오는 시간에 맞춰 갔어요. #감성샷 #성수', likes: 67, createdAt: '2026-12-08T10:20:00' },
+    { id: 'cf13', nick: '창고러버', userId: 'seed-changgo', img: 'assets/cafe-13.jpg', cafe: '대림창고', region: '서울 성동구 성수', caption: '천장 높은 창고 홀에서 커피 한 잔. 사람 많아도 넓어서 답답하지 않아요. #데이트 #감성샷', likes: 52, createdAt: '2026-12-07T15:10:00' },
+    { id: 'cf14', nick: '경주한달', userId: 'seed-gyeongju', img: 'assets/cafe-44.jpg', cafe: '오마모리 경주', region: '경북 경주 황리단길', caption: '한옥 안에 일본풍 소품. 말차빙수 먹으러 황리단길 들렀어요. #한옥카페 #일본풍', likes: 61, createdAt: '2026-12-06T09:30:00' },
+    { id: 'cf15', nick: '양평주말', userId: 'seed-yangpyeong', img: 'assets/cafe-22.jpg', cafe: '테라로사 서종점', region: '경기 양평 서종', caption: '북한강 앞 테라로사. 주말 오전에 가면 창가 자리가 널널해요. #오션뷰 #카공', likes: 73, createdAt: '2026-12-05T11:00:00' }
   ];
 
   var SEED_FEED_COMMENTS = [
-    { id: 'fc1', feedId: 'cf1', nick: '핑크덕후', text: '여기 컵케이크 진짜 귀엽죠 🍓', createdAt: '2026-12-09T15:02:00' },
-    { id: 'fc2', feedId: 'cf2', nick: '주말나들이', text: '송도에 이런 곳이 있었네요. 주차는 편한가요?', createdAt: '2026-12-09T16:20:00' },
-    { id: 'fc3', feedId: 'cf4', nick: '밤샘러', text: '메론파르페 시즌 언제까지예요?', createdAt: '2026-12-08T20:05:00' },
+    { id: 'fc1', feedId: 'seed-6', nick: '핑크덕후', text: '여기 컵케이크 진짜 귀엽죠 🍓', createdAt: '2026-12-09T17:02:00' },
+    { id: 'fc2', feedId: 'seed-7', nick: '주말나들이', text: '송도에 이런 곳이 있었네요. 주차는 편한가요?', createdAt: '2026-12-03T16:20:00' },
+    { id: 'fc3', feedId: 'seed-9', nick: '밤샘러', text: '메론파르페 시즌 언제까지예요?', createdAt: '2026-12-01T20:05:00' },
     { id: 'fc4', feedId: 'cf7', nick: '조용한사람', text: '한옥 마당 조용해서 저도 좋았어요.', createdAt: '2026-12-08T13:10:00' },
     { id: 'fc5', feedId: 'cf11', nick: '제주한달살이', text: '이번 주에 가볼게요!', createdAt: '2026-12-06T19:00:00' }
   ];
@@ -3797,16 +3803,18 @@
       .sort(function (a, b) { return new Date(b.createdAt) - new Date(a.createdAt); });
   }
 
-  // 체험 계정 · 간편로그인 첫 로그인에 예쁜 피드 5장을 채워 둡니다 (회원가입 계정은 빈 상태)
+  // 체험 계정 · 간편로그인 첫 로그인에 예쁜 피드 10장을 채워 둡니다 (회원가입 계정은 빈 상태)
+  // 이미 예전에 5장만 채워 둔 브라우저도 빠진 사진만 채워 10장이 되도록 매번 확인합니다
   function seedFeeds(userId) {
-    if (store.get('feedseeded:' + userId)) return;
+    if (store.get('feedseeded-v2:' + userId)) return;
     FEED_SEEDS.forEach(function (seed) {
+      if (store.get('feed:' + userId + ':' + seed.id)) return;
       store.set('feed:' + userId + ':' + seed.id, {
         id: seed.id, userId: userId, img: seed.img, cafe: seed.cafe, region: seed.region,
         caption: seed.caption, likes: seed.likes, createdAt: seed.createdAt
       });
     });
-    store.set('feedseeded:' + userId, true);
+    store.set('feedseeded-v2:' + userId, true);
   }
 
   function feedGridHTML(list) {

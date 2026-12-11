@@ -1,0 +1,118 @@
+카페모아(cafemoa) — 카페 사진 출처 메모
+==============================================
+
+과제용으로 카페 37곳의 공개된 매장 사진을 내려받아 카드·상세 대표 사진으로 사용했습니다.
+아래는 2026년 12월 11일 기준으로 확인한 장소·사진 주소입니다.
+직접 방문해 찍은 사진(assets/visit-01~10.jpg)은 이 목록에 없습니다.
+
+· cafe-12.jpg  어반플랜트 합정
+    장소: 어반플랜트 합정 (서울 마포구 독막로6길 35)
+    사진: http://t1.kakaocdn.net/local/kakaomapPhoto/review/da5057a9a76e6fdcf7f68bcbf78ef9a9a188c46e
+· cafe-02.jpg  센트럴사이트 연남점
+    장소: 센트럴사이트 연남점 (서울 마포구 연희로 29-1)
+    사진: http://t1.kakaocdn.net/mystore/C5827D1AD46A410682A8EE3ED0588D03
+· cafe-07.jpg  카페공명 망원책빵
+    장소: 카페공명 망원책빵 (서울 마포구 월드컵로13길 22-3)
+    사진: http://t1.kakaocdn.net/mystore/3EAFD91D1C7F44A1B013867DFDDACC73
+· cafe-17.jpg  커피볶는여자
+    장소: 커피볶는여자 (서울 관악구 관악로14가길 2)
+    사진: http://t1.kakaocdn.net/local/kakaomapPhoto/review/1616e16ba4e4fe69bc736e09db911195a69b730b
+· cafe-01.jpg  센터커피 서울숲점
+    장소: 센터커피 서울숲점 (서울 성동구 서울숲2길 28-11)
+    사진: https://now-only-now.tistory.com/459 / https://quack.tistory.com (방문 후기 사진)
+· cafe-13.jpg  대림창고
+    장소: 성수동대림창고갤러리 (서울 성동구 성수이로 78)
+    사진: http://t1.kakaocdn.net/local/kakaomapPhoto/review/0418479efe297e2fd824fbac8d63202fd9b0efd3
+· cafe-04.jpg  어니언 성수
+    장소: 어니언 성수 (서울 성동구 아차산로9길 8)
+    사진: https://postfiles.pstatic.net/MjAyNjExMjhfMTI4/MDAxNzk1ODUyNzU3NDg4.rDx4u4_6ghkBpgOPYMIWxcejcY60OCxaS3ZEpo0JYtcg.C4UYjvFO8ZWxmDOHeKUeLZRiZRuDaNLzUpqrRzVMrcUg.JPEG/IMG_4884.jpeg
+· cafe-03.jpg  까치화방 강남점
+    장소: 까치화방플라워마켓 강남점 (서울 강남구 봉은사로4길 23)
+    사진: https://postfiles.pstatic.net/MjAyNjEwMjRfNyAg/MDAxNzkyODM2NjEwOTUy.WwO_48au7x1PnBbQgJ2NUi4Wob9KPyMoTwXap1UCWx4g.-5DCNOSIopX850iAsMqbouNIoo8ZF3g7-2aEhfYtmr4g.JPEG/SE-e13c8620-95f0-4cc5-b9ee-39af74b5bc94.jpg
+· cafe-09.jpg  기욤 청담점
+    장소: 기욤 청담점 (서울 강남구 선릉로152길 17)
+    사진: http://t1.kakaocdn.net/local/kakaomapPhoto/review/7866c3229faf2cf0fd5f704250e87870214f816f
+· cafe-10.jpg  정이 있는 차
+    장소: 정이있는차 (서울 종로구 북촌로5나길 52)
+    사진: http://t1.kakaocdn.net/local/kakaomapPhoto/review/413129a98b9ac7b328416e1a1e1950662a029081
+· cafe-05.jpg  나무사이로 내자
+    장소: 나무사이로 (서울 종로구 사직로8길 21)
+    사진: http://t1.kakaocdn.net/mystore/EFBAC7475A3440508727B606E715863C
+· cafe-11.jpg  눕카페 & 피자펍
+    장소: NOOP PIZZA (서울 용산구 신흥로26길 20)
+    사진: http://t1.kakaocdn.net/mystore/5A400D9EE15242C1824E77D866F2AE23
+· cafe-16.jpg  마일스톤 커피 한남점
+    장소: 마일스톤 커피 한남 (서울 용산구 한남대로27가길 26)
+    사진: http://t1.kakaocdn.net/local/kakaomapPhoto/review/897feab8e55a147995800e16fa8f993a4831e9f0
+· cafe-06.jpg  카페 타자기
+    장소: 타자기 (서울 용산구 신흥로 97-5)
+    사진: http://t1.kakaocdn.net/mystore/8C6F595241C343898C699EBA05BF4928
+· cafe-18.jpg  카페 랄로 판교점
+    장소: 카페랄로 판교점 (경기 성남시 분당구 하오개로 246)
+    사진: https://postfiles.pstatic.net/MjAyNjEyMDhfNTQg/MDAxNzk2NjYxMTY5ODk0.ev_PR8TkrJKHzbWKqNROM0Gcfwm2z5_DjBDekza-7f4g.3s-UC0Y2Y-3CmJIvn108rGa2_IEl5FMGACpod3Q8YLQg.JPEG/22_20261207_102551.jpg
+· cafe-19.jpg  플링크 판교점
+    장소: 플링크 판교점 (경기 성남시 분당구 판교역로 166)
+    사진: http://t1.kakaocdn.net/mystore/63A70FB20AB0489AA029358965F2B2A6
+· cafe-20.jpg  경안당
+    장소: 경안당 (경기 수원시 팔달구 화서문로31번길 8-15)
+    사진: http://t1.kakaocdn.net/local/kakaomapPhoto/review/d450bc85ca088f03d738ac9077ed186e30b1c97f
+· cafe-21.jpg  파르코니도
+    장소: 파르코니도 (경기 고양시 일산동구 월드고양로 102-65)
+    사진: http://t1.kakaocdn.net/local/kakaomapPhoto/review/00a9759a4ea31790fe2e00b93efe375f5d99c086
+· cafe-22.jpg  테라로사 서종점
+    장소: 테라로사 서종점 (경기 양평군 서종면 북한강로 992)
+    사진: http://t1.kakaocdn.net/local/kakaomapPhoto/review/7a685e35af3070612cf84f12fb5b2ee0e0b98157
+· cafe-23.jpg  스탠다드 스퀘어
+    장소: 스탠다드 스퀘어 (인천 연수구 컨벤시아대로 50)
+    사진: http://t1.kakaocdn.net/local/kakaomapPhoto/review/b259ab6c4248df392f9f7ac5923e045fa5a8a50d
+· cafe-24.jpg  카페꼼마 송도점
+    장소: 카페꼼마 송도점 (인천 연수구 센트럴로 263)
+    사진: http://t1.kakaocdn.net/local/kakaomapPhoto/review/fb7190b633f4f61fe0df9e39cec84232d0a12cfc
+· cafe-25.jpg  팟알
+    장소: 팟알 (인천 제물포구 신포로27번길 96-2)
+    사진: https://postfiles.pstatic.net/MjAyNjEyMDZfMTA0/MDAxNzk2NTE4MzYyODI0.Eg8YKqvFggDd53XvptcQBk_Rhptp5AWStlif0RZdsZ4g.kC1fhrD9K8lp0AeQRA6OwgBnzoUpIYnGG97KxmOGoNkg.JPEG/IMG%EF%BC%BF4328.JPG
+· cafe-33.jpg  보사노바 커피로스터스 강릉점
+    장소: 보사노바 커피로스터스 강릉점 (강원특별자치도 강릉시 창해로14번길 28)
+    사진: http://t1.kakaocdn.net/local/kakaomapPhoto/review/db54ac6c5c7b06d47dfa8bda8028a1078030e76d
+· cafe-35.jpg  카페감자밭
+    장소: 카페감자밭 본점 (강원특별자치도 춘천시 신북읍 신샘밭로 674)
+    사진: http://t1.kakaocdn.net/mystore/F1C80D6DB2BD4DA1A9CFD84CD8B20724
+· cafe-30.jpg  고은당
+    장소: 고은당 (충북 청주시 상당구 문의면 남계2길 35-11)
+    사진: http://t1.kakaocdn.net/local/kakaomapPhoto/review/81b53f1c9b6290484a2f03c18156a06a8005f9b1
+· cafe-32.jpg  온더기와
+    장소: 온더기와 (충남 공주시 반포면 밀목재길 27-14)
+    사진: http://t1.kakaocdn.net/local/kakaomapPhoto/review/14bd027a076eea40046b1c649aeb62a857e0983b
+· cafe-36.jpg  전망
+    장소: 전망 (전북특별자치도 전주시 완산구 한지길 89)
+    사진: http://t1.kakaocdn.net/local/kakaomapPhoto/review/f500ecfe5d02b5b29cd937f125f12713f1ac5545
+· cafe-37.jpg  목련을 부탁해
+    장소: 목련을부탁해 (전북특별자치도 전주시 완산구 전주객사3길 46-35)
+    사진: http://t1.kakaocdn.net/local/kakaomapPhoto/review/290450313bc924df494c37f760da343081b59f9f
+· cafe-38.jpg  담양밤부리
+    장소: 담양밤부리 (전남광주통합특별시 담양군 담양읍 죽향문화로 403)
+    사진: http://t1.kakaocdn.net/local/kakaomapPhoto/review/4e90570b25358c5c3c16da7902a73edcd78e3b90
+· cafe-39.jpg  모이핀 오션점
+    장소: 모이핀 오션점 (전남광주통합특별시 여수시 돌산읍 무술목길 50)
+    사진: http://t1.kakaocdn.net/mystore/6988BCF66F824A7E94A22B29A3810519
+· cafe-40.jpg  워킹홀리데이
+    장소: 워킹홀리데이 (부산 수영구 광안해변로 235)
+    사진: https://postfiles.pstatic.net/MjAyNjEyMDJfMTU4/MDAxNzk2MjIwNTkyODc3.gsGM1gRCK9PDI6XyNhLuvZml1rrKmLqt7WjZNhd0wpIg.zKwK4DOe8IYZSwe4BiKni1dyIKNZ_FiGPSLBdP5INCYg.JPEG/IMG%EF%BC%BF5056.JPG
+· cafe-41.jpg  모모후 전포
+    장소: 모모후 전포 (부산 부산진구 전포대로256번길 15)
+    사진: https://m.blog.naver.com/flos_davi/223711951696 (방문 후기 사진)
+· cafe-42.jpg  랑데자뷰 대구동성로점
+    장소: 랑데자뷰 대구동성로점 (대구 중구 동성로2길 50-9)
+    사진: http://t1.kakaocdn.net/local/kakaomapPhoto/review/82c6aa34c2678a9f7a4a02db0f1df2103cd9325f
+· cafe-43.jpg  청수당 경주
+    장소: 청수당 경주 (경북 경주시 첨성로81번길 21-1)
+    사진: http://t1.kakaocdn.net/mystore/AE1691FBA3F4485FA4C4EECEEE51CCA1
+· cafe-44.jpg  오마모리 경주
+    장소: 오마모리 경주 (경북 경주시 원화로181번길 13-2)
+    사진: http://t1.kakaocdn.net/local/kakaomapPhoto/review/9a13405ee66b928ba8f07aceeba61a7bef8f9954
+· cafe-45.jpg  봄날
+    장소: 제주봄날 (제주특별자치도 제주시 애월읍 애월로1길 25)
+    사진: http://t1.kakaocdn.net/mystore/4B924F4DF9374F1292AEC7FE0916F357
+· cafe-46.jpg  프릳츠 제주성산점
+    장소: 프릳츠 제주성산점 (제주특별자치도 서귀포시 성산읍 일출로 222)
+    사진: http://t1.kakaocdn.net/mystore/EEFB3B975F924FC7B059C95431C4CA5C
