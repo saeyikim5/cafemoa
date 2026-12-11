@@ -1989,7 +1989,7 @@
     rec: { purpose: '', mood: '', companion: '' },
     // 마이페이지 · 내 피드
     myTab: 'feed',
-    feedDraft: { img: '', cafe: '', region: '', caption: '', error: '' },
+    feedDraft: { images: [], cafe: '', region: '', caption: '', error: '' },
     feedOpen: '',
     // 프로필(개인정보) 수정 모달 초안
     profileDraft: { photo: '', id: '', nick: '' },
@@ -2746,11 +2746,14 @@
     var seen = {};
     var out = [];
     allFeeds().forEach(function (f) {
-      if (!f.img || seen[f.img]) return;
-      seen[f.img] = true;
-      out.push({
-        img: f.img,
-        alt: (f.cafe ? f.cafe + ' · ' : '') + (f.caption || '카페 풍경 사진')
+      // 한 게시물에 사진이 여러 장이면 그 사진도 모두 슬라이드 후보에 넣습니다
+      feedPhotosOf(f).forEach(function (src) {
+        if (!src || seen[src]) return;
+        seen[src] = true;
+        out.push({
+          img: src,
+          alt: (f.cafe ? f.cafe + ' · ' : '') + (f.caption || '카페 풍경 사진')
+        });
       });
     });
     return out;
@@ -4821,35 +4824,23 @@
      ========================================================== */
 
   /* --- 내 피드 (인스타그램 스타일 개인 카페 피드) ---
-     3열 정사각형 썸네일 · 사진 업로드는 600px JPEG 0.75 로 줄여 저장 · localStorage 유지 */
+     3열 정사각형 썸네일 · 한 카페에서 찍은 사진은 한 게시물로 묶어 넘겨 봅니다
+     사진 업로드는 600px JPEG 0.75 로 줄여 저장 · localStorage 유지
+     - images: 사진 여러 장(첫 장이 대표) · img(한 장)도 그대로 읽습니다
+     - createdAt 은 그 카페에서 처음 찍은 시각, 좋아요는 가장 많이 받은 사진 기준입니다 */
   var FEED_SEEDS = [
-    { id: 'seed-1', img: 'assets/visit-01.jpg', cafe: '헬로키티 애플 카페', region: '서울 중구 명동', caption: '명동 들렀다가 키티 케이크. 귀여워서 못 먹을 뻔.', likes: 142, createdAt: '2026-12-08T15:20:00' },
-    { id: 'seed-2', img: 'assets/visit-03.jpg', cafe: '더 티 캐디', region: '서울 마포구 연남', caption: '3단 트레이 애프터눈티. 오이 샌드위치가 제일 맛있었다.', likes: 118, createdAt: '2026-12-07T11:40:00' },
-    { id: 'seed-3', img: 'assets/visit-05.jpg', cafe: '미뉴브', region: '대전 중구 대흥', caption: '꿈돌이 크레이프 케이크. 자르기 전에 사진부터.', likes: 96, createdAt: '2026-12-06T13:10:00' },
-    { id: 'seed-4', img: 'assets/visit-08.jpg', cafe: '로크하우스', region: '대전 중구 은행동', caption: '꿈돌이과일파르페는 과일이 진짜 산처럼 올라간다.', likes: 131, createdAt: '2026-12-05T18:05:00' },
-    { id: 'seed-5', img: 'assets/visit-10.jpg', cafe: '어스17', region: '강원 춘천', caption: '소양강 보면서 아인슈페너. 창가 자리는 일찍 가야 한다.', likes: 154, createdAt: '2026-12-04T17:30:00' },
-    { id: 'seed-6', img: 'assets/visit-02.jpg', cafe: '시나모롤 스위트카페', region: '서울 마포구 홍대', caption: '들어가자마자 시나모롤 천국. 컵케이크부터 피치소다까지 다 귀여워서 사진만 열 장 찍었다.', likes: 138, createdAt: '2026-12-09T16:40:00' },
-    { id: 'seed-7', img: 'assets/visit-04.jpg', cafe: '토끼풀하우스', region: '인천 연수구 송도', caption: '송도 토끼풀하우스. 토끼 케이크에 파스텔 소품, 거울 포토존까지 한 바퀴 돌았다.', likes: 121, createdAt: '2026-12-03T15:10:00' },
-    { id: 'seed-8', img: 'assets/visit-06.jpg', cafe: '미뉴브', region: '대전 중구 대흥', caption: '대흥동 미뉴브 두 번째 방문. 계절 메뉴가 바뀌어서 또 갔는데 이번에도 성공.', likes: 87, createdAt: '2026-12-02T13:25:00' },
-    { id: 'seed-9', img: 'assets/visit-07.jpg', cafe: '샤르망', region: '대전 중구 은행동', caption: '은행동 샤르망 메론파르페. 과일이 진짜 산처럼 올라가서 어디부터 먹을지 한참 고민했다.', likes: 133, createdAt: '2026-12-01T19:05:00' },
-    { id: 'seed-10', img: 'assets/visit-09.jpg', cafe: '카페 데오', region: '대전 서구 도안', caption: '도안동 카페 데오. 자정까지 해서 늦게 들르기 좋고, 딸기 빙수는 여름이 아니어도 맛있다.', likes: 104, createdAt: '2026-11-30T21:15:00' },
-    { id: 'seed-11', img: 'assets/visit-11.jpg', cafe: '테르소', region: '경기 수원 행궁동', caption: '행궁동 테르소. 고양이 두 마리가 나란히 앉아 있을 때가 제일 예뻤어요. 수플레 나오는 20분 동안 구경했습니다.', likes: 168, createdAt: '2026-12-10T15:40:00'},
-    { id: 'seed-12', img: 'assets/visit-12.jpg', cafe: '테르소', region: '경기 수원 행궁동', caption: '창가에 앉은 고양이가 손 내밀면 코인사를 해 줘요. 커피 식기 전에 사진부터 찍었습니다.', likes: 142, createdAt: '2026-12-10T15:52:00'},
-    { id: 'seed-13', img: 'assets/visit-13.jpg', cafe: '테르소', region: '경기 수원 행궁동', caption: '입구 화분 선반. 골목 안쪽이라 지나가다 놓치기 쉬운데, 문 앞부터 예뻐요.', likes: 96, createdAt: '2026-12-10T16:05:00'},
-    { id: 'seed-14', img: 'assets/visit-14.jpg', cafe: '썸머나츠', region: '대전 유성 원신흥', caption: '썸머나츠 트레이. 케이크도 컵도 전부 키티라서 먹기 전에 사진만 열 장 찍었어요.', likes: 187, createdAt: '2026-12-11T11:20:00'},
-    { id: 'seed-15', img: 'assets/visit-15.jpg', cafe: '더 티 캐디', region: '서울 마포구 연남', caption: '3단 트레이 애프터눈티. 찻잔까지 꽃무늬라서 테이블만 계속 찍게 됩니다.', likes: 154, createdAt: '2026-12-10T13:10:00'},
-    { id: 'seed-16', img: 'assets/visit-16.jpg', cafe: '더 티 캐디', region: '서울 마포구 연남', caption: '벽면 가득한 티 캐디. 마리아쥬 프레르 틴이 차곡차곡 꽂혀 있어요.', likes: 121, createdAt: '2026-12-10T13:24:00'},
-    { id: 'seed-17', img: 'assets/visit-17.jpg', cafe: '더 티 캐디', region: '서울 마포구 연남', caption: '금색 거울과 시계가 늘어선 벽. 이 자리에 앉으면 사진이 잘 나옵니다.', likes: 108, createdAt: '2026-12-10T13:38:00'},
-    { id: 'seed-18', img: 'assets/visit-18.jpg', cafe: '더 티 캐디', region: '서울 마포구 연남', caption: '찻잔과 소품이 가득한 선반. 구석구석 볼 게 많아서 한 바퀴 돌았어요.', likes: 99, createdAt: '2026-12-10T13:52:00'},
-    { id: 'seed-19', img: 'assets/visit-19.jpg', cafe: '어스17', region: '강원 춘천', caption: '어스17 잔디 마당. 소양강 쪽으로 의자가 놓여 있어요.', likes: 176, createdAt: '2026-12-09T16:20:00'},
-    {id: 'seed-20', img: 'assets/visit-20.jpg', cafe: '어스17', region: '강원 춘천', caption: '해 질 무렵 마당. 이 시간에 가면 하늘이 제일 예쁩니다.', likes: 203, createdAt: '2026-12-09T17:05:00'},
-    {id: 'seed-21', img: 'assets/visit-21.jpg', cafe: '어스17', region: '강원 춘천', caption: '돌담길 따라 올라오는 길. 입구부터 뷰가 시작돼요.', likes: 132, createdAt: '2026-12-09T17:18:00'},
-    {id: 'seed-22', img: 'assets/visit-22.jpg', cafe: '샤르망', region: '대전 중구 은행동', caption: '샤르망 입구 리락쿠마. 문 열자마자 사진부터 찍었습니다.', likes: 149, createdAt: '2026-12-09T19:10:00'},
-    {id: 'seed-23', img: 'assets/visit-23.jpg', cafe: '샤르망', region: '대전 중구 은행동', caption: '곰인형 가득한 방. 테이블마다 캐릭터 소품이 놓여 있어요.', likes: 161, createdAt: '2026-12-09T19:22:00'},
-    {id: 'seed-24', img: 'assets/visit-24.jpg', cafe: '샤르망', region: '대전 중구 은행동', caption: '캐릭터 스티커 벽. 여기서 셀카 찍는 사람이 많더라고요.', likes: 118, createdAt: '2026-12-09T19:35:00'},
-    {id: 'seed-25', img: 'assets/visit-25.jpg', cafe: '로크하우스', region: '대전 중구 은행동', caption: '로크하우스 소품숍 코너. 화분과 인형이 같이 진열돼 있어요.', likes: 104, createdAt: '2026-12-08T18:40:00'},
-    {id: 'seed-26', img: 'assets/visit-26.jpg', cafe: '로크하우스', region: '대전 중구 은행동', caption: '별 가랜드 걸린 창가 자리. 조명 켜지면 더 예뻐집니다.', likes: 127, createdAt: '2026-12-08T18:55:00'},
-    {id: 'seed-27', img: 'assets/visit-27.jpg', cafe: '멜로', region: '대전 서구 갈마', caption: '갈마동 멜로. 멜로 파르페와 딸기라떼. 파르페가 진짜 큽니다.', likes: 181, createdAt: '2026-12-11T14:05:00'},
+    { id: 'seed-27', images: ['assets/visit-27.jpg'], cafe: '멜로', region: '대전 서구 갈마', caption: '갈마동 멜로. 멜로 파르페와 딸기라떼. 파르페가 진짜 큽니다.', likes: 181, createdAt: '2026-12-11T14:05:00' },
+    { id: 'seed-14', images: ['assets/visit-14.jpg'], cafe: '썸머나츠', region: '대전 유성 원신흥', caption: '썸머나츠 트레이. 케이크도 컵도 전부 키티라서 먹기 전에 사진만 열 장 찍었어요.', likes: 187, createdAt: '2026-12-11T11:20:00' },
+    { id: 'seed-11', images: ['assets/visit-11.jpg', 'assets/visit-12.jpg', 'assets/visit-13.jpg'], cafe: '테르소', region: '경기 수원 행궁동', caption: '행궁동 테르소. 창가 고양이가 코인사를 해 주고, 수플레 나오는 20분 동안 골목 입구 화분 선반까지 구경했어요.', likes: 168, createdAt: '2026-12-10T15:40:00' },
+    { id: 'seed-6', images: ['assets/visit-02.jpg'], cafe: '시나모롤 스위트카페', region: '서울 마포구 홍대', caption: '들어가자마자 시나모롤 천국. 컵케이크부터 피치소다까지 다 귀여워서 사진만 열 장 찍었다.', likes: 138, createdAt: '2026-12-09T16:40:00' },
+    { id: 'seed-1', images: ['assets/visit-01.jpg'], cafe: '헬로키티 애플 카페', region: '서울 중구 명동', caption: '명동 들렀다가 키티 케이크. 귀여워서 못 먹을 뻔.', likes: 142, createdAt: '2026-12-08T15:20:00' },
+    { id: 'seed-2', images: ['assets/visit-03.jpg', 'assets/visit-15.jpg', 'assets/visit-16.jpg', 'assets/visit-17.jpg', 'assets/visit-18.jpg'], cafe: '더 티 캐디', region: '서울 마포구 연남', caption: '연남동 더 티 캐디. 3단 트레이 애프터눈티부터 벽 가득한 마리쥬 프레르 틴, 금색 거울 자리까지 — 테이블만 계속 찍게 됩니다.', likes: 154, createdAt: '2026-12-07T11:40:00' },
+    { id: 'seed-4', images: ['assets/visit-08.jpg', 'assets/visit-25.jpg', 'assets/visit-26.jpg'], cafe: '로크하우스', region: '대전 중구 은행동', caption: '은행동 로크하우스. 꿈돌이과일파르페에 소품숍 코너, 별 가랜드 걸린 창가 자리까지 한 바퀴 돌았어요.', likes: 131, createdAt: '2026-12-05T18:05:00' },
+    { id: 'seed-5', images: ['assets/visit-10.jpg', 'assets/visit-19.jpg', 'assets/visit-20.jpg', 'assets/visit-21.jpg'], cafe: '어스17', region: '강원 춘천', caption: '춘천 어스17. 돌담길 입구부터 잔디 마당, 해 질 무렵 하늘까지 다 예뻐요. 소양강 보면서 아인슈페너.', likes: 203, createdAt: '2026-12-04T17:30:00' },
+    { id: 'seed-7', images: ['assets/visit-04.jpg'], cafe: '토끼풀하우스', region: '인천 연수구 송도', caption: '송도 토끼풀하우스. 토끼 케이크에 파스텔 소품, 거울 포토존까지 한 바퀴 돌았다.', likes: 121, createdAt: '2026-12-03T15:10:00' },
+    { id: 'seed-8', images: ['assets/visit-06.jpg', 'assets/visit-05.jpg'], cafe: '미뉴브', region: '대전 중구 대흥', caption: '대흥동 미뉴브. 첫 방문엔 계절 메뉴, 두 번째엔 꿈돌이 크레이프 케이크. 계절이 바뀌어도 또 가게 됩니다.', likes: 96, createdAt: '2026-12-02T13:25:00' },
+    { id: 'seed-9', images: ['assets/visit-07.jpg', 'assets/visit-22.jpg', 'assets/visit-23.jpg', 'assets/visit-24.jpg'], cafe: '샤르망', region: '대전 중구 은행동', caption: '은행동 샤르망. 메론파르페부터 입구 리락쿠마, 캐릭터 스티커 벽까지 — 사진 찍을 자리가 끝없는 곳.', likes: 149, createdAt: '2026-12-01T19:05:00' },
+    { id: 'seed-10', images: ['assets/visit-09.jpg'], cafe: '카페 데오', region: '대전 서구 도안', caption: '도안동 카페 데오. 자정까지 해서 늦게 들르기 좋고, 딸기 빙수는 여름이 아니어도 맛있다.', likes: 104, createdAt: '2026-11-30T21:15:00' }
   ];
 
   var FEED_PICKS = [
@@ -4888,22 +4879,61 @@
     if (!state.session) return [];
     return store.keys('feed:' + state.session.id + ':')
       .map(function (key) { return store.get(key); })
-      .filter(function (f) { return f && f.img; })
+      .filter(function (f) { return f && feedPhotosOf(f).length; })
       .sort(function (a, b) { return new Date(b.createdAt) - new Date(a.createdAt); });
   }
 
-  // 체험 계정 · 간편로그인 첫 로그인에 예쁜 피드 27장을 채워 둡니다 (회원가입 계정은 빈 상태)
-  // 이미 예전에 5장만 채워 둔 브라우저도 빠진 사진만 채워 27장이 되도록 매번 확인합니다
-  function seedFeeds(userId) {
-    if (store.get('feedseeded-v3:' + userId)) return;
-    FEED_SEEDS.forEach(function (seed) {
-      if (store.get('feed:' + userId + ':' + seed.id)) return;
-      store.set('feed:' + userId + ':' + seed.id, {
-        id: seed.id, userId: userId, img: seed.img, cafe: seed.cafe, region: seed.region,
-        caption: seed.caption, likes: seed.likes, createdAt: seed.createdAt
+  // 한 게시물의 사진 목록 — images(여러 장) 배열과 img(한 장) 를 모두 받아 줍니다.
+  // 예전에 올린 피드처럼 img 한 장만 있어도 그대로 한 장짜리 게시물로 읽습니다.
+  function feedPhotosOf(feed) {
+    if (!feed) return [];
+    var out = [];
+    if (Array.isArray(feed.images)) {
+      feed.images.forEach(function (item) {
+        if (typeof item === 'string' && item) out.push(item);
+        else if (item && typeof item.src === 'string' && item.src) out.push(item.src);
       });
+    }
+    if (!out.length && feed.img) out.push(String(feed.img));
+    return out;
+  }
+
+  // 시드 피드를 저장소에 넣을 때의 모양 — img(한 장) + images(여러 장)를 함께 남겨
+  // 예전 코드와 새 코드가 같은 기록을 읽을 수 있게 합니다
+  function feedSeedRecord(seed, userId) {
+    var photos = feedPhotosOf(seed);
+    return {
+      id: seed.id, userId: userId, img: photos[0] || '', images: photos,
+      cafe: seed.cafe, region: seed.region, caption: seed.caption,
+      likes: seed.likes, createdAt: seed.createdAt
+    };
+  }
+
+  // 체험 계정 · 간편로그인 첫 로그인에 예쁜 피드를 채워 둡니다 (회원가입 계정은 빈 상태)
+  // v3 까지는 사진을 한 장씩 따로 올렸으므로, 같은 카페 사진을 한 게시물로 묶은 v4 로 한 번만 바꿔 줍니다.
+  // 예전 시드 키(seed-3 · seed-15 …)만 지우고, 내가 직접 올린 피드(fd…)는 그대로 둡니다.
+  var FEED_SEEDED_KEY = 'feedseeded-v4:';
+
+  function seedFeeds(userId) {
+    if (store.get(FEED_SEEDED_KEY + userId)) return;
+    var seedIds = FEED_SEEDS.map(function (seed) { return seed.id; });
+    store.keys('feed:' + userId + ':').forEach(function (key) {
+      var id = key.slice(key.lastIndexOf(':') + 1);
+      if (id.indexOf('seed-') !== 0) return;
+      if (seedIds.indexOf(id) !== -1) return;
+      store.remove(key);
     });
-    store.set('feedseeded-v3:' + userId, true);
+    FEED_SEEDS.forEach(function (seed) {
+      store.set('feed:' + userId + ':' + seed.id, feedSeedRecord(seed, userId));
+    });
+    store.set(FEED_SEEDED_KEY + userId, true);
+  }
+
+  // 여러 장 사진 표시 — 겹친 사각형 아이콘
+  function feedLayersIcon() {
+    return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<rect x="8" y="3.5" width="12.5" height="12.5" rx="3"/>' +
+      '<path d="M16.5 20.5H6.5a3 3 0 0 1-3-3v-10"/></svg>';
   }
 
   function feedGridHTML(list) {
@@ -4915,8 +4945,12 @@
       '</div>';
     }
     return '<div class="feedgrid">' + list.map(function (f) {
-      return '<button class="feedcell" type="button" data-feed="' + esc(f.id) + '" aria-label="' + esc(f.cafe || '카페') + ' 피드 보기">' +
-        '<img src="' + esc(f.img) + '" alt="' + esc(f.caption || f.cafe || '카페 피드 사진') + '" loading="lazy" decoding="async">' +
+      var photos = feedPhotosOf(f);
+      var n = photos.length;
+      return '<button class="feedcell" type="button" data-feed="' + esc(f.id) + '" aria-label="' +
+          esc((f.cafe || '카페') + ' 피드 보기' + (n > 1 ? ' · 사진 ' + n + '장' : '')) + '">' +
+        '<img src="' + esc(photos[0]) + '" alt="' + esc(f.caption || f.cafe || '카페 피드 사진') + '" loading="lazy" decoding="async">' +
+        (n > 1 ? '<span class="feedcell__count" aria-hidden="true">' + feedLayersIcon() + n + '</span>' : '') +
         '<span class="feedcell__hover">' +
           '<span class="feedcell__likes">♥ ' + Number(f.likes || 0).toLocaleString('ko-KR') + '</span>' +
           '<span class="feedcell__cafe">' + esc(f.cafe || '') + '</span>' +
@@ -4927,11 +4961,14 @@
 
   // ---- 피드 공통 (내 피드 + 커뮤니티에 공개되는 피드) ----
   function normalizeFeed(f) {
+    var photos = feedPhotosOf(f);
     return {
       id: f.id,
       userId: f.userId || '',
       nick: f.nick || '카페모아',
-      img: f.img,
+      img: photos[0] || '',
+      images: photos,
+      photos: photos,
       cafe: f.cafe || '',
       region: f.region || '',
       caption: f.caption || '',
@@ -4947,14 +4984,14 @@
     var out = SEED_FEEDS.map(normalizeFeed);
     FEED_SEEDS.forEach(function (f) {
       out.push(normalizeFeed({
-        id: f.id, userId: 'seed-visit', nick: '새이', img: f.img, cafe: f.cafe,
-        region: f.region, caption: f.caption, likes: f.likes, createdAt: f.createdAt
+        id: f.id, userId: 'seed-visit', nick: '새이', img: feedPhotosOf(f)[0], images: feedPhotosOf(f),
+        cafe: f.cafe, region: f.region, caption: f.caption, likes: f.likes, createdAt: f.createdAt
       }));
     });
     if (state.session) {
       store.keys('feed:' + state.session.id + ':').forEach(function (key) {
         var f = store.get(key);
-        if (!f || !f.img) return;
+        if (!f || !feedPhotosOf(f).length) return;
         if (FEED_SEEDS.some(function (seed) { return seed.id === f.id; })) return; // 위에서 이미 공개한 사진
         out.push(normalizeFeed(f));
       });
@@ -4966,9 +5003,21 @@
     for (var i = 0; i < SEED_FEEDS.length; i += 1) {
       if (SEED_FEEDS[i].id === feedId) return normalizeFeed(SEED_FEEDS[i]);
     }
-    if (!state.session) return null;
-    var own = store.get('feed:' + state.session.id + ':' + feedId);
-    return own ? normalizeFeed(own) : null;
+    if (state.session) {
+      var own = store.get('feed:' + state.session.id + ':' + feedId);
+      if (own) return normalizeFeed(own);
+    }
+    // 로그인하지 않은 방문자도 커뮤니티에 공개된 '새이'의 피드는 열어 볼 수 있습니다
+    for (var j = 0; j < FEED_SEEDS.length; j += 1) {
+      if (FEED_SEEDS[j].id === feedId) {
+        return normalizeFeed({
+          id: FEED_SEEDS[j].id, userId: 'seed-visit', nick: '새이', images: feedPhotosOf(FEED_SEEDS[j]),
+          cafe: FEED_SEEDS[j].cafe, region: FEED_SEEDS[j].region, caption: FEED_SEEDS[j].caption,
+          likes: FEED_SEEDS[j].likes, createdAt: FEED_SEEDS[j].createdAt
+        });
+      }
+    }
+    return null;
   }
 
   function feedLikeCount(feed) {
@@ -5119,6 +5168,122 @@
       (feed.mine ? '' : '<button class="act act--dm" type="button" data-dm-open="' + esc(feed.nick) + '">1:1 메시지</button>');
   }
 
+  /* --- 사진 넘기기 (인스타그램식 캐러셀) ---
+     좌우 화살표 · 점 인디케이터 · 1 / N 카운터 · 옆으로 밀기(스와이프)
+     커뮤니티 피드 카드와 상세 모달이 같은 마크업을 씁니다. */
+  function feedCarouselHTML(feed, mode) {
+    var photos = (feed && feed.photos && feed.photos.length) ? feed.photos : feedPhotosOf(feed);
+    var n = photos.length;
+    if (!n) return '';
+    var card = mode === 'card';
+    var alt = feed.caption || feed.cafe || '카페 피드 사진';
+    var slides = photos.map(function (src, i) {
+      var img = '<img src="' + esc(src) + '" alt="' + esc(alt) + (n > 1 ? ' · 사진 ' + (i + 1) + '/' + n : '') + '"' +
+        ' draggable="false"' + (i === 0 ? '' : ' loading="lazy"') + ' decoding="async">';
+      if (card) {
+        return '<button class="fc__slide" type="button" data-feed="' + esc(feed.id) + '" tabindex="' + (i === 0 ? '0' : '-1') + '"' +
+          (i === 0 ? '' : ' aria-hidden="true"') +
+          ' aria-label="' + esc((feed.cafe || '카페') + ' 피드 크게 보기' + (n > 1 ? ' (사진 ' + (i + 1) + '/' + n + ')' : '')) + '">' + img + '</button>';
+      }
+      return '<div class="fc__slide"' + (i === 0 ? '' : ' aria-hidden="true"') + '>' + img + '</div>';
+    }).join('');
+
+    var extras = '';
+    if (n > 1) {
+      var dots = photos.map(function (src, i) {
+        return '<button class="fc__dot' + (i === 0 ? ' is-on' : '') + '" type="button" data-fc-to="' + i + '"' +
+          ' aria-label="' + (i + 1) + '번째 사진 보기"' + (i === 0 ? ' aria-current="true"' : '') + '></button>';
+      }).join('');
+      extras = '<button class="fc__nav fc__nav--prev" type="button" data-fc-prev="1" aria-label="이전 사진" disabled>' + chevronIcon('prev') + '</button>' +
+        '<button class="fc__nav fc__nav--next" type="button" data-fc-next="1" aria-label="다음 사진">' + chevronIcon('next') + '</button>' +
+        '<span class="fc__count" aria-live="polite"><b>1</b> / ' + n + '</span>' +
+        '<div class="fc__dots">' + dots + '</div>';
+    }
+
+    return '<div class="fc fc--' + (card ? 'card' : 'detail') + '" data-fc="' + esc(feed.id) + '" data-count="' + n + '" data-index="0"' +
+      ' role="group" aria-roledescription="사진 넘기기" aria-label="' + esc((feed.cafe || '카페') + ' 사진 ' + n + '장') + '">' +
+      '<div class="fc__viewport"><div class="fc__track">' + slides + '</div></div>' +
+      extras +
+    '</div>';
+  }
+
+  function fcRootOf(el) {
+    return (el && el.closest) ? el.closest('[data-fc]') : null;
+  }
+
+  // n번째 사진으로 — 처음·끝에서는 화살표가 멈춥니다
+  function fcGo(root, index, animate) {
+    if (!root) return;
+    var n = Number(root.getAttribute('data-count')) || 0;
+    if (n < 1) return;
+    index = Math.max(0, Math.min(n - 1, Number(index) || 0));
+    root.setAttribute('data-index', String(index));
+
+    var track = $('.fc__track', root);
+    if (track) {
+      if (animate === false) track.classList.add('is-noanim');
+      track.style.transform = 'translate3d(' + (-index * 100) + '%, 0, 0)';
+      if (animate === false) { void track.offsetWidth; track.classList.remove('is-noanim'); }
+    }
+    var count = $('.fc__count', root);
+    if (count) count.innerHTML = '<b>' + (index + 1) + '</b> / ' + n;
+    $$('.fc__dot', root).forEach(function (dot) {
+      var on = Number(dot.getAttribute('data-fc-to')) === index;
+      dot.classList.toggle('is-on', on);
+      if (on) dot.setAttribute('aria-current', 'true'); else dot.removeAttribute('aria-current');
+    });
+    $$('.fc__slide', root).forEach(function (slide, i) {
+      var on = i === index;
+      if (on) slide.removeAttribute('aria-hidden'); else slide.setAttribute('aria-hidden', 'true');
+      if (slide.tagName === 'BUTTON') slide.tabIndex = on ? 0 : -1;
+    });
+    var prev = $('.fc__nav--prev', root);
+    var next = $('.fc__nav--next', root);
+    if (prev) prev.disabled = index <= 0;
+    if (next) next.disabled = index >= n - 1;
+  }
+
+  function feedCarouselStep(el, dir) {
+    var root = fcRootOf(el);
+    if (!root) return;
+    fcGo(root, (Number(root.getAttribute('data-index')) || 0) + dir, true);
+  }
+
+  // 사진을 옆으로 밀어 넘기기 (손가락 · 마우스 모두) — 민 뒤에는 상세가 열리지 않게 막습니다
+  var fcSwipe = { el: null, x: 0, y: 0 };
+  var fcClickBlockUntil = 0;
+
+  function blockNextClick(ms) { fcClickBlockUntil = Date.now() + (ms || 320); }
+
+  document.addEventListener('pointerdown', function (e) {
+    var vp = (e.target instanceof Element) ? e.target.closest('.fc__viewport') : null;
+    if (!vp) { fcSwipe.el = null; return; }
+    fcSwipe.el = vp;
+    fcSwipe.x = e.clientX;
+    fcSwipe.y = e.clientY;
+  });
+
+  document.addEventListener('pointercancel', function () { fcSwipe.el = null; });
+
+  // 사진을 끌면 브라우저 기본 끌기가 시작되어 스와이프가 취소되므로, 캐러셀 안에서는 끌기를 막습니다
+  document.addEventListener('dragstart', function (e) {
+    var el = e.target instanceof Element ? e.target : null;
+    if (el && el.closest('.fc__viewport')) e.preventDefault();
+  });
+
+  document.addEventListener('pointerup', function (e) {
+    if (!fcSwipe.el) return;
+    var vp = fcSwipe.el;
+    fcSwipe.el = null;
+    var root = fcRootOf(vp);
+    if (!root) return;
+    var dx = e.clientX - fcSwipe.x;
+    var dy = e.clientY - fcSwipe.y;
+    if (Math.abs(dx) < 36 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+    fcGo(root, (Number(root.getAttribute('data-index')) || 0) + (dx < 0 ? 1 : -1), true);
+    blockNextClick(360);
+  });
+
   function feedCardHTML(feed) {
     var open = state.openFeedComments.indexOf(feed.id) !== -1;
     return '<article class="feedpost" data-feed-card="' + esc(feed.id) + '">' +
@@ -5130,9 +5295,7 @@
         '</span>' +
         '<span class="post__cat post__cat--feed">사진 피드</span>' +
       '</div>' +
-      '<button class="feedpost__photo" type="button" data-feed="' + esc(feed.id) + '" aria-label="' + esc(feed.cafe) + ' 피드 크게 보기">' +
-        '<img src="' + esc(feed.img) + '" alt="' + esc(feed.caption || feed.cafe) + '" loading="lazy" decoding="async">' +
-      '</button>' +
+      feedCarouselHTML(feed, 'card') +
       '<div class="feedpost__body">' +
         '<div class="feedpost__tags">' +
           '<span class="tag tag--pink">' + esc(feed.cafe) + '</span>' +
@@ -5145,36 +5308,93 @@
     '</article>';
   }
 
+  // 한 게시물에 담을 수 있는 사진 수 (localStorage 용량을 생각해 6장까지)
+  var MAX_FEED_PHOTOS = 6;
+
   function feedPreviewHTML() {
-    var d = state.feedDraft;
-    if (!d.img) return '<span class="feedform__hint">사진을 고르면 여기에 미리 보입니다</span>';
-    return '<img src="' + esc(d.img) + '" alt="선택한 사진 미리보기">';
+    var imgs = (state.feedDraft.images || []);
+    if (!imgs.length) return '<span class="feedform__hint">사진을 고르면 여기에 미리 보입니다</span>';
+    return '<div class="feedthumbs">' + imgs.map(function (src, i) {
+      return '<span class="feedthumb">' +
+        '<img src="' + esc(src) + '" alt="선택한 사진 ' + (i + 1) + '">' +
+        (i === 0 ? '<span class="feedthumb__rep">대표</span>' : '') +
+        '<button class="feedthumb__rm" type="button" data-feedphoto-rm="' + i + '" aria-label="' + (i + 1) + '번째 사진 빼기">×</button>' +
+      '</span>';
+    }).join('') + '</div>' +
+    '<p class="feedform__hint">' + imgs.length + '장 선택 · 첫 사진이 대표 사진이 되고, 게시물에서 옆으로 넘겨 볼 수 있습니다</p>';
   }
 
   function renderFeedPreview() {
     var box = $('#feedPreview');
     if (box) box.innerHTML = feedPreviewHTML();
+    var picked = state.feedDraft.images || [];
     $$('[data-feedpick]').forEach(function (b) {
-      b.classList.toggle('is-active', b.getAttribute('data-feedpick') === state.feedDraft.img);
+      var at = picked.indexOf(b.getAttribute('data-feedpick'));
+      b.classList.toggle('is-active', at !== -1);
+      b.setAttribute('aria-pressed', at !== -1 ? 'true' : 'false');
+      var mark = $('.feedpick__n', b);
+      if (at !== -1) {
+        if (!mark) { mark = document.createElement('span'); mark.className = 'feedpick__n'; b.appendChild(mark); }
+        mark.textContent = String(at + 1);
+      } else if (mark) {
+        mark.parentNode.removeChild(mark);
+      }
     });
+  }
+
+  // 고른 사진들을 차례로 줄여 초안에 담습니다 (고른 순서 그대로)
+  function addFeedPhotos(files) {
+    var draft = state.feedDraft;
+    var images = Array.isArray(draft.images) ? draft.images : (draft.images = []);
+    var room = MAX_FEED_PHOTOS - images.length;
+    if (room <= 0) { toast('사진은 한 게시물에 ' + MAX_FEED_PHOTOS + '장까지 올릴 수 있습니다'); return; }
+    var picked = files.filter(function (f) { return /^image\//.test(f.type || ''); }).slice(0, room);
+    if (!picked.length) { toast('이미지 파일만 올릴 수 있습니다'); return; }
+    if (files.length > room) toast('한 게시물에 ' + MAX_FEED_PHOTOS + '장까지라 ' + room + '장만 담았습니다');
+
+    var nameEl = $('#feedFileName');
+    if (nameEl) {
+      var names = picked.map(function (f) { return f.name || '사진'; });
+      nameEl.textContent = names.join(', ').slice(0, 44);
+      var box = nameEl.closest('.filefield');
+      if (box) box.classList.add('is-filled');
+    }
+
+    var i = 0;
+    var failed = 0;
+    function next() {
+      if (i >= picked.length) {
+        if (failed) toast('일부 사진을 읽지 못했습니다');
+        renderFeedPreview();
+        return;
+      }
+      var file = picked[i];
+      i += 1;
+      resizeImageFile(file, function (dataUrl) {
+        if (dataUrl && images.length < MAX_FEED_PHOTOS) images.push(dataUrl);
+        else failed += 1;
+        next();
+      });
+    }
+    next();
   }
 
   function feedComposeHTML() {
     return '<form class="feedform" id="feedForm" novalidate>' +
       '<div class="field">' +
-        '<span class="field__label">내 사진 첨부</span>' +
+        '<span class="field__label">내 사진 첨부 <span class="taste__hint">여러 장 가능</span></span>' +
         '<label class="filefield" for="feedFile">' +
           '<svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="6" width="17" height="13" rx="3"/><circle cx="12" cy="12.5" r="3"/><path d="M16.5 6 15 3.8h-6L7.5 6"/></svg>' +
           '<span class="filefield__text" id="feedFileName">사진 선택 (JPG · PNG)</span>' +
-          '<input class="filefield__input" id="feedFile" type="file" accept="image/*">' +
+          '<input class="filefield__input" id="feedFile" type="file" accept="image/*" multiple>' +
         '</label>' +
-        '<p class="field__hint">선택한 사진은 최대 600px·JPEG로 줄여 저장됩니다.</p>' +
+        '<p class="field__hint">한 게시물에 ' + MAX_FEED_PHOTOS + '장까지 · 고른 사진은 600px·JPEG로 줄여 저장됩니다.</p>' +
       '</div>' +
       '<div class="feedform__preview" id="feedPreview">' + feedPreviewHTML() + '</div>' +
       '<p class="feedform__label">기본 감성 사진에서 빠르게 고르기</p>' +
-      '<div class="feedpicks" role="group" aria-label="기본 사진 선택">' +
+      '<div class="feedpicks" role="group" aria-label="기본 사진 선택 — 누르면 여러 장 담깁니다">' +
         FEED_PICKS.map(function (src) {
-          return '<button class="feedpick" type="button" data-feedpick="' + esc(src) + '" aria-label="기본 사진 선택">' +
+          return '<button class="feedpick" type="button" data-feedpick="' + esc(src) + '" aria-pressed="false" aria-label="기본 사진 선택">' +
             '<img src="' + esc(src) + '" alt="" loading="lazy" decoding="async"></button>';
         }).join('') +
       '</div>' +
@@ -5202,7 +5422,7 @@
 
   function openFeedCompose() {
     if (!state.session) { openAuthModal('피드를 올리려면 로그인이 필요합니다'); return; }
-    state.feedDraft = { img: '', cafe: '', region: '', caption: '', error: '' };
+    state.feedDraft = { images: [], cafe: '', region: '', caption: '', error: '' };
     openModal('새 피드 올리기', feedComposeHTML());
     setTimeout(function () {
       var el = $('#feedCafe');
@@ -5250,13 +5470,14 @@
     var region = (regionEl ? regionEl.value : '').trim();
     var caption = (captionEl ? captionEl.value : '').trim().slice(0, 90);
 
-    if (!state.feedDraft.img) { fail('사진을 선택해 주세요.'); return; }
+    var images = (state.feedDraft.images || []).slice(0, MAX_FEED_PHOTOS);
+    if (!images.length) { fail('사진을 한 장 이상 선택해 주세요.'); return; }
     if (cafe.length < 1) { fail('카페 이름을 입력해 주세요.'); return; }
 
     var id = uid('fd');
     var saved = store.set('feed:' + state.session.id + ':' + id, {
-      id: id, userId: state.session.id, nick: state.session.nick, img: state.feedDraft.img, cafe: cafe, region: region,
-      caption: caption, likes: 0, createdAt: new Date().toISOString(), visibility: 'public'
+      id: id, userId: state.session.id, nick: state.session.nick, img: images[0], images: images,
+      cafe: cafe, region: region, caption: caption, likes: 0, createdAt: new Date().toISOString(), visibility: 'public'
     });
     if (!saved) { fail('사진 용량이 커서 저장하지 못했습니다. 다른 사진으로 시도해 주세요.'); return; }
 
@@ -5271,7 +5492,7 @@
     var cafe = null;
     for (var i = 0; i < CAFES.length; i += 1) if (CAFES[i].name === feed.cafe) cafe = CAFES[i];
     return '<article class="feeddetail">' +
-      '<div class="feeddetail__media"><img src="' + esc(feed.img) + '" alt="' + esc(feed.caption || feed.cafe) + '"></div>' +
+      '<div class="feeddetail__media">' + feedCarouselHTML(feed, 'detail') + '</div>' +
       '<div class="feeddetail__body">' +
         '<div class="feeddetail__writer">' +
           '<span class="feedpost__avatar" aria-hidden="true">' + esc((feed.nick || 'C').slice(0, 1)) + '</span>' +
@@ -6091,6 +6312,8 @@
   document.addEventListener('click', function (e) {
     var target = e.target instanceof Element ? e.target : null;
     if (!target) return;
+    // 사진을 밀어 넘긴 직후의 클릭은 상세 열기로 이어지지 않게 합니다
+    if (Date.now() < fcClickBlockUntil) { e.preventDefault(); return; }
 
     // 카페 지도 — 핀 · 권역 클릭 (버튼이 아닌 SVG 요소라 먼저 처리합니다)
     var mapPin = target.closest('[data-map-cafe]');
@@ -6146,6 +6369,11 @@
 
     // 즐겨찾기
     if (ds.fav) { toggleFavorite(ds.fav); return; }
+
+    // 피드 사진 넘기기 (좌우 화살표 · 점 인디케이터)
+    if (ds.fcPrev !== undefined) { feedCarouselStep(btn, -1); return; }
+    if (ds.fcNext !== undefined) { feedCarouselStep(btn, 1); return; }
+    if (ds.fcTo !== undefined) { fcGo(fcRootOf(btn), Number(ds.fcTo), true); return; }
 
     // 카페 상세 — 소개 사진 갤러리(좌우 화살표 · 썸네일)
     if (ds.galPrev !== undefined) { galleryGo(gallery.index - 1); return; }
@@ -6282,7 +6510,21 @@
     if (ds.profilePhotoReset) { state.profileDraft.photo = ''; renderProfilePhoto(); return; }
     if (ds.heroDot !== undefined) { heroGoTo(ds.heroDot); return; }
     if (ds.feedNew) { openFeedCompose(); return; }
-    if (ds.feedpick) { state.feedDraft.img = ds.feedpick; renderFeedPreview(); return; }
+    if (ds.feedpick) {
+      var picks = state.feedDraft.images || (state.feedDraft.images = []);
+      var at = picks.indexOf(ds.feedpick);
+      if (at !== -1) picks.splice(at, 1);
+      else if (picks.length >= MAX_FEED_PHOTOS) toast('사진은 한 게시물에 ' + MAX_FEED_PHOTOS + '장까지 올릴 수 있습니다');
+      else picks.push(ds.feedpick);
+      renderFeedPreview();
+      return;
+    }
+    if (ds.feedphotoRm !== undefined) {
+      var rmList = state.feedDraft.images || [];
+      rmList.splice(Number(ds.feedphotoRm), 1);
+      renderFeedPreview();
+      return;
+    }
     if (ds.feedDelConfirm) { deleteFeed(ds.feedDelConfirm); return; }
     if (ds.feedDel) { askDeleteFeed(ds.feedDel); return; }
     if (ds.feed) { openFeedDetail(ds.feed); return; }
@@ -6421,20 +6663,11 @@
     }
     if (el.id === 'communitySort') { state.communitySort = el.value; renderCommunity(); }
     if (el.id === 'feedFile') {
-      var file = el.files && el.files[0];
-      if (!file) return;
-      if (!/^image\//.test(file.type)) { toast('이미지 파일만 올릴 수 있습니다'); return; }
-      resizeImageFile(file, function (dataUrl) {
-        if (!dataUrl) { toast('이미지를 읽지 못했습니다'); return; }
-        state.feedDraft.img = dataUrl;
-        var nameEl = $('#feedFileName');
-        if (nameEl) {
-          nameEl.textContent = file.name || '선택한 사진';
-          var box = nameEl.closest('.filefield');
-          if (box) box.classList.add('is-filled');
-        }
-        renderFeedPreview();
-      });
+      var files = Array.prototype.slice.call(el.files || []);
+      if (!files.length) return;
+      addFeedPhotos(files);
+      el.value = ''; // 같은 사진을 다시 골라도 담기도록
+      return;
     }
     if (el.id === 'reviewPhotoInput') {
       var rfile = el.files && el.files[0];
@@ -6515,6 +6748,17 @@
         return;
       }
     }
+    // 피드 상세의 사진도 키보드 좌우 키로 넘깁니다
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      var fcRoot = $('#modal [data-fc]');
+      var fcActive = document.activeElement;
+      var fcTyping = fcActive && (fcActive.tagName === 'INPUT' || fcActive.tagName === 'TEXTAREA' || fcActive.isContentEditable);
+      if (fcRoot && !fcTyping && (Number(fcRoot.getAttribute('data-count')) || 0) > 1) {
+        e.preventDefault();
+        fcGo(fcRoot, (Number(fcRoot.getAttribute('data-index')) || 0) + (e.key === 'ArrowRight' ? 1 : -1), true);
+        return;
+      }
+    }
     if (e.key === 'Tab') {
       var focusables = $$('#modal button, #modal input, #modal select, #modal textarea, #modal a[href]')
         .filter(function (node) { return !node.disabled && node.offsetParent !== null; });
@@ -6565,6 +6809,8 @@
   function init() {
     var session = store.get('session');
     if (session && session.id && session.nick) state.session = session;
+    // 다시 열었을 때도 시드 피드가 최신 모양(같은 카페 사진 묶음)인지 한 번 확인합니다
+    if (state.session) seedFeeds(state.session.id);
 
     bindPriceRange();
     renderAll();
