@@ -1919,13 +1919,52 @@
      3. 전역 상태
      ========================================================== */
 
+  /* ----------------------------------------------------------
+     가격대 범위 — 카페 대표 가격의 실제 최소~최대를 500원 단위로 넓혀
+     카페 찾기의 두 손잡이 바(최소~최대) 범위로 씁니다.
+     ---------------------------------------------------------- */
+  var PRICE_STEP = 500;
+  var PRICE_RANGE = (function () {
+    var lo = Infinity, hi = -Infinity;
+    CAFES.forEach(function (c) {
+      var p = Number(c.price);
+      if (!isFinite(p)) return;
+      if (p < lo) lo = p;
+      if (p > hi) hi = p;
+    });
+    if (!isFinite(lo) || !isFinite(hi)) { lo = 0; hi = 10000; }
+    var min = Math.floor(lo / PRICE_STEP) * PRICE_STEP;
+    var max = Math.ceil(hi / PRICE_STEP) * PRICE_STEP;
+    if (max <= min) max = min + PRICE_STEP;
+    return { min: min, max: max, step: PRICE_STEP };
+  })();
+
+  function snapPrice(value) {
+    var n = Number(value);
+    if (!isFinite(n)) return PRICE_RANGE.min;
+    return Math.min(PRICE_RANGE.max, Math.max(PRICE_RANGE.min, Math.round(n / PRICE_STEP) * PRICE_STEP));
+  }
+
+  // 빠른 선택 — 기존 가격대 칩을 그대로 범위로 옮긴 것 (전체 / 4천 원 이하 / 5~6천 원대 / 7천 원 이상)
+  var PRICE_PRESETS = [
+    { key: 'all', label: '전체', min: PRICE_RANGE.min, max: PRICE_RANGE.max },
+    { key: 'low', label: '4천 원 이하', min: PRICE_RANGE.min, max: 4000 },
+    { key: 'mid', label: '5~6천 원대', min: 4500, max: 6500 },
+    { key: 'high', label: '7천 원 이상', min: 7000, max: PRICE_RANGE.max }
+  ].map(function (p) {
+    var lo = snapPrice(p.min), hi = snapPrice(p.max);
+    if (hi < lo) hi = lo;
+    return { key: p.key, label: p.label, min: lo, max: hi };
+  });
+
   var state = {
     view: 'home',
     // 카페 찾기(조건 검색) 상태 — 지역은 권역(area) → 세부 지역(district) 2단계
     query: '',
     area: '',
     district: '',
-    prices: [],
+    priceMin: PRICE_RANGE.min,
+    priceMax: PRICE_RANGE.max,
     moods: [],
     menuCat: '',
     tags: [],
@@ -2043,6 +2082,231 @@
       if (PRICE_BANDS[i].test(price)) return PRICE_BANDS[i];
     }
     return PRICE_BANDS[1];
+  }
+
+  /* ----------------------------------------------------------
+     가격대 범위 — 상태 · 계산 · 렌더링
+     ---------------------------------------------------------- */
+
+  function priceInRange(price, lo, hi) {
+    return Number(price) >= lo && Number(price) <= hi;
+  }
+
+  function priceRangeIsFull() {
+    return state.priceMin <= PRICE_RANGE.min && state.priceMax >= PRICE_RANGE.max;
+  }
+
+  function countInPriceRange(lo, hi) {
+    return CAFES.filter(function (c) { return priceInRange(c.price, lo, hi); }).length;
+  }
+
+  // 범위를 바꾸고 화면(바 · 결과 목록 · 요약)을 함께 갱신합니다.
+  function setPriceRange(lo, hi) {
+    state.priceMin = snapPrice(lo);
+    state.priceMax = snapPrice(hi);
+    if (state.priceMax - state.priceMin < PRICE_STEP) {
+      state.priceMax = Math.min(PRICE_RANGE.max, state.priceMin + PRICE_STEP);
+      state.priceMin = Math.max(PRICE_RANGE.min, state.priceMax - PRICE_STEP);
+    }
+  }
+
+  function renderPricePresets() {
+    var box = $('#priceChips');
+    if (!box) return;
+    box.innerHTML = PRICE_PRESETS.map(function (p) {
+      var on = p.key === 'all'
+        ? priceRangeIsFull()
+        : (state.priceMin === p.min && state.priceMax === p.max);
+      return '<button class="chip' + (on ? ' is-active' : '') + '" type="button" data-price="' + esc(p.key) + '" aria-pressed="' + on + '">' +
+        esc(p.label) + '<span class="chip__count">' + countInPriceRange(p.min, p.max) + '</span></button>';
+    }).join('');
+  }
+
+  function renderPriceRange() {
+    var bar = $('#priceBar');
+    if (!bar) return;
+
+    var span = PRICE_RANGE.max - PRICE_RANGE.min;
+    var pmin = span > 0 ? (state.priceMin - PRICE_RANGE.min) / span : 0;
+    var pmax = span > 0 ? (state.priceMax - PRICE_RANGE.min) / span : 1;
+    bar.style.setProperty('--pmin', pmin.toFixed(5));
+    bar.style.setProperty('--pmax', pmax.toFixed(5));
+
+    var minText = won(state.priceMin);
+    var maxText = won(state.priceMax);
+    var minLabel = $('#priceMinText'); if (minLabel) minLabel.textContent = minText;
+    var maxLabel = $('#priceMaxText'); if (maxLabel) maxLabel.textContent = maxText;
+    var minBubble = $('#priceBubbleMin'); if (minBubble) minBubble.textContent = minText;
+    var maxBubble = $('#priceBubbleMax'); if (maxBubble) maxBubble.textContent = maxText;
+
+    var countLabel = $('#priceRangeCount');
+    if (countLabel) countLabel.textContent = '카페 ' + countInPriceRange(state.priceMin, state.priceMax) + '곳';
+
+    // 직접 입력 칸은 입력 중인 칸을 건드리지 않습니다
+    var minInput = $('#priceMinInput');
+    if (minInput && document.activeElement !== minInput) minInput.value = state.priceMin.toLocaleString('ko-KR');
+    var maxInput = $('#priceMaxInput');
+    if (maxInput && document.activeElement !== maxInput) maxInput.value = state.priceMax.toLocaleString('ko-KR');
+
+    var scaleMin = $('#priceScaleMin'); if (scaleMin) scaleMin.textContent = won(PRICE_RANGE.min);
+    var scaleMax = $('#priceScaleMax'); if (scaleMax) scaleMax.textContent = won(PRICE_RANGE.max);
+
+    var thumbMin = $('#priceThumbMin');
+    if (thumbMin) {
+      thumbMin.setAttribute('aria-valuemin', PRICE_RANGE.min);
+      thumbMin.setAttribute('aria-valuemax', PRICE_RANGE.max);
+      thumbMin.setAttribute('aria-valuenow', state.priceMin);
+      thumbMin.setAttribute('aria-valuetext', minText + ' 이상');
+    }
+    var thumbMax = $('#priceThumbMax');
+    if (thumbMax) {
+      thumbMax.setAttribute('aria-valuemin', PRICE_RANGE.min);
+      thumbMax.setAttribute('aria-valuemax', PRICE_RANGE.max);
+      thumbMax.setAttribute('aria-valuenow', state.priceMax);
+      thumbMax.setAttribute('aria-valuetext', maxText + ' 이하');
+    }
+  }
+
+  // 두 손잡이 바 조작 — 드래그 · 트랙 클릭 · 키보드 · 직접 입력
+  function bindPriceRange() {
+    var bar = $('#priceBar');
+    var thumbMin = $('#priceThumbMin');
+    var thumbMax = $('#priceThumbMax');
+    if (!bar || !thumbMin || !thumbMax) return;
+
+    // CSS 의 --thumb(28px) 과 맞춘 손잡이 반지름 — 바 끝에서 손잡이가 잘리지 않게
+    function thumbHalf() {
+      return parseFloat(getComputedStyle(bar).getPropertyValue('--thumb')) / 2 || 14;
+    }
+    function ratioOf(value) {
+      var span = PRICE_RANGE.max - PRICE_RANGE.min;
+      return span > 0 ? (value - PRICE_RANGE.min) / span : 0;
+    }
+    function valueAt(clientX) {
+      var rect = bar.getBoundingClientRect();
+      var half = thumbHalf();
+      var usable = Math.max(1, rect.width - half * 2);
+      return PRICE_RANGE.min + ((clientX - rect.left - half) / usable) * (PRICE_RANGE.max - PRICE_RANGE.min);
+    }
+    function centerPx(which) {
+      var rect = bar.getBoundingClientRect();
+      var half = thumbHalf();
+      var usable = Math.max(1, rect.width - half * 2);
+      return rect.left + half + usable * ratioOf(which === 'min' ? state.priceMin : state.priceMax);
+    }
+
+    var drag = '';
+    var grabOffset = 0;
+    var gridFrame = 0;
+
+    // 끌고 있는 동안에는 프레임마다 한 번만 목록을 다시 그립니다
+    function scheduleGrid() {
+      if (gridFrame) return;
+      gridFrame = window.requestAnimationFrame(function () { gridFrame = 0; renderGrid(); });
+    }
+
+    function apply(which, value) {
+      var next = snapPrice(value);
+      if (which === 'min') {
+        var hi = state.priceMax - PRICE_STEP;
+        state.priceMin = Math.min(next, hi);
+      } else {
+        var lo = state.priceMin + PRICE_STEP;
+        state.priceMax = Math.max(next, lo);
+      }
+      renderPriceRange();
+      renderPricePresets();
+      scheduleGrid();
+    }
+
+    function startDrag(which, e) {
+      drag = which;
+      (which === 'min' ? thumbMin : thumbMax).classList.add('is-dragging');
+      try { bar.setPointerCapture(e.pointerId); } catch (err) { /* 구형 브라우저 */ }
+    }
+    function endDrag(e) {
+      if (!drag) return;
+      (drag === 'min' ? thumbMin : thumbMax).classList.remove('is-dragging');
+      drag = '';
+      try { bar.releasePointerCapture(e.pointerId); } catch (err) { /* 무시 */ }
+    }
+
+    bar.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      var hitThumb = e.target && e.target.closest ? e.target.closest('.pricerange__thumb') : null;
+      var which;
+      if (hitThumb) {
+        which = hitThumb === thumbMin ? 'min' : 'max';
+        grabOffset = e.clientX - centerPx(which);
+      } else {
+        which = Math.abs(e.clientX - centerPx('min')) <= Math.abs(e.clientX - centerPx('max')) ? 'min' : 'max';
+        grabOffset = 0;
+        apply(which, valueAt(e.clientX));
+      }
+      startDrag(which, e);
+      if (hitThumb && hitThumb.focus) hitThumb.focus({ preventScroll: true });
+      e.preventDefault();
+    });
+
+    bar.addEventListener('pointermove', function (e) {
+      if (!drag) return;
+      apply(drag, valueAt(e.clientX - grabOffset));
+    });
+    bar.addEventListener('pointerup', endDrag);
+    bar.addEventListener('pointercancel', endDrag);
+
+    // 키보드 — ←/→ 500원, PageUp/PageDown 2,500원, Home/End 양 끝
+    function bindKeys(el, which) {
+      el.addEventListener('keydown', function (e) {
+        var cur = which === 'min' ? state.priceMin : state.priceMax;
+        var next;
+        switch (e.key) {
+          case 'ArrowLeft': case 'ArrowDown': next = cur - PRICE_STEP; break;
+          case 'ArrowRight': case 'ArrowUp': next = cur + PRICE_STEP; break;
+          case 'PageDown': next = cur - PRICE_STEP * 5; break;
+          case 'PageUp': next = cur + PRICE_STEP * 5; break;
+          case 'Home': next = PRICE_RANGE.min; break;
+          case 'End': next = PRICE_RANGE.max; break;
+          default: return;
+        }
+        e.preventDefault();
+        apply(which, next);
+        el.focus({ preventScroll: true });
+      });
+    }
+    bindKeys(thumbMin, 'min');
+    bindKeys(thumbMax, 'max');
+
+    // 직접 입력 — 입력이 멈추면 0.45초 뒤 반영, 포커스를 떠나거나 Enter 를 누르면 바로 반영
+    function commitInput(which) {
+      var input = $(which === 'min' ? '#priceMinInput' : '#priceMaxInput');
+      if (!input) return;
+      var digits = String(input.value).replace(/[^0-9]/g, '');
+      var fallback = which === 'min' ? state.priceMin : state.priceMax;
+      apply(which, digits === '' ? fallback : parseInt(digits, 10));
+      input.value = (which === 'min' ? state.priceMin : state.priceMax).toLocaleString('ko-KR');
+    }
+
+    var timers = { min: 0, max: 0 };
+    ['min', 'max'].forEach(function (which) {
+      var input = $(which === 'min' ? '#priceMinInput' : '#priceMaxInput');
+      if (!input) return;
+      input.addEventListener('input', function () {
+        clearTimeout(timers[which]);
+        timers[which] = setTimeout(function () { commitInput(which); }, 450);
+      });
+      input.addEventListener('change', function () {
+        clearTimeout(timers[which]);
+        commitInput(which);
+      });
+      input.addEventListener('keydown', function (e) {
+        if (e.key !== 'Enter') return;
+        e.preventDefault();
+        clearTimeout(timers[which]);
+        commitInput(which);
+        input.blur();
+      });
+    });
   }
 
   function toggleInList(list, value) {
@@ -2927,16 +3191,10 @@
 
   function renderFilterChips() {
     renderRegionChips();
+    renderPricePresets();
+    renderPriceRange();
 
-    var html = PRICE_BANDS.map(function (b) {
-      var n = CAFES.filter(function (c) { return b.test(c.price); }).length;
-      var on = state.prices.indexOf(b.key) !== -1;
-      return '<button class="chip' + (on ? ' is-active' : '') + '" type="button" data-price="' + esc(b.key) + '" aria-pressed="' + on + '">' +
-        esc(b.label) + '<span class="chip__count">' + n + '</span></button>';
-    }).join('');
-    $('#priceChips').innerHTML = html;
-
-    html = MOODS.map(function (m) {
+    var html = MOODS.map(function (m) {
       var n = CAFES.filter(function (c) { return c.moods.indexOf(m.key) !== -1; }).length;
       var on = state.moods.indexOf(m.key) !== -1;
       return '<button class="chip' + (on ? ' is-active' : '') + '" type="button" data-mood="' + esc(m.key) + '" aria-pressed="' + on + '">' +
@@ -2982,7 +3240,7 @@
     return CAFES.filter(function (cafe) {
       if (state.area && cafe.area !== state.area) return false;
       if (state.district && cafe.district !== state.district) return false;
-      if (state.prices.length && state.prices.indexOf(priceBandOf(cafe.price).key) === -1) return false;
+      if (!priceInRange(cafe.price, state.priceMin, state.priceMax)) return false;
       if (state.moods.length && !cafe.moods.some(function (m) { return state.moods.indexOf(m) !== -1; })) return false;
       if (state.menuCat && (cafe.menuCats || []).indexOf(state.menuCat) === -1) return false;
       if (tagKeys.length) {
@@ -3060,9 +3318,7 @@
     if (state.tags.length) bits.push(state.tags.map(function (t) { return '#' + tagLabel(t); }).join(' '));
     if (state.district) bits.push(state.area + ' ' + state.district);
     else if (state.area) bits.push(state.area + ' 전체');
-    state.prices.forEach(function (p) {
-      PRICE_BANDS.forEach(function (b) { if (b.key === p) bits.push(b.short); });
-    });
+    if (!priceRangeIsFull()) bits.push(won(state.priceMin) + ' ~ ' + won(state.priceMax));
     state.moods.forEach(function (k) {
       MOODS.forEach(function (m) { if (m.key === k) bits.push(m.label); });
     });
@@ -5907,7 +6163,21 @@
       state.district = ds.district === '전체' ? '' : ds.district;
       renderFilterChips(); renderGrid(); return;
     }
-    if (ds.price) { toggleInList(state.prices, ds.price); renderFilterChips(); renderGrid(); return; }
+    if (ds.price) {
+      var preset = null;
+      for (var pi = 0; pi < PRICE_PRESETS.length; pi += 1) {
+        if (PRICE_PRESETS[pi].key === ds.price) preset = PRICE_PRESETS[pi];
+      }
+      if (preset) {
+        // 이미 고른 빠른 선택을 한 번 더 누르면 전체 범위로 되돌립니다
+        if (preset.key !== 'all' && state.priceMin === preset.min && state.priceMax === preset.max) {
+          setPriceRange(PRICE_RANGE.min, PRICE_RANGE.max);
+        } else {
+          setPriceRange(preset.min, preset.max);
+        }
+      }
+      renderFilterChips(); renderGrid(); return;
+    }
     if (ds.mood) { toggleInList(state.moods, ds.mood); renderFilterChips(); renderGrid(); return; }
     if (ds.menuCat) {
       state.menuCat = (ds.menuCat === '전체' || state.menuCat === ds.menuCat) ? '' : ds.menuCat;
@@ -6193,7 +6463,8 @@
       state.query = '';
       state.area = '';
       state.district = '';
-      state.prices = [];
+      state.priceMin = PRICE_RANGE.min;
+      state.priceMax = PRICE_RANGE.max;
       state.moods = [];
       state.menuCat = '';
       state.tags = [];
@@ -6295,6 +6566,7 @@
     var session = store.get('session');
     if (session && session.id && session.nick) state.session = session;
 
+    bindPriceRange();
     renderAll();
     initHeroSlides();
 

@@ -240,7 +240,7 @@
         <div>
           <p class="eyebrow">조건 검색 · Filter</p>
           <h1 class="page-head__title">카페 찾기</h1>
-          <p class="page-head__desc">권역을 고르면 세부 지역이 나타납니다. 지역·가격대·분위기를 조합하거나, 사람들이 남긴 #해시태그로 찾아보세요. 사진을 올려 비슷한 카페를 찾을 수도 있습니다. 카드를 누르면 리뷰와 상세 정보가 열립니다. 목록과 지도 중 편한 보기로 전국 46곳을 볼 수 있어요.</p>
+          <p class="page-head__desc">권역을 고르면 세부 지역이 나타납니다. 지역·가격대·분위기를 조합하거나, 사람들이 남긴 #해시태그로 찾아보세요. 가격대는 바의 두 손잡이를 끌어 원하는 금액 범위로 직접 좁힐 수 있습니다. 사진을 올려 비슷한 카페를 찾을 수도 있습니다. 카드를 누르면 리뷰와 상세 정보가 열립니다. 목록과 지도 중 편한 보기로 전국 46곳을 볼 수 있어요.</p>
         </div>
         <button class="link link--arrow" type="button" data-view="home" data-scroll="taste">취향으로 추천받기</button>
       </header>
@@ -323,9 +323,50 @@
             </div>
           </div>
         </div>
-        <div class="filters__row">
-          <span class="filters__label">가격대</span>
-          <div class="chips" id="priceChips" role="group" aria-label="가격대 필터"></div>
+        <div class="filters__row filters__row--price">
+          <span class="filters__label" id="priceLabel">가격대</span>
+          <div class="pricerange" id="priceRange">
+            <div class="pricerange__top">
+              <p class="pricerange__value" id="priceRangeValue" aria-live="polite">
+                <b id="priceMinText">3,000원</b>
+                <span class="pricerange__tilde" aria-hidden="true">~</span>
+                <b id="priceMaxText">13,000원</b>
+                <span class="pricerange__count" id="priceRangeCount">카페 46곳</span>
+              </p>
+              <div class="pricerange__manual">
+                <label class="sr-only" for="priceMinInput">최소 가격 직접 입력(원)</label>
+                <input class="pricerange__num" id="priceMinInput" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="7" value="3,000" aria-label="최소 가격(원)">
+                <span class="pricerange__unit">원</span>
+                <span class="pricerange__dash" aria-hidden="true">~</span>
+                <label class="sr-only" for="priceMaxInput">최대 가격 직접 입력(원)</label>
+                <input class="pricerange__num" id="priceMaxInput" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="7" value="13,000" aria-label="최대 가격(원)">
+                <span class="pricerange__unit">원</span>
+              </div>
+            </div>
+
+            <div class="pricerange__bar" id="priceBar">
+              <div class="pricerange__rail" aria-hidden="true"></div>
+              <div class="pricerange__fill" id="priceFill" aria-hidden="true"></div>
+              <div class="pricerange__thumb pricerange__thumb--min" id="priceThumbMin" role="slider" tabindex="0"
+                   aria-label="최소 가격" aria-valuemin="3000" aria-valuemax="13000" aria-valuenow="3000" aria-valuetext="3,000원">
+                <span class="pricerange__bubble" id="priceBubbleMin" aria-hidden="true">3,000원</span>
+              </div>
+              <div class="pricerange__thumb pricerange__thumb--max" id="priceThumbMax" role="slider" tabindex="0"
+                   aria-label="최대 가격" aria-valuemin="3000" aria-valuemax="13000" aria-valuenow="13000" aria-valuetext="13,000원">
+                <span class="pricerange__bubble" id="priceBubbleMax" aria-hidden="true">13,000원</span>
+              </div>
+            </div>
+
+            <div class="pricerange__scale" aria-hidden="true">
+              <span id="priceScaleMin">3,000원</span>
+              <span id="priceScaleMax">13,000원</span>
+            </div>
+
+            <div class="pricerange__foot">
+              <div class="chips chips--price" id="priceChips" role="group" aria-label="가격대 빠른 선택"></div>
+              <p class="pricerange__hint">대표 메뉴 1잔·1개 가격 기준 · 500원 단위로 맞춰집니다</p>
+            </div>
+          </div>
         </div>
         <div class="filters__row">
           <span class="filters__label">분위기</span>
