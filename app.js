@@ -1733,7 +1733,7 @@
     { id: 'r128', cafeId: 'c46', nick: '인스타감성', rating: 4, purpose: '휴식', text: '처음엔 성산일출봉 뷰 때문에 갔는데, 크루아상가 생각보다 좋았습니다. 다만 주말 오후에는 사람이 많아요.', createdAt: '2026-11-21T11:26:00' },
     { id: 'r129', cafeId: 'c46', nick: '커피콩', rating: 4, purpose: '휴식', text: '주말에 다시 다녀왔는데 성산일출봉 뷰는 여전했고 아메리카노 맛도 그대로였습니다. #휴식 #모던', createdAt: '2026-11-21T11:26:00' },
     { id: 'r130', cafeId: 'c56', nick: '새이', userId: 'seed-saeyi', rating: 5, purpose: '조용한 휴식', text: '행궁동 테르소. 고양이 두 마리가 나란히 앉아 있을 때가 제일 예뻤어요. 수플레 나오는 20분 동안 구경했습니다.', createdAt: '2026-12-10T15:40:00', photo: 'assets/visit-11.jpg'},
-    { id: 'r131', cafeId: 'c56', nick: '새이', userId: 'seed-saeyi', rating: 5, purpose: '조용한 휴식', text: '창가에 앉은 고양이가 손 내밀면 코인사를 해 줘요. 커피 식기 전에 사진부터 찍었습니다.', createdAt: '2026-12-10T15:52:00'},
+    { id: 'r131', cafeId: 'c56', nick: '새이', userId: 'seed-saeyi', rating: 5, purpose: '조용한 휴식', text: '창가에 앉은 고양이가 손 내밀면 코인사를 해 줘요. 커피 식기 전에 사진부터 찍었습니다.', createdAt: '2026-12-10T15:52:00', photo: ''},
     { id: 'r132', cafeId: 'c56', nick: '새이', userId: 'seed-saeyi', rating: 4, purpose: '감성 사진', text: '입구 화분 선반. 골목 안쪽이라 지나가다 놓치기 쉬운데, 문 앞부터 예뻐요.', createdAt: '2026-12-10T16:05:00'},
     { id: 'r133', cafeId: 'c57', nick: '새이', userId: 'seed-saeyi', rating: 5, purpose: '디저트', text: '썸머나츠 트레이. 케이크도 컵도 전부 키티라서 먹기 전에 사진만 열 장 찍었어요.', createdAt: '2026-12-11T11:20:00', photo: 'assets/visit-14.jpg'},
     { id: 'r134', cafeId: 'c49', nick: '새이', userId: 'seed-saeyi', rating: 5, purpose: '조용한 휴식', text: '3단 트레이 애프터눈티. 찻잔까지 꽃무늬라서 테이블만 계속 찍게 됩니다.', createdAt: '2026-12-10T13:10:00'},
