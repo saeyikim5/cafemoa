@@ -154,6 +154,9 @@
     { key: 'group', label: '소모임', phrase: '여럿이 앉을 수 있는 넓은 테이블' }
   ];
 
+  // 메뉴 카테고리 필터 (카페 찾기)
+  var MENU_CATEGORIES = ['커피', '차', '베이커리', '디저트'];
+
   // 편의시설
   var AMENITIES = [
     { key: 'outlet', label: '콘센트' },
@@ -1254,6 +1257,50 @@
     }
   ];
 
+  /* --- 카페 사진 출처 (assets/photo-sources.txt 기준 · 2026년 12월 11일 확인) ---
+     직접 방문해 찍은 사진(assets/visit-01~10.jpg) 9곳은 '직접 촬영',
+     나머지 37곳은 카카오맵 · 네이버 블로그 · 티스토리 블로그에 공개된 매장 사진입니다.
+     상세 모달의 사진 출처 표시와 푸터 '사진 출처 보기' 모달이 이 표를 함께 씁니다. */
+  var PHOTO_SOURCES = {
+    'cafe-12.jpg': { place: '어반플랜트 합정', site: '카카오맵', url: 'http://t1.kakaocdn.net/local/kakaomapPhoto/review/da5057a9a76e6fdcf7f68bcbf78ef9a9a188c46e' },
+    'cafe-02.jpg': { place: '센트럴사이트 연남점', site: '카카오맵', url: 'http://t1.kakaocdn.net/mystore/C5827D1AD46A410682A8EE3ED0588D03' },
+    'cafe-07.jpg': { place: '카페공명 망원책빵', site: '카카오맵', url: 'http://t1.kakaocdn.net/mystore/3EAFD91D1C7F44A1B013867DFDDACC73' },
+    'cafe-17.jpg': { place: '커피볶는여자', site: '카카오맵', url: 'http://t1.kakaocdn.net/local/kakaomapPhoto/review/1616e16ba4e4fe69bc736e09db911195a69b730b' },
+    'cafe-01.jpg': { place: '센터커피 서울숲점', site: '티스토리 블로그', url: 'https://now-only-now.tistory.com/459', url2: 'https://quack.tistory.com' },
+    'cafe-13.jpg': { place: '성수동대림창고갤러리', site: '카카오맵', url: 'http://t1.kakaocdn.net/local/kakaomapPhoto/review/0418479efe297e2fd824fbac8d63202fd9b0efd3' },
+    'cafe-04.jpg': { place: '어니언 성수', site: '네이버 블로그', url: 'https://postfiles.pstatic.net/MjAyNjExMjhfMTI4/MDAxNzk1ODUyNzU3NDg4.rDx4u4_6ghkBpgOPYMIWxcejcY60OCxaS3ZEpo0JYtcg.C4UYjvFO8ZWxmDOHeKUeLZRiZRuDaNLzUpqrRzVMrcUg.JPEG/IMG_4884.jpeg' },
+    'cafe-03.jpg': { place: '까치화방플라워마켓 강남점', site: '네이버 블로그', url: 'https://postfiles.pstatic.net/MjAyNjEwMjRfNyAg/MDAxNzkyODM2NjEwOTUy.WwO_48au7x1PnBbQgJ2NUi4Wob9KPyMoTwXap1UCWx4g.-5DCNOSIopX850iAsMqbouNIoo8ZF3g7-2aEhfYtmr4g.JPEG/SE-e13c8620-95f0-4cc5-b9ee-39af74b5bc94.jpg' },
+    'cafe-09.jpg': { place: '기욤 청담점', site: '카카오맵', url: 'http://t1.kakaocdn.net/local/kakaomapPhoto/review/7866c3229faf2cf0fd5f704250e87870214f816f' },
+    'cafe-10.jpg': { place: '정이있는차', site: '카카오맵', url: 'http://t1.kakaocdn.net/local/kakaomapPhoto/review/413129a98b9ac7b328416e1a1e1950662a029081' },
+    'cafe-05.jpg': { place: '나무사이로', site: '카카오맵', url: 'http://t1.kakaocdn.net/mystore/EFBAC7475A3440508727B606E715863C' },
+    'cafe-11.jpg': { place: 'NOOP PIZZA', site: '카카오맵', url: 'http://t1.kakaocdn.net/mystore/5A400D9EE15242C1824E77D866F2AE23' },
+    'cafe-16.jpg': { place: '마일스톤 커피 한남', site: '카카오맵', url: 'http://t1.kakaocdn.net/local/kakaomapPhoto/review/897feab8e55a147995800e16fa8f993a4831e9f0' },
+    'cafe-06.jpg': { place: '타자기', site: '카카오맵', url: 'http://t1.kakaocdn.net/mystore/8C6F595241C343898C699EBA05BF4928' },
+    'cafe-18.jpg': { place: '카페랄로 판교점', site: '네이버 블로그', url: 'https://postfiles.pstatic.net/MjAyNjEyMDhfNTQg/MDAxNzk2NjYxMTY5ODk0.ev_PR8TkrJKHzbWKqNROM0Gcfwm2z5_DjBDekza-7f4g.3s-UC0Y2Y-3CmJIvn108rGa2_IEl5FMGACpod3Q8YLQg.JPEG/22_20261207_102551.jpg' },
+    'cafe-19.jpg': { place: '플링크 판교점', site: '카카오맵', url: 'http://t1.kakaocdn.net/mystore/63A70FB20AB0489AA029358965F2B2A6' },
+    'cafe-20.jpg': { place: '경안당', site: '카카오맵', url: 'http://t1.kakaocdn.net/local/kakaomapPhoto/review/d450bc85ca088f03d738ac9077ed186e30b1c97f' },
+    'cafe-21.jpg': { place: '파르코니도', site: '카카오맵', url: 'http://t1.kakaocdn.net/local/kakaomapPhoto/review/00a9759a4ea31790fe2e00b93efe375f5d99c086' },
+    'cafe-22.jpg': { place: '테라로사 서종점', site: '카카오맵', url: 'http://t1.kakaocdn.net/local/kakaomapPhoto/review/7a685e35af3070612cf84f12fb5b2ee0e0b98157' },
+    'cafe-23.jpg': { place: '스탠다드 스퀘어', site: '카카오맵', url: 'http://t1.kakaocdn.net/local/kakaomapPhoto/review/b259ab6c4248df392f9f7ac5923e045fa5a8a50d' },
+    'cafe-24.jpg': { place: '카페꼼마 송도점', site: '카카오맵', url: 'http://t1.kakaocdn.net/local/kakaomapPhoto/review/fb7190b633f4f61fe0df9e39cec84232d0a12cfc' },
+    'cafe-25.jpg': { place: '팟알', site: '네이버 블로그', url: 'https://postfiles.pstatic.net/MjAyNjEyMDZfMTA0/MDAxNzk2NTE4MzYyODI0.Eg8YKqvFggDd53XvptcQBk_Rhptp5AWStlif0RZdsZ4g.kC1fhrD9K8lp0AeQRA6OwgBnzoUpIYnGG97KxmOGoNkg.JPEG/IMG%EF%BC%BF4328.JPG' },
+    'cafe-33.jpg': { place: '보사노바 커피로스터스 강릉점', site: '카카오맵', url: 'http://t1.kakaocdn.net/local/kakaomapPhoto/review/db54ac6c5c7b06d47dfa8bda8028a1078030e76d' },
+    'cafe-35.jpg': { place: '카페감자밭 본점', site: '카카오맵', url: 'http://t1.kakaocdn.net/mystore/F1C80D6DB2BD4DA1A9CFD84CD8B20724' },
+    'cafe-30.jpg': { place: '고은당', site: '카카오맵', url: 'http://t1.kakaocdn.net/local/kakaomapPhoto/review/81b53f1c9b6290484a2f03c18156a06a8005f9b1' },
+    'cafe-32.jpg': { place: '온더기와', site: '카카오맵', url: 'http://t1.kakaocdn.net/local/kakaomapPhoto/review/14bd027a076eea40046b1c649aeb62a857e0983b' },
+    'cafe-36.jpg': { place: '전망', site: '카카오맵', url: 'http://t1.kakaocdn.net/local/kakaomapPhoto/review/f500ecfe5d02b5b29cd937f125f12713f1ac5545' },
+    'cafe-37.jpg': { place: '목련을부탁해', site: '카카오맵', url: 'http://t1.kakaocdn.net/local/kakaomapPhoto/review/290450313bc924df494c37f760da343081b59f9f' },
+    'cafe-38.jpg': { place: '담양밤부리', site: '카카오맵', url: 'http://t1.kakaocdn.net/local/kakaomapPhoto/review/4e90570b25358c5c3c16da7902a73edcd78e3b90' },
+    'cafe-39.jpg': { place: '모이핀 오션점', site: '카카오맵', url: 'http://t1.kakaocdn.net/mystore/6988BCF66F824A7E94A22B29A3810519' },
+    'cafe-40.jpg': { place: '워킹홀리데이', site: '네이버 블로그', url: 'https://postfiles.pstatic.net/MjAyNjEyMDJfMTU4/MDAxNzk2MjIwNTkyODc3.gsGM1gRCK9PDI6XyNhLuvZml1rrKmLqt7WjZNhd0wpIg.zKwK4DOe8IYZSwe4BiKni1dyIKNZ_FiGPSLBdP5INCYg.JPEG/IMG%EF%BC%BF5056.JPG' },
+    'cafe-41.jpg': { place: '모모후 전포', site: '네이버 블로그', url: 'https://m.blog.naver.com/flos_davi/223711951696' },
+    'cafe-42.jpg': { place: '랑데자뷰 대구동성로점', site: '카카오맵', url: 'http://t1.kakaocdn.net/local/kakaomapPhoto/review/82c6aa34c2678a9f7a4a02db0f1df2103cd9325f' },
+    'cafe-43.jpg': { place: '청수당 경주', site: '카카오맵', url: 'http://t1.kakaocdn.net/mystore/AE1691FBA3F4485FA4C4EECEEE51CCA1' },
+    'cafe-44.jpg': { place: '오마모리 경주', site: '카카오맵', url: 'http://t1.kakaocdn.net/local/kakaomapPhoto/review/9a13405ee66b928ba8f07aceeba61a7bef8f9954' },
+    'cafe-45.jpg': { place: '제주봄날', site: '카카오맵', url: 'http://t1.kakaocdn.net/mystore/4B924F4DF9374F1292AEC7FE0916F357' },
+    'cafe-46.jpg': { place: '프릳츠 제주성산점', site: '카카오맵', url: 'http://t1.kakaocdn.net/mystore/EEFB3B975F924FC7B059C95431C4CA5C' },
+  };
+
   /* --- 카페별 취향 태그(분위기 · 함께 가는 사람)와 메뉴 ---
      기본 정보(CAFES)에 이어 붙입니다. 메뉴 첫 항목이 대표 메뉴입니다. */
   var CAFE_TASTE = {
@@ -1306,52 +1353,143 @@
   };
 
   var CAFE_MENU = {
-    c12: [{ name: '아메리카노', price: 5000 }, { name: '카페라떼', price: 5500 }, { name: '어반 오믈렛', price: 15800 }, { name: '말차 티라미수', price: 8500 }],
-    c2: [{ name: '아메리카노', price: 5000 }, { name: '카페라떼', price: 5500 }, { name: '콜드브루 바닐라크림', price: 7500 }, { name: '클래식 티라미수', price: 8500 }],
-    c48: [{ name: '시나모롤 아메리카노', price: 5500 }, { name: '시나모롤 피치소다', price: 8500 }, { name: '시나모롤 컵케이크', price: 8000 }, { name: '시나모롤 와플', price: 13000 }],
-    c49: [{ name: '애프터눈티 세트', price: 60000 }, { name: '오이 샌드위치', price: 15000 }, { name: '마리아쥬 프레르 티', price: 13000 }],
-    c6: [{ name: '공명라떼', price: 6500 }, { name: '아메리카노', price: 5000 }, { name: '고메버터 소금빵', price: 3400 }, { name: '무화과 휘낭시에', price: 3600 }],
-    c17: [{ name: '커볶라떼', price: 6000 }, { name: '아메리카노', price: 5000 }, { name: '서리테', price: 6500 }, { name: '항아리 티라미수', price: 8500 }],
-    c1: [{ name: '스윗라떼', price: 6000 }, { name: '아메리카노', price: 5000 }, { name: '쑥라떼', price: 6500 }, { name: '바스크 치즈케이크', price: 8000 }],
-    c13: [{ name: '딸기 생크림 케이크', price: 9000 }, { name: '아메리카노', price: 6500 }, { name: '카페라떼', price: 7200 }, { name: '크루아상 딸기생크림', price: 9900 }],
-    c7: [{ name: '팡도르', price: 6000 }, { name: '아메리카노', price: 5500 }, { name: '앙버터', price: 5500 }, { name: '소금빵', price: 3000 }],
-    c3: [{ name: '딸기 생크림 케이크(조각)', price: 8800 }, { name: '아메리카노', price: 4800 }, { name: '까치 라떼', price: 6300 }, { name: '까치 플라워', price: 35000 }],
-    c9: [{ name: '밀페이로얄', price: 14900 }, { name: '아메리카노', price: 8000 }, { name: '에끌레어', price: 8900 }, { name: '마카롱', price: 3900 }],
-    c10: [{ name: '떡카스테라 한과세트', price: 10000 }, { name: '커피', price: 5000 }, { name: '반건시 수정과', price: 11000 }, { name: '우유 팥빙수', price: 13000 }],
-    c4: [{ name: '아메리카노', price: 5300 }, { name: '라떼', price: 6000 }, { name: '아마레또 라떼', price: 7800 }, { name: '브라우니 쿠키', price: 5700 }],
-    c11: [{ name: '아메리카노', price: 6000 }, { name: '스무디·에이드', price: 8500 }, { name: '치즈마니아 피자', price: 21500 }, { name: '호가든 생맥주', price: 9500 }],
-    c16: [{ name: '플랫화이트', price: 5800 }, { name: '아메리카노', price: 5500 }, { name: '바스크 치즈케이크', price: 6800 }, { name: '수제 마스카포네 티라미수', price: 8500 }],
-    c5: [{ name: '초코타자기', price: 6500 }, { name: '아메리카노', price: 5000 }, { name: '바나나브레드', price: 7000 }, { name: '팬지에이드', price: 7500 }],
-    c47: [{ name: '셔벗 애플 티 에이드', price: 8500 }, { name: '헬로키티 애플 젤리소다', price: 8500 }, { name: '애플 크럼 딸기 블렌디드', price: 8500 }],
-    c18: [{ name: '카페라떼', price: 7500 }, { name: '아메리카노', price: 7000 }, { name: '랄로콤보(샌드+수프)', price: 19500 }, { name: '버섯크림피자', price: 25000 }],
-    c19: [{ name: '크로아상', price: 4700 }, { name: '아메리카노', price: 5500 }, { name: '뺑오쇼콜라', price: 5000 }, { name: '에그타르트', price: 3800 }],
-    c20: [{ name: '홍차', price: 9000 }, { name: '커피', price: 6000 }, { name: '홍차 상차림', price: 13000 }, { name: '수제 디저트', price: 6000 }],
-    c21: [{ name: '파르코슈페너', price: 5800 }, { name: '아메리카노', price: 5800 }, { name: '카페라떼', price: 6500 }, { name: '생딸기주스', price: 8500 }],
-    c22: [{ name: '아메리카노(HOT)', price: 5500 }, { name: '아메리카노(ICE)', price: 6000 }, { name: '까눌레', price: 3500 }, { name: '퀸아망', price: 4500 }],
-    c23: [{ name: '블랙슈페너', price: 6700 }, { name: '아메리카노', price: 5200 }, { name: '카페라떼', price: 5700 }, { name: '스쿱 케이크', price: 9800 }],
-    c24: [{ name: '너티 플레저', price: 7300 }, { name: '아이스 아메리카노', price: 6000 }, { name: '흑임자 크림 라떼', price: 7000 }, { name: '아포카토 프레클', price: 7300 }],
-    c50: [{ name: '키티 파르페', price: 9800 }, { name: '긍정토끼 말차갸또', price: 9000 }, { name: '에그타르트', price: 4800 }, { name: '아메리카노', price: 4000 }],
-    c25: [{ name: '팥빙수', price: 8000 }, { name: '아메리카노+카스텔라', price: 6000 }, { name: '단팥죽', price: 8000 }, { name: '나가사키 카스텔라', price: 4000 }],
-    c33: [{ name: '아메리카노', price: 5500 }, { name: '카페라떼', price: 5800 }, { name: '핸드드립 커피', price: 6500 }, { name: '상하목장 아이스크림', price: 5500 }],
-    c35: [{ name: '감자빵', price: 3300 }, { name: '아메리카노', price: 4800 }, { name: '치즈감자빵', price: 3800 }, { name: '감자라떼', price: 6000 }],
-    c55: [{ name: '어스17 아인슈페너', price: 7500 }, { name: '어스17 말차 아인슈페너', price: 8000 }, { name: '딸기라떼', price: 8000 }, { name: '아메리카노', price: 6500 }],
-    c51: [{ name: '꿈돌이 크이케', price: 13500 }, { name: '여름말랑소다', price: 7900 }, { name: '미뉴브커피', price: 7000 }, { name: '아이스 아메리카노', price: 5000 }],
-    c52: [{ name: '메론파르페', price: 10900 }, { name: '뉴 젤리소다', price: 7000 }, { name: '메론소다', price: 6000 }, { name: '바나나스플릿', price: 8500 }],
-    c53: [{ name: '꿈돌이과일파르페', price: 9500 }, { name: '꿈돌이코코아밤', price: 7500 }, { name: '카페라떼', price: 5000 }, { name: '레몬파이', price: 6500 }],
-    c54: [{ name: '딸기 빙수', price: 13000 }, { name: '바스크 치즈케이크', price: 7000 }, { name: '카페라떼', price: 4000 }, { name: '아메리카노', price: 3000 }],
-    c30: [{ name: '드립커피', price: 5900 }, { name: '대추차', price: 7500 }, { name: '쌍화탕', price: 7500 }, { name: '옛날 쑥절미 와플', price: 8900 }],
-    c32: [{ name: '쌍화차', price: 8000 }, { name: '아메리카노', price: 6000 }, { name: '에그베네딕트', price: 19000 }, { name: '버섯 리조또', price: 23000 }],
-    c36: [{ name: '아메리카노', price: 6000 }, { name: '카페라떼', price: 6500 }, { name: '라떼(녹차·오곡·흑임자)', price: 7500 }, { name: '차(레몬·자몽·유자)', price: 6500 }],
-    c37: [{ name: '핸드드립커피', price: 5500 }, { name: '아메리카노', price: 4000 }, { name: '카페라떼', price: 4500 }, { name: '흑임자 케이크', price: 6000 }],
-    c38: [{ name: '죽녹원 죽염라떼', price: 7500 }, { name: '아메리카노', price: 5500 }, { name: '밤부에이드', price: 7500 }, { name: '수제생돈까스', price: 13000 }],
-    c39: [{ name: '코코 오션 망고', price: 9300 }, { name: '아메리카노', price: 7000 }, { name: '카페라떼', price: 8300 }, { name: '핀란드의 하루', price: 8300 }],
-    c40: [{ name: '연어 에그베네딕트', price: 19000 }, { name: '아메리카노', price: 5500 }, { name: '프렌치토스트', price: 16000 }, { name: '부라타 뽀모도로 파스타', price: 18000 }],
-    c41: [{ name: '고양이 푸딩', price: 8000 }, { name: '커스터드 푸딩', price: 6000 }, { name: '미타라시 당고', price: 5000 }, { name: '키리모찌 세트', price: 8000 }],
-    c42: [{ name: '랑데자뷰', price: 7000 }, { name: '아메리카노', price: 5500 }, { name: '땅콩크림크로플', price: 9300 }, { name: '두바이크로플', price: 11600 }],
-    c43: [{ name: '말차크림우유', price: 7800 }, { name: '아이스 아메리카노', price: 5500 }, { name: '수플레 카스텔라', price: 12000 }, { name: '프로마쥬 케이크', price: 9000 }],
-    c44: [{ name: '말차빙수', price: 15000 }, { name: '말차당고세트', price: 8000 }, { name: '말차라떼', price: 8000 }, { name: '말차카스테라', price: 8000 }],
-    c45: [{ name: '아메리카노', price: 5500 }, { name: '제주감귤밀크티', price: 6500 }, { name: '당근케이크', price: 6500 }, { name: '우유 생크림 롤케이크', price: 6000 }],
-    c46: [{ name: '아메리카노', price: 5700 }, { name: '카페라테', price: 6200 }, { name: '크루아상', price: 4500 }, { name: '아몬드 파이', price: 5600 }]
+    c12: [{ name: '아메리카노', price: 5000, photo: 'americano' }, { name: '카페라떼', price: 5500, photo: 'latte' }, { name: '어반 오믈렛', price: 15800, photo: 'brunch' }, { name: '말차 티라미수', price: 8500, photo: 'cake' }, { name: '플랫화이트', price: 6000, photo: 'latte' }, { name: '버섯 크림 수프', price: 9000, photo: 'brunch' }],
+    c2: [{ name: '아메리카노', price: 5000, photo: 'americano' }, { name: '카페라떼', price: 5500, photo: 'latte' }, { name: '콜드브루 바닐라크림', price: 7500, photo: 'americano' }, { name: '클래식 티라미수', price: 8500, photo: 'cake' }, { name: '스페셜티 핸드드립', price: 7000, photo: 'americano' }, { name: '크루아상', price: 4500, photo: 'croissant' }],
+    c48: [{ name: '시나모롤 아메리카노', price: 5500, photo: 'americano' }, { name: '시나모롤 피치소다', price: 8500, photo: 'ade' }, { name: '시나모롤 컵케이크', price: 8000, photo: 'cake' }, { name: '시나모롤 와플', price: 13000, photo: 'cake' }, { name: '시나모롤 밀크티', price: 8500, photo: 'milktea' }, { name: '시나모롤 파르페', price: 9500, photo: 'parfait' }],
+    c49: [{ name: '애프터눈티 세트', price: 60000, photo: 'parfait' }, { name: '오이 샌드위치', price: 15000, photo: 'brunch' }, { name: '마리아쥬 프레르 티', price: 13000, photo: 'tea' }, { name: '스콘 세트', price: 12000, photo: 'croissant' }, { name: '얼그레이 밀크티', price: 9000, photo: 'milktea' }, { name: '딸기 타르트', price: 11000, photo: 'cake' }],
+    c6: [{ name: '공명라떼', price: 6500, photo: 'latte' }, { name: '아메리카노', price: 5000, photo: 'americano' }, { name: '고메버터 소금빵', price: 3400, photo: 'saltbread' }, { name: '무화과 휘낭시에', price: 3600, photo: 'cookie' }, { name: '핸드드립 커피', price: 6000, photo: 'americano' }, { name: '버터 스콘', price: 4500, photo: 'croissant' }],
+    c17: [{ name: '커볶라떼', price: 6000, photo: 'latte' }, { name: '아메리카노', price: 5000, photo: 'americano' }, { name: '서리테', price: 6500, photo: 'tea' }, { name: '항아리 티라미수', price: 8500, photo: 'cake' }, { name: '콜드브루', price: 6000, photo: 'americano' }, { name: '치즈케이크', price: 7500, photo: 'cheesecake' }],
+    c1: [{ name: '스윗라떼', price: 6000, photo: 'latte' }, { name: '아메리카노', price: 5000, photo: 'americano' }, { name: '쑥라떼', price: 6500, photo: 'latte' }, { name: '바스크 치즈케이크', price: 8000, photo: 'cheesecake' }, { name: '핸드드립', price: 6500, photo: 'americano' }, { name: '크루아상', price: 5000, photo: 'croissant' }],
+    c13: [{ name: '딸기 생크림 케이크', price: 9000, photo: 'cake' }, { name: '아메리카노', price: 6500, photo: 'americano' }, { name: '카페라떼', price: 7200, photo: 'latte' }, { name: '크루아상 딸기생크림', price: 9900, photo: 'croissant' }, { name: '딸기 라떼', price: 7500, photo: 'latte' }, { name: '바스크 치즈케이크', price: 8500, photo: 'cheesecake' }],
+    c7: [{ name: '팡도르', price: 6000, photo: 'saltbread' }, { name: '아메리카노', price: 5500, photo: 'americano' }, { name: '앙버터', price: 5500, photo: 'saltbread' }, { name: '소금빵', price: 3000, photo: 'saltbread' }, { name: '버터 크루아상', price: 6000, photo: 'croissant' }, { name: '얼그레이 티', price: 6000, photo: 'tea' }],
+    c3: [{ name: '딸기 생크림 케이크(조각)', price: 8800, photo: 'cake' }, { name: '아메리카노', price: 4800, photo: 'americano' }, { name: '까치 라떼', price: 6300, photo: 'latte' }, { name: '까치 케이크 세트', price: 12000, photo: 'cake' }, { name: '플라워 티', price: 8000, photo: 'tea' }],
+    c9: [{ name: '밀페이로얄', price: 14900, photo: 'cake' }, { name: '아메리카노', price: 8000, photo: 'americano' }, { name: '에끌레어', price: 8900, photo: 'cake' }, { name: '마카롱', price: 3900, photo: 'cookie' }, { name: '카페라떼', price: 8000, photo: 'latte' }, { name: '딸기 타르트', price: 9500, photo: 'cake' }],
+    c10: [{ name: '떡카스테라 한과세트', price: 10000, photo: 'cookie' }, { name: '커피', price: 5000, photo: 'americano' }, { name: '반건시 수정과', price: 11000, photo: 'tea' }, { name: '우유 팥빙수', price: 13000, photo: 'bingsu' }, { name: '대추차', price: 7000, photo: 'tea' }, { name: '인절미 케이크', price: 8000, photo: 'cake' }],
+    c4: [{ name: '아메리카노', price: 5300, photo: 'americano' }, { name: '라떼', price: 6000, photo: 'latte' }, { name: '아마레또 라떼', price: 7800, photo: 'latte' }, { name: '브라우니 쿠키', price: 5700, photo: 'cookie' }, { name: '핸드드립', price: 6000, photo: 'americano' }, { name: '버터 쿠키', price: 4000, photo: 'cookie' }],
+    c11: [{ name: '아메리카노', price: 6000, photo: 'americano' }, { name: '스무디·에이드', price: 8500, photo: 'ade' }, { name: '치즈마니아 피자', price: 21500, photo: 'brunch' }, { name: '수제 레몬에이드', price: 8000, photo: 'ade' }, { name: '브런치 플레이트', price: 18000, photo: 'brunch' }],
+    c16: [{ name: '플랫화이트', price: 5800, photo: 'latte' }, { name: '아메리카노', price: 5500, photo: 'americano' }, { name: '바스크 치즈케이크', price: 6800, photo: 'cheesecake' }, { name: '수제 마스카포네 티라미수', price: 8500, photo: 'cake' }, { name: '핸드드립', price: 6500, photo: 'americano' }, { name: '크루아상', price: 5500, photo: 'croissant' }],
+    c5: [{ name: '초코타자기', price: 6500, photo: 'latte' }, { name: '아메리카노', price: 5000, photo: 'americano' }, { name: '바나나브레드', price: 7000, photo: 'cake' }, { name: '팬지에이드', price: 7500, photo: 'ade' }, { name: '바닐라 라떼', price: 6500, photo: 'latte' }, { name: '스콘', price: 5500, photo: 'croissant' }],
+    c47: [{ name: '셔벗 애플 티 에이드', price: 8500, photo: 'ade' }, { name: '헬로키티 애플 젤리소다', price: 8500, photo: 'ade' }, { name: '애플 크럼 딸기 블렌디드', price: 8500, photo: 'smoothie' }, { name: '키티 딸기 라떼', price: 8500, photo: 'latte' }, { name: '키티 파르페', price: 9500, photo: 'parfait' }, { name: '키티 마카롱 세트', price: 9000, photo: 'cookie' }],
+    c18: [{ name: '카페라떼', price: 7500, photo: 'latte' }, { name: '아메리카노', price: 7000, photo: 'americano' }, { name: '랄로콤보(샌드+수프)', price: 19500, photo: 'brunch' }, { name: '버섯크림피자', price: 25000, photo: 'brunch' }, { name: '아이스티', price: 6500, photo: 'tea' }, { name: '크루아상', price: 5500, photo: 'croissant' }],
+    c19: [{ name: '크로아상', price: 4700, photo: 'croissant' }, { name: '아메리카노', price: 5500, photo: 'americano' }, { name: '뺑오쇼콜라', price: 5000, photo: 'croissant' }, { name: '에그타르트', price: 3800, photo: 'cake' }, { name: '카페라떼', price: 5500, photo: 'latte' }, { name: '소금빵', price: 3500, photo: 'saltbread' }],
+    c20: [{ name: '홍차', price: 9000, photo: 'tea' }, { name: '커피', price: 6000, photo: 'americano' }, { name: '홍차 상차림', price: 13000, photo: 'tea' }, { name: '수제 디저트', price: 6000, photo: 'cookie' }, { name: '대추차', price: 9000, photo: 'tea' }, { name: '약과 세트', price: 8000, photo: 'cookie' }],
+    c21: [{ name: '파르코슈페너', price: 5800, photo: 'latte' }, { name: '아메리카노', price: 5800, photo: 'americano' }, { name: '카페라떼', price: 6500, photo: 'latte' }, { name: '생딸기주스', price: 8500, photo: 'ade' }, { name: '아인슈페너', price: 6500, photo: 'latte' }, { name: '치즈케이크', price: 7500, photo: 'cheesecake' }],
+    c22: [{ name: '아메리카노(HOT)', price: 5500, photo: 'americano' }, { name: '아메리카노(ICE)', price: 6000, photo: 'americano' }, { name: '까눌레', price: 3500, photo: 'croissant' }, { name: '퀸아망', price: 4500, photo: 'croissant' }, { name: '핸드드립', price: 7000, photo: 'americano' }, { name: '스콘', price: 4000, photo: 'croissant' }],
+    c23: [{ name: '블랙슈페너', price: 6700, photo: 'latte' }, { name: '아메리카노', price: 5200, photo: 'americano' }, { name: '카페라떼', price: 5700, photo: 'latte' }, { name: '스쿱 케이크', price: 9800, photo: 'cake' }, { name: '플랫화이트', price: 6200, photo: 'latte' }, { name: '크로아상', price: 5000, photo: 'croissant' }],
+    c24: [{ name: '너티 플레저', price: 7300, photo: 'latte' }, { name: '아이스 아메리카노', price: 6000, photo: 'americano' }, { name: '흑임자 크림 라떼', price: 7000, photo: 'latte' }, { name: '아포카토 프레클', price: 7300, photo: 'latte' }, { name: '아메리카노', price: 6000, photo: 'americano' }, { name: '당근 케이크', price: 8000, photo: 'cake' }],
+    c50: [{ name: '키티 파르페', price: 9800, photo: 'parfait' }, { name: '긍정토끼 말차갸또', price: 9000, photo: 'cake' }, { name: '에그타르트', price: 4800, photo: 'cake' }, { name: '아메리카노', price: 4000, photo: 'americano' }, { name: '토끼 라떼', price: 8000, photo: 'latte' }, { name: '딸기 케이크', price: 9000, photo: 'cake' }],
+    c25: [{ name: '팥빙수', price: 8000, photo: 'bingsu' }, { name: '아메리카노+카스텔라', price: 6000, photo: 'americano' }, { name: '단팥죽', price: 8000, photo: 'pudding' }, { name: '나가사키 카스텔라', price: 4000, photo: 'cake' }, { name: '녹차', price: 6000, photo: 'tea' }, { name: '미숫가루', price: 7000, photo: 'latte' }],
+    c33: [{ name: '아메리카노', price: 5500, photo: 'americano' }, { name: '카페라떼', price: 5800, photo: 'latte' }, { name: '핸드드립 커피', price: 6500, photo: 'americano' }, { name: '상하목장 아이스크림', price: 5500, photo: 'parfait' }, { name: '콜드브루', price: 6000, photo: 'americano' }, { name: '치즈케이크', price: 7000, photo: 'cheesecake' }],
+    c35: [{ name: '감자빵', price: 3300, photo: 'saltbread' }, { name: '아메리카노', price: 4800, photo: 'americano' }, { name: '치즈감자빵', price: 3800, photo: 'saltbread' }, { name: '감자라떼', price: 6000, photo: 'latte' }, { name: '감자 수프', price: 8000, photo: 'brunch' }, { name: '감자 케이크', price: 6500, photo: 'cake' }],
+    c55: [{ name: '어스17 아인슈페너', price: 7500, photo: 'latte' }, { name: '어스17 말차 아인슈페너', price: 8000, photo: 'matcha' }, { name: '딸기라떼', price: 8000, photo: 'latte' }, { name: '아메리카노', price: 6500, photo: 'americano' }, { name: '치즈케이크', price: 8000, photo: 'cheesecake' }],
+    c51: [{ name: '꿈돌이 크이케', price: 13500, photo: 'cake' }, { name: '여름말랑소다', price: 7900, photo: 'ade' }, { name: '미뉴브커피', price: 7000, photo: 'americano' }, { name: '아이스 아메리카노', price: 5000, photo: 'americano' }, { name: '딸기 라떼', price: 7500, photo: 'latte' }, { name: '케이크', price: 8500, photo: 'cake' }],
+    c52: [{ name: '메론파르페', price: 10900, photo: 'parfait' }, { name: '뉴 젤리소다', price: 7000, photo: 'ade' }, { name: '메론소다', price: 6000, photo: 'ade' }, { name: '바나나스플릿', price: 8500, photo: 'parfait' }, { name: '아메리카노', price: 5000, photo: 'americano' }, { name: '생크림 케이크', price: 8000, photo: 'cake' }],
+    c53: [{ name: '꿈돌이과일파르페', price: 9500, photo: 'parfait' }, { name: '꿈돌이코코아밤', price: 7500, photo: 'cake' }, { name: '카페라떼', price: 5000, photo: 'latte' }, { name: '레몬파이', price: 6500, photo: 'cake' }, { name: '아메리카노', price: 4500, photo: 'americano' }, { name: '치즈케이크', price: 6500, photo: 'cheesecake' }],
+    c54: [{ name: '딸기 빙수', price: 13000, photo: 'bingsu' }, { name: '바스크 치즈케이크', price: 7000, photo: 'cheesecake' }, { name: '카페라떼', price: 4000, photo: 'latte' }, { name: '아메리카노', price: 3000, photo: 'americano' }, { name: '딸기 라떼', price: 6500, photo: 'latte' }, { name: '크로아상', price: 4500, photo: 'croissant' }],
+    c30: [{ name: '드립커피', price: 5900, photo: 'americano' }, { name: '대추차', price: 7500, photo: 'tea' }, { name: '쌍화탕', price: 7500, photo: 'tea' }, { name: '옛날 쑥절미 와플', price: 8900, photo: 'cake' }, { name: '아메리카노', price: 5500, photo: 'americano' }, { name: '인절미 케이크', price: 8000, photo: 'cake' }],
+    c32: [{ name: '쌍화차', price: 8000, photo: 'tea' }, { name: '아메리카노', price: 6000, photo: 'americano' }, { name: '에그베네딕트', price: 19000, photo: 'brunch' }, { name: '버섯 리조또', price: 23000, photo: 'brunch' }, { name: '대추차', price: 7000, photo: 'tea' }, { name: '크로아상', price: 6000, photo: 'croissant' }],
+    c36: [{ name: '아메리카노', price: 6000, photo: 'americano' }, { name: '카페라떼', price: 6500, photo: 'latte' }, { name: '라떼(녹차·오곡·흑임자)', price: 7500, photo: 'matcha' }, { name: '차(레몬·자몽·유자)', price: 6500, photo: 'tea' }, { name: '수제 케이크', price: 7000, photo: 'cake' }, { name: '크루아상', price: 5000, photo: 'croissant' }],
+    c37: [{ name: '핸드드립커피', price: 5500, photo: 'americano' }, { name: '아메리카노', price: 4000, photo: 'americano' }, { name: '카페라떼', price: 4500, photo: 'latte' }, { name: '흑임자 케이크', price: 6000, photo: 'cake' }, { name: '녹차 라떼', price: 6000, photo: 'matcha' }, { name: '케이크', price: 7000, photo: 'cake' }],
+    c38: [{ name: '죽녹원 죽염라떼', price: 7500, photo: 'latte' }, { name: '아메리카노', price: 5500, photo: 'americano' }, { name: '밤부에이드', price: 7500, photo: 'ade' }, { name: '수제생돈까스', price: 13000, photo: 'brunch' }, { name: '대나무 차', price: 7000, photo: 'tea' }, { name: '치즈케이크', price: 8000, photo: 'cheesecake' }],
+    c39: [{ name: '코코 오션 망고', price: 9300, photo: 'smoothie' }, { name: '아메리카노', price: 7000, photo: 'americano' }, { name: '카페라떼', price: 8300, photo: 'latte' }, { name: '핀란드의 하루', price: 8300, photo: 'latte' }, { name: '아이스티', price: 7000, photo: 'tea' }, { name: '케이크', price: 9000, photo: 'cake' }],
+    c40: [{ name: '연어 에그베네딕트', price: 19000, photo: 'brunch' }, { name: '아메리카노', price: 5500, photo: 'americano' }, { name: '프렌치토스트', price: 16000, photo: 'brunch' }, { name: '부라타 뽀모도로 파스타', price: 18000, photo: 'brunch' }, { name: '플랫화이트', price: 6500, photo: 'latte' }, { name: '크루아상', price: 6000, photo: 'croissant' }],
+    c41: [{ name: '고양이 푸딩', price: 8000, photo: 'pudding' }, { name: '커스터드 푸딩', price: 6000, photo: 'pudding' }, { name: '미타라시 당고', price: 5000, photo: 'cookie' }, { name: '키리모찌 세트', price: 8000, photo: 'cookie' }, { name: '말차라떼', price: 7500, photo: 'matcha' }, { name: '딸기 파르페', price: 9000, photo: 'parfait' }],
+    c42: [{ name: '랑데자뷰', price: 7000, photo: 'latte' }, { name: '아메리카노', price: 5500, photo: 'americano' }, { name: '땅콩크림크로플', price: 9300, photo: 'cake' }, { name: '두바이크로플', price: 11600, photo: 'cake' }, { name: '딸기 라떼', price: 7000, photo: 'latte' }, { name: '딸기 케이크', price: 9500, photo: 'cake' }],
+    c43: [{ name: '말차크림우유', price: 7800, photo: 'matcha' }, { name: '아이스 아메리카노', price: 5500, photo: 'americano' }, { name: '수플레 카스텔라', price: 12000, photo: 'cake' }, { name: '프로마쥬 케이크', price: 9000, photo: 'cake' }, { name: '쑥 라떼', price: 7500, photo: 'latte' }, { name: '딸기 케이크', price: 9500, photo: 'cake' }],
+    c44: [{ name: '말차빙수', price: 15000, photo: 'bingsu' }, { name: '말차당고세트', price: 8000, photo: 'cookie' }, { name: '말차라떼', price: 8000, photo: 'matcha' }, { name: '말차카스테라', price: 8000, photo: 'cake' }, { name: '말차 푸딩', price: 7000, photo: 'pudding' }, { name: '녹차 아이스크림', price: 6000, photo: 'parfait' }],
+    c45: [{ name: '아메리카노', price: 5500, photo: 'americano' }, { name: '제주감귤밀크티', price: 6500, photo: 'milktea' }, { name: '당근케이크', price: 6500, photo: 'cake' }, { name: '우유 생크림 롤케이크', price: 6000, photo: 'cake' }, { name: '제주 유자차', price: 7000, photo: 'tea' }, { name: '딸기 케이크', price: 8000, photo: 'cake' }],
+    c46: [{ name: '아메리카노', price: 6500, photo: 'americano' }, { name: '카페라떼', price: 7000, photo: 'latte' }, { name: '핸드드립', price: 7500, photo: 'americano' }, { name: '크루아상', price: 5500, photo: 'croissant' }, { name: '치즈케이크', price: 8000, photo: 'cheesecake' }, { name: '얼그레이', price: 6500, photo: 'tea' }],
+  };
+
+  /* 카페별 메뉴 카테고리 — 카페 찾기의 메뉴 카테고리 필터가 이 값을 씁니다.
+     coffee: 커피 / tea: 차 / bakery: 베이커리 / dessert: 디저트 */
+  var MENU_CATS = {
+    c12: ['커피', '차', '디저트'],
+    c2: ['커피', '베이커리', '디저트'],
+    c48: ['커피', '차', '디저트'],
+    c49: ['차', '커피', '베이커리', '디저트'],
+    c6: ['커피', '베이커리', '디저트'],
+    c17: ['커피', '디저트'],
+    c1: ['커피', '베이커리', '디저트'],
+    c13: ['커피', '차', '베이커리', '디저트'],
+    c7: ['커피', '차', '베이커리'],
+    c3: ['커피', '차', '디저트'],
+    c9: ['커피', '차', '디저트'],
+    c10: ['차', '커피', '디저트'],
+    c4: ['커피', '디저트'],
+    c11: ['커피', '차', '디저트'],
+    c16: ['커피', '베이커리', '디저트'],
+    c5: ['커피', '베이커리', '디저트'],
+    c47: ['커피', '차', '디저트'],
+    c18: ['커피', '차', '베이커리', '디저트'],
+    c19: ['커피', '베이커리', '디저트'],
+    c20: ['차', '디저트'],
+    c21: ['커피', '디저트'],
+    c22: ['커피', '베이커리'],
+    c23: ['커피', '베이커리', '디저트'],
+    c24: ['커피', '디저트'],
+    c50: ['커피', '차', '디저트'],
+    c25: ['차', '커피', '디저트'],
+    c33: ['커피', '디저트'],
+    c35: ['커피', '디저트', '베이커리'],
+    c55: ['커피', '차', '디저트'],
+    c51: ['커피', '차', '디저트'],
+    c52: ['커피', '디저트'],
+    c53: ['커피', '디저트'],
+    c54: ['커피', '베이커리', '디저트'],
+    c30: ['커피', '차', '디저트'],
+    c32: ['커피', '차', '디저트'],
+    c36: ['커피', '차', '디저트', '베이커리'],
+    c37: ['커피', '차', '디저트'],
+    c38: ['커피', '차', '디저트'],
+    c39: ['커피', '차', '디저트'],
+    c40: ['커피', '베이커리', '디저트'],
+    c41: ['커피', '차', '디저트'],
+    c42: ['커피', '디저트'],
+    c43: ['커피', '차', '디저트'],
+    c44: ['차', '커피', '디저트'],
+    c45: ['커피', '차', '디저트'],
+    c46: ['커피', '차', '베이커리', '디저트'],
+  };
+
+  /* 메뉴 사진 — 위키미디어 공용에서 내려받아 640×640으로 줄인 공용 사진 16장 */
+  var MENU_PHOTOS = {
+    americano: 'assets/menu-americano.jpg',
+    latte: 'assets/menu-latte.jpg',
+    matcha: 'assets/menu-matcha.jpg',
+    ade: 'assets/menu-ade.jpg',
+    tea: 'assets/menu-tea.jpg',
+    croissant: 'assets/menu-croissant.jpg',
+    saltbread: 'assets/menu-saltbread.jpg',
+    cake: 'assets/menu-cake.jpg',
+    cheesecake: 'assets/menu-cheesecake.jpg',
+    parfait: 'assets/menu-parfait.jpg',
+    pudding: 'assets/menu-pudding.jpg',
+    cookie: 'assets/menu-cookie.jpg',
+    bingsu: 'assets/menu-bingsu.jpg',
+    brunch: 'assets/menu-brunch.jpg',
+    milktea: 'assets/menu-milktea.jpg',
+    smoothie: 'assets/menu-smoothie.jpg'
+  };
+
+  /* 메뉴 사진 출처 — 위키미디어 공용(Wikimedia Commons) 파일, 2026년 12월 11일 확인 */
+  var MENU_SOURCES = {
+    americano: { label: '아메리카노', file: 'menu-americano.jpg', fileTitle: 'A cup of Americano in Lano Coffee (Palembang, SS).jpg', license: 'CC BY-SA 4.0', artist: 'Firzafp', url: 'https://commons.wikimedia.org/wiki/File:A_cup_of_Americano_in_Lano_Coffee_(Palembang,_SS).jpg' },
+    latte: { label: '카페라떼', file: 'menu-latte.jpg', fileTitle: 'Caffe Latte cup.jpg', license: 'CC BY-SA 4.0', artist: 'Maksym Kozlenko', url: 'https://commons.wikimedia.org/wiki/File:Caffe_Latte_cup.jpg' },
+    matcha: { label: '말차·녹차 라떼', file: 'menu-matcha.jpg', fileTitle: 'Matcha tea latte with rosetta latte art.jpg', license: 'CC BY-SA 4.0', artist: 'Irvan Ary Maulana', url: 'https://commons.wikimedia.org/wiki/File:Matcha_tea_latte_with_rosetta_latte_art.jpg' },
+    ade: { label: '에이드', file: 'menu-ade.jpg', fileTitle: 'Basil lemonade (3609257528).jpg', license: 'CC BY-SA 2.0', artist: 'dana robinson from los angeles, ca, usa', url: 'https://commons.wikimedia.org/wiki/File:Basil_lemonade_(3609257528).jpg' },
+    tea: { label: '홍차', file: 'menu-tea.jpg', fileTitle: 'Nice Cup of Black Tea.jpg', license: 'CC BY-SA 3.0', artist: 'Vanderdecken 외', url: 'https://commons.wikimedia.org/wiki/File:Nice_Cup_of_Black_Tea.jpg' },
+    croissant: { label: '크루아상', file: 'menu-croissant.jpg', fileTitle: 'PLAIN CROISSANT.jpg', license: 'CC BY-SA 4.0', artist: 'DromoTetteh', url: 'https://commons.wikimedia.org/wiki/File:PLAIN_CROISSANT.jpg' },
+    saltbread: { label: '소금빵·롤빵', file: 'menu-saltbread.jpg', fileTitle: 'Basket of rolls.jpg', license: 'Public domain', artist: 'Daniel Sone (Photographer)', url: 'https://commons.wikimedia.org/wiki/File:Basket_of_rolls.jpg' },
+    cake: { label: '케이크', file: 'menu-cake.jpg', fileTitle: 'Strawberry cream cake - Rawlab 2025-08-31.jpg', license: 'CC0', artist: 'Andy Li', url: 'https://commons.wikimedia.org/wiki/File:Strawberry_cream_cake_-_Rawlab_2025-08-31.jpg' },
+    cheesecake: { label: '치즈케이크', file: 'menu-cheesecake.jpg', fileTitle: 'Chestnut Basque Cheesecake - MOGUMOGU 2024-11-02.jpg', license: 'CC0', artist: 'Andy Li', url: 'https://commons.wikimedia.org/wiki/File:Chestnut_Basque_Cheesecake_-_MOGUMOGU_2024-11-02.jpg' },
+    parfait: { label: '파르페·아이스크림', file: 'menu-parfait.jpg', fileTitle: 'Ice cream (9050893671).jpg', license: 'CC BY 2.0', artist: 'jonsson from Göteborg, Sweden', url: 'https://commons.wikimedia.org/wiki/File:Ice_cream_(9050893671).jpg' },
+    pudding: { label: '푸딩', file: 'menu-pudding.jpg', fileTitle: 'Crème Caramel (Caramel Custard).jpg', license: 'CC BY-SA 4.0', artist: 'Donvikro', url: 'https://commons.wikimedia.org/wiki/File:Cr%C3%A8me_Caramel_(Caramel_Custard).jpg' },
+    cookie: { label: '쿠키·휘낭시에', file: 'menu-cookie.jpg', fileTitle: 'Seven maple leaf cookies on a plate.jpg', license: 'CC BY-SA 4.0', artist: 'Hannah Clover', url: 'https://commons.wikimedia.org/wiki/File:Seven_maple_leaf_cookies_on_a_plate.jpg' },
+    bingsu: { label: '빙수', file: 'menu-bingsu.jpg', fileTitle: 'Patbingsu.jpg', license: 'CC BY-SA 2.0 kr', artist: '국립국어원', url: 'https://commons.wikimedia.org/wiki/File:Patbingsu.jpg' },
+    brunch: { label: '브런치', file: 'menu-brunch.jpg', fileTitle: 'Avocado & Scrambled Egg Toast Duo.jpg', license: 'CC BY-SA 4.0', artist: 'Sannidhishetty', url: 'https://commons.wikimedia.org/wiki/File:Avocado_%26_Scrambled_Egg_Toast_Duo.jpg' },
+    milktea: { label: '밀크티', file: 'menu-milktea.jpg', fileTitle: 'Cup of Milk Tea.jpg', license: 'CC BY-SA 4.0', artist: 'Gaurav Dhwaj Khadka', url: 'https://commons.wikimedia.org/wiki/File:Cup_of_Milk_Tea.jpg' },
+    smoothie: { label: '스무디', file: 'menu-smoothie.jpg', fileTitle: 'Glass of strawberry smoothie (6828826294).jpg', license: 'CC BY 2.0', artist: 'woodleywonderworks', url: 'https://commons.wikimedia.org/wiki/File:Glass_of_strawberry_smoothie_(6828826294).jpg' },
   };
 
   /* --- 인라인 SVG 대한민국 지도 (외부 지도 API·CDN 없음) ---
@@ -1420,7 +1558,8 @@
       cafe.moods = taste.moods || [];
       cafe.companions = taste.companions || [];
     }
-    cafe.menu = CAFE_MENU[cafe.id] || [{ name: cafe.sig, price: cafe.price }];
+    cafe.menu = CAFE_MENU[cafe.id] || [{ name: cafe.sig, price: cafe.price, photo: 'americano' }];
+    cafe.menuCats = MENU_CATS[cafe.id] || ['커피'];
   });
 
   /* --- 예시 리뷰 (가상) --- */
@@ -1555,6 +1694,25 @@
     { id: 'r128', cafeId: 'c46', nick: '인스타감성', rating: 4, purpose: '휴식', text: '처음엔 성산일출봉 뷰 때문에 갔는데, 크루아상가 생각보다 좋았습니다. 다만 주말 오후에는 사람이 많아요.', createdAt: '2026-11-21T11:26:00' },
     { id: 'r129', cafeId: 'c46', nick: '커피콩', rating: 4, purpose: '휴식', text: '주말에 다시 다녀왔는데 성산일출봉 뷰는 여전했고 아메리카노 맛도 그대로였습니다. #휴식 #모던', createdAt: '2026-11-21T11:26:00' }
   ];
+
+  /* --- 사진 리뷰 · 예시 리뷰 일부에 카페 사진과 메뉴 사진을 붙입니다 (과제용 가상 데이터) ---
+     첫 리뷰에는 카페 사진(카드·상세와 같은 매장 사진), 두 번째 리뷰에는 대표 메뉴 사진을 붙여
+     리뷰 목록에서 사진이 붙은 후기와 글만 있는 후기가 섞여 보이게 했습니다. */
+  (function attachReviewPhotos() {
+    var seen = {};
+    SEED_REVIEWS.forEach(function (r) {
+      var cafe = findCafe(r.cafeId);
+      if (!cafe) return;
+      var n = seen[r.cafeId] || 0;
+      seen[r.cafeId] = n + 1;
+      if (n === 0) {
+        r.photo = cafe.img;
+      } else if (n === 1) {
+        var second = (cafe.menu || [])[1];
+        if (second && MENU_PHOTOS[second.photo]) r.photo = MENU_PHOTOS[second.photo];
+      }
+    });
+  })();
 
   /* --- 예시 커뮤니티 글 (가상) --- */
   var SEED_POSTS = [
@@ -1710,6 +1868,7 @@
     district: '',
     prices: [],
     moods: [],
+    menuCat: '',
     tags: [],
     sort: 'recommend',
     // 목록 보기 / 지도 보기 · 지도에서 찜한 카페만 보기 · 지도에서 고른 카페
@@ -1738,7 +1897,7 @@
     session: null,
     pendingAuth: null,
     modal: { type: '', cafeId: '', lastFocus: null },
-    reviewDraft: { rating: 0, purpose: '', error: '', text: '' },
+    reviewDraft: { rating: 0, purpose: '', error: '', text: '', photo: '' },
     pendingReviewDelete: null
   };
 
@@ -2724,6 +2883,17 @@
     }).join('');
     $('#moodChips').innerHTML = html;
 
+    // 메뉴 카테고리 — 카페가 실제로 다루는 메뉴(커피·차·베이커리·디저트)로 좁힙니다
+    html = '<button class="chip' + (!state.menuCat ? ' is-active' : '') + '" type="button" data-menu-cat="전체" aria-pressed="' + (!state.menuCat) + '">전체</button>' +
+      MENU_CATEGORIES.map(function (cat) {
+        var n = CAFES.filter(function (c) { return (c.menuCats || []).indexOf(cat) !== -1; }).length;
+        var on = state.menuCat === cat;
+        return '<button class="chip' + (on ? ' is-active' : '') + '" type="button" data-menu-cat="' + esc(cat) + '" aria-pressed="' + on + '">' +
+          esc(cat) + '<span class="chip__count">' + n + '</span></button>';
+      }).join('');
+    var menuCatBox = $('#menuCatChips');
+    if (menuCatBox) menuCatBox.innerHTML = html;
+
     renderHashtagFilter();
 
     var clearBtn = $('#clearSearch');
@@ -2753,6 +2923,7 @@
       if (state.district && cafe.district !== state.district) return false;
       if (state.prices.length && state.prices.indexOf(priceBandOf(cafe.price).key) === -1) return false;
       if (state.moods.length && !cafe.moods.some(function (m) { return state.moods.indexOf(m) !== -1; })) return false;
+      if (state.menuCat && (cafe.menuCats || []).indexOf(state.menuCat) === -1) return false;
       if (tagKeys.length) {
         var cafeKeys = (tagMap && tagMap[cafe.id]) || [];
         var ok = tagKeys.every(function (t) {
@@ -2834,6 +3005,7 @@
     state.moods.forEach(function (k) {
       MOODS.forEach(function (m) { if (m.key === k) bits.push(m.label); });
     });
+    if (state.menuCat) bits.push('메뉴 · ' + state.menuCat);
 
     var summary = $('#filterSummary');
     if (bits.length) {
@@ -3059,11 +3231,120 @@
      9. 카페 상세 · 리뷰
      ========================================================== */
 
+  /* 사진 출처 — assets/photo-sources.txt 와 같은 내용을 화면에서도 보여 줍니다.
+     직접 촬영(visit-*.jpg) 카페는 '직접 촬영', 외부 사진은 출처 이름과 원본 주소를 함께 적습니다. */
+  function photoSourceOf(cafe) {
+    if (!cafe || !cafe.img) return null;
+    return PHOTO_SOURCES[String(cafe.img).split('/').pop()] || null;
+  }
+
+  function hostOf(url) {
+    return String(url).replace(/^https?:\/\//, '').split('/')[0];
+  }
+
+  function photoCreditHTML(cafe) {
+    var src = photoSourceOf(cafe);
+    if (!src) {
+      return '<p class="detail__credit">' +
+        '<span class="detail__credit-label">사진 출처:</span>' +
+        '<span class="detail__credit-self">직접 촬영</span>' +
+        '</p>';
+    }
+    var links = '<a class="detail__credit-link" href="' + esc(src.url) + '" target="_blank" rel="noopener noreferrer">' +
+      esc(src.site + ' (' + src.place + ')') +
+      '<span class="detail__credit-host">' + esc(hostOf(src.url)) + '</span></a>';
+    if (src.url2) {
+      links += '<a class="detail__credit-link" href="' + esc(src.url2) + '" target="_blank" rel="noopener noreferrer">' +
+        '<span class="detail__credit-host">' + esc(hostOf(src.url2)) + '</span></a>';
+    }
+    return '<p class="detail__credit">' +
+      '<span class="detail__credit-label">사진 출처:</span>' + links +
+      '</p>';
+  }
+
+  // 푸터 '사진 출처 보기' — 46곳 전체 출처(직접 촬영 9곳 + 외부 출처 37곳)를 모달로 보여 줍니다
+  function openPhotoSources() {
+    var direct = [];
+    var external = [];
+    CAFES.forEach(function (cafe) {
+      var src = photoSourceOf(cafe);
+      if (src) external.push({ cafe: cafe, src: src });
+      else direct.push(cafe);
+    });
+
+    var directHTML = direct.map(function (cafe) {
+      return '<li class="srclist__row">' +
+        '<span class="srclist__name">' + esc(cafe.name) +
+          '<span class="srclist__tag">직접 촬영</span>' +
+        '</span>' +
+        '<span class="srclist__meta">' + esc(placeOf(cafe)) + '</span>' +
+        '</li>';
+    }).join('');
+
+    var externalHTML = external.map(function (item) {
+      var src = item.src;
+      return '<li class="srclist__row">' +
+        '<span class="srclist__name">' + esc(item.cafe.name) +
+          '<span class="srclist__site">' + esc(src.site) + '</span>' +
+        '</span>' +
+        '<span class="srclist__meta">' + esc(placeOf(item.cafe)) + ' · ' + esc(src.place) + '</span>' +
+        '<a class="srclist__url" href="' + esc(src.url) + '" target="_blank" rel="noopener noreferrer">' + esc(src.url) + '</a>' +
+        (src.url2
+          ? '<a class="srclist__url" href="' + esc(src.url2) + '" target="_blank" rel="noopener noreferrer">' + esc(src.url2) + '</a>'
+          : '') +
+        '</li>';
+    }).join('');
+
+    var total = direct.length + external.length;
+    var menuKeys = Object.keys(MENU_SOURCES);
+    var menuHTML = menuKeys.map(function (key) {
+      var m = MENU_SOURCES[key];
+      return '<li class="srclist__row srclist__row--menu">' +
+        '<span class="srclist__name">' + esc(m.label) +
+          '<span class="srclist__site">위키미디어 공용</span>' +
+        '</span>' +
+        '<span class="srclist__meta">' + esc(m.file) + ' · ' + esc(m.license) + (m.artist ? ' · ' + esc(m.artist) : '') + '</span>' +
+        '<a class="srclist__url" href="' + esc(m.url) + '" target="_blank" rel="noopener noreferrer">' + esc(m.url) + '</a>' +
+        '</li>';
+    }).join('');
+    var html = '<div class="srclist">' +
+      '<p class="srclist__lead">카페 ' + total + '곳의 대표 사진과 메뉴 사진 ' + menuKeys.length + '장의 출처입니다. 직접 방문해 찍은 사진 ' + direct.length +
+        '곳과 카카오맵·블로그 등에 공개된 외부 사진 ' + external.length + '곳, 메뉴 사진 ' + menuKeys.length + '장으로 이루어져 있습니다. 외부 사진은 원본 주소를 눌러 확인할 수 있습니다.</p>' +
+      '<section class="srclist__group">' +
+        '<div class="srclist__grouphead">' +
+          '<h3 class="srclist__grouptitle">직접 촬영</h3>' +
+          '<span class="srclist__groupn">' + direct.length + '곳</span>' +
+        '</div>' +
+        '<p class="srclist__groupnote">운영자가 직접 방문해 찍은 사진입니다. 직접 촬영 콘텐츠의 저작권은 운영자에게 있습니다.</p>' +
+        '<ul class="srclist__ul">' + directHTML + '</ul>' +
+      '</section>' +
+      '<section class="srclist__group">' +
+        '<div class="srclist__grouphead">' +
+          '<h3 class="srclist__grouptitle">외부 출처</h3>' +
+          '<span class="srclist__groupn">' + external.length + '곳</span>' +
+        '</div>' +
+        '<p class="srclist__groupnote">카카오맵 매장 사진과 방문 후기 블로그 사진을 과제용으로 인용했습니다. 원본 주소는 2026년 12월 11일 기준입니다.</p>' +
+        '<ul class="srclist__ul">' + externalHTML + '</ul>' +
+      '</section>' +
+      '<section class="srclist__group">' +
+        '<div class="srclist__grouphead">' +
+          '<h3 class="srclist__grouptitle">메뉴 사진</h3>' +
+          '<span class="srclist__groupn">' + menuKeys.length + '장</span>' +
+        '</div>' +
+        '<p class="srclist__groupnote">카페 상세의 메뉴 사진으로 쓰는 공용 사진 16장입니다. 위키미디어 공용의 자유 이용 라이선스(CC0 · CC BY · CC BY-SA) 사진을 640×640으로 줄여 사용했고, 아래에 파일명과 라이선스, 원본 주소를 적었습니다.</p>' +
+        '<ul class="srclist__ul">' + menuHTML + '</ul>' +
+      '</section>' +
+    '</div>';
+
+    openModal('사진 출처 전체 보기 (' + total + '곳)', html);
+    $('#modal').classList.add('modal--sources');
+  }
+
   function openCafeDetail(cafeId) {
     if (!findCafe(cafeId)) return;
     state.modal.type = 'cafe';
     state.modal.cafeId = cafeId;
-    state.reviewDraft = { rating: 0, purpose: '', error: '', text: '' };
+    state.reviewDraft = { rating: 0, purpose: '', error: '', text: '', photo: '' };
     renderCafeDetail(cafeId, false);
   }
 
@@ -3074,7 +3355,11 @@
     var favOn = isFavorite(cafe.id);
 
     var menuHTML = totalMenu(cafe).map(function (m, i) {
+      var pic = MENU_PHOTOS[m.photo] || MENU_PHOTOS.americano;
       return '<li class="menu__row">' +
+        '<button class="menu__thumb" type="button" data-lightbox="' + esc(pic) + '" data-lightbox-cap="' + esc(cafe.name + ' · ' + m.name) + '" aria-label="' + esc(m.name) + ' 사진 크게 보기">' +
+          '<img src="' + esc(pic) + '" alt="' + esc(m.name) + ' 사진" width="120" height="120" loading="lazy" decoding="async">' +
+        '</button>' +
         '<span class="menu__name">' + esc(m.name) + (i === 0 ? '<em class="menu__badge">대표</em>' : '') + '</span>' +
         '<span class="menu__price">' + won(m.price) + '</span>' +
         '</li>';
@@ -3106,6 +3391,11 @@
               '<span class="rv__date">' + esc(formatDate(r.createdAt)) + '</span>' +
             '</div>' +
             '<p class="rv__text">' + linkifyHashtags(r.text) + '</p>' +
+            (r.photo
+              ? '<button class="rv__photo" type="button" data-lightbox="' + esc(r.photo) + '" data-lightbox-cap="' + esc(cafe.name + ' · ' + r.nick + '님의 사진 리뷰') + '" aria-label="사진 리뷰 크게 보기">' +
+                  '<img src="' + esc(r.photo) + '" alt="' + esc(cafe.name) + ' 사진 리뷰" width="320" height="320" loading="lazy" decoding="async">' +
+                '</button>'
+              : '') +
           '</article>';
         }).join('')
       : '<p class="muted-note">아직 리뷰가 없습니다. 첫 리뷰를 남겨 보세요.</p>';
@@ -3121,6 +3411,19 @@
       return '<button class="chip chip--sm' + (on ? ' is-active' : '') + '" type="button" data-review-purpose="' + esc(p) + '" aria-pressed="' + on + '">' + esc(p) + '</button>';
     }).join('');
 
+    // 사진 리뷰 — 카페 사진과 메뉴 사진 중에서 고르거나 내 사진을 첨부할 수 있습니다
+    var presetList = [cafe.img];
+    totalMenu(cafe).forEach(function (m) {
+      var pic = MENU_PHOTOS[m.photo];
+      if (pic && presetList.indexOf(pic) === -1 && presetList.length < 5) presetList.push(pic);
+    });
+    var presetHTML = presetList.map(function (pic, i) {
+      var on = draft.photo === pic;
+      return '<button class="photopick' + (on ? ' is-on' : '') + '" type="button" data-review-photo="' + esc(pic) + '" aria-pressed="' + on + '" aria-label="리뷰 사진 선택 ' + (i + 1) + '">' +
+        '<img src="' + esc(pic) + '" alt="" width="80" height="80" loading="lazy" decoding="async">' +
+        '</button>';
+    }).join('');
+
     var reviewFormHTML = state.session
       ? '<form class="rvform" id="reviewForm" novalidate>' +
           '<p class="rvform__title">' + esc(state.session.nick) + '님의 리뷰</p>' +
@@ -3128,6 +3431,21 @@
             '<span class="rvform__starval">' + (draft.rating ? draft.rating + '.0점' : '별점 선택') + '</span>' +
           '</div>' +
           '<div class="rvform__row"><span class="rvform__label">방문 목적</span><div class="chips">' + purposeChips + '</div></div>' +
+          '<div class="rvform__photo">' +
+            '<div class="rvform__photo-head">' +
+              '<span class="rvform__label">사진 <em class="rvform__opt">선택</em></span>' +
+              '<button class="link rvform__photo-clear" type="button" data-review-photo-clear="1"' + (draft.photo ? '' : ' hidden') + '>사진 빼기</button>' +
+            '</div>' +
+            '<div class="rvform__photo-pick">' + presetHTML +
+              '<label class="photopick photopick--add" for="reviewPhotoInput">' +
+                '<span aria-hidden="true">+</span><em>내 사진</em>' +
+              '</label>' +
+            '</div>' +
+            '<input class="sr-only" id="reviewPhotoInput" type="file" accept="image/*">' +
+            '<div class="rvform__photo-preview"' + (draft.photo ? '' : ' hidden') + '>' +
+              '<img id="reviewPhotoPreview" src="' + esc(draft.photo || '') + '" alt="첨부한 리뷰 사진 미리보기">' +
+            '</div>' +
+          '</div>' +
           '<label class="sr-only" for="reviewText">리뷰 내용</label>' +
           '<textarea class="textarea" id="reviewText" maxlength="400" placeholder="어떤 점이 좋았는지 남겨 주세요. #해시태그를 넣으면 카페 찾기에서 바로 찾을 수 있어요 (5자 이상)">' + esc(draft.text || '') + '</textarea>' +
           (draft.error ? '<p class="formerror">' + esc(draft.error) + '</p>' : '') +
@@ -3148,6 +3466,7 @@
         '</div>' +
 
         '<div class="detail__body">' +
+          photoCreditHTML(cafe) +
           '<div class="detail__head">' +
             '<div class="detail__names">' +
               '<h3 class="detail__name">' + esc(cafe.name) + '</h3>' +
@@ -3199,6 +3518,39 @@
     $('#modal').classList.add('modal--detail');
   }
 
+  /* 리뷰 작성 중 화면을 다시 그릴 때 입력한 글을 잃지 않도록 임시 저장합니다 */
+  function syncReviewText() {
+    var el = $('#reviewText');
+    if (el) state.reviewDraft.text = el.value;
+  }
+
+  /* 리뷰 사진 — 고른 사진을 버튼 표시·미리보기에 바로 반영합니다(화면 다시 그리지 않음) */
+  function applyReviewPhoto(url) {
+    state.reviewDraft.photo = url || '';
+    var prev = $('#reviewPhotoPreview');
+    var wrap = $('.rvform__photo-preview');
+    if (prev) prev.src = url || '';
+    if (wrap) wrap.hidden = !url;
+    $$('[data-review-photo]').forEach(function (b) {
+      var on = b.getAttribute('data-review-photo') === url;
+      b.classList.toggle('is-on', on);
+      b.setAttribute('aria-pressed', on);
+    });
+    var clear = $('.rvform__photo-clear');
+    if (clear) clear.hidden = !url;
+  }
+
+  /* 내 사진 첨부 — 긴 변 720px 이하 JPEG로 줄여 저장 공간을 지킵니다 */
+  function readReviewPhoto(file) {
+    if (!file) return;
+    if (!/^image\//.test(file.type)) { toast('이미지 파일만 첨부할 수 있습니다'); return; }
+    resizeImage(file, 720, 0.72, function (dataUrl) {
+      if (!dataUrl) { toast('사진을 읽지 못했습니다'); return; }
+      applyReviewPhoto(dataUrl);
+      toast('리뷰 사진을 첨부했습니다');
+    });
+  }
+
   function submitReview() {
     var cafeId = state.modal.cafeId;
     var cafe = findCafe(cafeId);
@@ -3229,10 +3581,11 @@
     store.set('review:' + id, {
       id: id, cafeId: cafeId, userId: state.session.id, nick: state.session.nick,
       rating: draft.rating, purpose: draft.purpose || '', text: text,
+      photo: draft.photo || '',
       createdAt: new Date().toISOString()
     });
 
-    state.reviewDraft = { rating: 0, purpose: '', error: '', text: '' };
+    state.reviewDraft = { rating: 0, purpose: '', error: '', text: '', photo: '' };
     var newTags = hashtagsIn(text);
     toast(newTags.length ? '리뷰를 등록했습니다 · #' + newTags[0] + ' 태그로도 찾을 수 있어요' : '리뷰를 등록했습니다');
     renderCafeDetail(cafeId, true);
@@ -4928,12 +5281,34 @@
     }, 2400);
   }
 
+  /* 사진 크게 보기 — 상세 모달 위에 뜨는 사진 판(라이트박스) */
+  function openLightbox(src, caption) {
+    var box = $('#lightbox');
+    if (!box || !src) return;
+    $('#lightboxImg').src = src;
+    $('#lightboxImg').alt = caption || '사진 크게 보기';
+    var cap = $('#lightboxCap');
+    if (cap) { cap.textContent = caption || ''; cap.hidden = !caption; }
+    box.hidden = false;
+    document.body.classList.add('is-locked');
+  }
+
+  function closeLightbox() {
+    var box = $('#lightbox');
+    if (!box || box.hidden) return;
+    box.hidden = true;
+    $('#lightboxImg').removeAttribute('src');
+    if (!isModalOpen()) document.body.classList.remove('is-locked');
+  }
+
+  function isLightboxOpen() { var b = $('#lightbox'); return !!(b && !b.hidden); }
+
   function openModal(title, bodyHTML) {
     var modal = $('#modal');
     state.modal.lastFocus = document.activeElement;
     $('#modalTitle').textContent = title;
     $('#modalBody').innerHTML = bodyHTML;
-    modal.classList.remove('modal--detail');
+    modal.classList.remove('modal--detail', 'modal--sources');
     modal.hidden = false;
     document.body.classList.add('is-locked');
     setTimeout(function () {
@@ -4946,7 +5321,7 @@
     var modal = $('#modal');
     if (modal.hidden) return;
     modal.hidden = true;
-    modal.classList.remove('modal--detail');
+    modal.classList.remove('modal--detail', 'modal--sources');
     $('#modalBody').innerHTML = '';
     document.body.classList.remove('is-locked');
     state.modal.type = '';
@@ -5009,6 +5384,9 @@
     // 카페 상세
     if (ds.openCafe) { openCafeDetail(ds.openCafe); return; }
 
+    // 사진 출처 전체 보기 (푸터)
+    if (ds.photoSources) { openPhotoSources(); return; }
+
     // 즐겨찾기
     if (ds.fav) { toggleFavorite(ds.fav); return; }
 
@@ -5025,6 +5403,10 @@
     }
     if (ds.price) { toggleInList(state.prices, ds.price); renderFilterChips(); renderGrid(); return; }
     if (ds.mood) { toggleInList(state.moods, ds.mood); renderFilterChips(); renderGrid(); return; }
+    if (ds.menuCat) {
+      state.menuCat = (ds.menuCat === '전체' || state.menuCat === ds.menuCat) ? '' : ds.menuCat;
+      renderFilterChips(); renderGrid(); return;
+    }
     if (ds.tag) { toggleTag(ds.tag); renderFilterChips(); renderGrid(); return; }
     if (ds.hashtag) { searchHashtag(ds.hashtag); return; }
 
@@ -5084,16 +5466,26 @@
 
     // 리뷰 작성
     if (ds.star) {
+      syncReviewText();
       state.reviewDraft.rating = Number(ds.star);
       state.reviewDraft.error = '';
       renderCafeDetail(state.modal.cafeId, true);
       return;
     }
     if (ds.reviewPurpose) {
+      syncReviewText();
       state.reviewDraft.purpose = state.reviewDraft.purpose === ds.reviewPurpose ? '' : ds.reviewPurpose;
       renderCafeDetail(state.modal.cafeId, true);
       return;
     }
+    if (ds.reviewPhoto !== undefined) {
+      syncReviewText();
+      applyReviewPhoto(ds.reviewPhoto === state.reviewDraft.photo ? '' : ds.reviewPhoto);
+      return;
+    }
+    if (ds.reviewPhotoClear) { applyReviewPhoto(''); return; }
+    if (ds.lightbox) { openLightbox(ds.lightbox, ds.lightboxCap || ''); return; }
+    if (ds.lightboxClose !== undefined) { closeLightbox(); return; }
     if (ds.delReviewConfirm) { deleteReview(ds.delReviewConfirm); return; }
     if (ds.delReview) { askDeleteReview(ds.delReview); return; }
 
@@ -5263,6 +5655,12 @@
         renderFeedPreview();
       });
     }
+    if (el.id === 'reviewPhotoInput') {
+      var rfile = el.files && el.files[0];
+      readReviewPhoto(rfile);
+      el.value = '';
+      return;
+    }
     if (el.id === 'profileFile') {
       var pfile = el.files && el.files[0];
       if (!pfile) return;
@@ -5286,6 +5684,7 @@
       state.district = '';
       state.prices = [];
       state.moods = [];
+      state.menuCat = '';
       state.tags = [];
       state.sort = 'recommend';
       var si = $('#searchInput'); if (si) si.value = '';
@@ -5321,6 +5720,7 @@
 
   // ESC 로 모달 닫기 + 모달 안 포커스 가두기
   document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && isLightboxOpen()) { e.preventDefault(); closeLightbox(); return; }
     if (!isModalOpen()) return;
     if (e.key === 'Escape') { e.preventDefault(); closeModal(); return; }
     if (e.key === 'Tab') {
