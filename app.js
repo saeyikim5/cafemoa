@@ -2100,7 +2100,7 @@
     return CAFES.filter(function (c) { return priceInRange(c.price, lo, hi); }).length;
   }
 
-  // 범위를 바꾸고 화면(바 · 결과 목록 · 요약)을 함께 갱신합니다.
+  // 빠른 선택이 지정한 범위를 상태에 넣습니다 (두 손잡이는 최소 500원 간격 유지)
   function setPriceRange(lo, hi) {
     state.priceMin = snapPrice(lo);
     state.priceMax = snapPrice(hi);
