@@ -260,6 +260,7 @@
       price: 13000,
       priceLabel: '마리아쥬 프레르 티',
       img: 'assets/visit-03.jpg',
+      photos: ['assets/visit-03.jpg', 'assets/visit-15.jpg', 'assets/visit-16.jpg', 'assets/visit-17.jpg', 'assets/visit-18.jpg'],
       purposes: ["rest", "insta"],
       moods: ["europe", "vintage"],
       companions: ["duo"],
@@ -797,6 +798,7 @@
       price: 6500,
       priceLabel: '아메리카노',
       img: 'assets/visit-10.jpg',
+      photos: ['assets/visit-10.jpg', 'assets/visit-19.jpg', 'assets/visit-20.jpg', 'assets/visit-21.jpg'],
       purposes: ["rest", "insta"],
       moods: ["ocean", "sunlit"],
       companions: ["solo", "duo", "group"],
@@ -845,6 +847,7 @@
       price: 10900,
       priceLabel: '메론파르페',
       img: 'assets/visit-07.jpg',
+      photos: ['assets/visit-07.jpg', 'assets/visit-22.jpg', 'assets/visit-23.jpg', 'assets/visit-24.jpg'],
       purposes: ["dessert", "insta"],
       moods: ["vintage", "europe"],
       companions: ["duo", "group"],
@@ -868,6 +871,7 @@
       price: 4500,
       priceLabel: '아메리카노',
       img: 'assets/visit-08.jpg',
+      photos: ['assets/visit-08.jpg', 'assets/visit-25.jpg', 'assets/visit-26.jpg'],
       purposes: ["dessert", "rest"],
       moods: ["wood", "vintage"],
       companions: ["duo"],
@@ -1199,7 +1203,8 @@
       region: '행궁동',
       price: 5000,
       priceLabel: '아메리카노',
-      img: 'assets/visit-11.jpg',
+      img: 'assets/visit-13.jpg',
+      photos: ['assets/visit-13.jpg', 'assets/visit-12.jpg', 'assets/visit-11.jpg'],
       purposes: ["rest", "insta"],
       tags: ["고양이 있는 집", "수플레", "행궁동 골목"],
       amenities: {"outlet": false, "wifi": true, "bigtable": false, "quiet": true, "terrace": true, "latenight": false, "pet": true},
@@ -1304,7 +1309,7 @@
     c44: [{"g":[181,151,109,149,124,90,171,145,108,121,106,89,155,149,140,168,156,139,165,149,126,186,160,122,142,118,92,135,115,99,133,108,86,95,77,64,136,122,105,143,132,116,115,97,76,171,145,101,159,138,110,183,182,173,178,159,125,119,97,74,145,115,77,149,130,104,113,99,86,157,135,98,166,144,117,160,152,145,154,144,137,110,88,69,118,96,68,145,127,103,89,74,63,170,162,148,147,133,114,163,162,155,161,144,118,95,91,94,97,94,92,87,85,84,114,101,92,190,188,186,154,136,107,133,130,125,96,83,66,100,83,71,140,134,130,130,128,128,94,80,77,147,152,158,142,125,107,116,91,73,132,108,92,128,110,102,159,165,178,157,159,166,125,122,127,85,70,69,158,152,140,102,90,77,146,152,165,117,120,131,152,157,169,148,147,152,145,139,137,107,97,95],"h":[6,57,174,1,0,0,0,0,0,0,0,0,0,2,13,1,0,0,0,0,0,0,0,0],"s":[70,63,54,50,15,4,0,0],"v":[3,13,31,35,73,73,23,4]}],
     c45: [{"g":[182,185,181,179,182,180,169,171,170,190,194,192,191,196,192,181,191,190,180,193,192,165,178,178,143,161,155,141,166,166,134,156,158,153,179,178,147,177,177,150,180,181,151,181,184,132,147,150,136,148,148,120,128,134,128,113,118,126,111,113,65,62,78,93,93,106,37,38,52,90,55,45,64,61,71,46,41,53,92,35,35,77,35,39,66,52,61,69,65,76,70,65,70,96,84,83,61,58,61,107,104,105,139,134,133,173,168,165,132,109,108,147,141,145,132,129,130,159,157,155,108,105,107,136,135,138,188,193,193,169,161,159,66,46,52,102,91,95,137,124,120,141,133,129,149,113,97,139,94,82,178,114,89,165,102,76,59,43,46,107,77,70,159,110,87,146,129,120,168,80,36,159,78,41,167,81,40,198,107,62,116,43,21,153,71,44,182,90,46,159,89,51],"h":[38,154,0,0,0,0,0,0,0,0,2,9,14,3,1,2,5,3,2,1,1,2,3,13],"s":[97,60,31,12,17,17,17,3],"v":[2,39,31,27,33,67,55,2]}],
     c46: [{"g":[245,246,247,223,224,222,197,194,189,146,133,116,106,95,84,79,63,46,73,56,39,127,93,56,245,246,247,238,239,239,242,244,244,203,196,188,233,238,239,226,222,212,166,146,126,104,69,46,212,214,213,202,203,201,211,211,207,190,183,170,199,197,187,223,220,204,201,176,152,181,126,85,120,112,94,143,134,102,162,141,117,183,161,137,123,101,82,134,102,79,116,85,65,134,104,81,128,85,61,150,118,100,118,99,87,94,64,45,80,66,55,102,85,70,134,102,78,107,68,42,78,62,49,84,66,52,91,78,64,103,89,74,128,116,104,185,162,138,165,140,116,133,92,64,104,93,81,120,105,87,129,111,91,161,140,119,187,184,180,181,177,169,137,117,98,141,100,71,113,103,93,147,126,106,184,169,153,197,179,157,163,163,160,133,123,111,153,123,98,119,82,56],"h":[1,160,86,6,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],"s":[74,53,53,35,22,13,6,0],"v":[0,14,34,54,40,31,31,50]}],
-    c56: [{"g":[170,149,129,171,150,129,172,150,129,172,150,129,166,145,124,127,124,91,98,102,69,100,99,70,171,151,133,175,155,135,174,155,136,169,149,128,169,148,127,109,112,79,131,122,96,143,128,106,177,159,144,178,160,143,120,114,110,216,212,212,184,170,155,142,130,105,161,143,122,153,135,119,181,164,149,173,161,152,121,123,131,225,233,248,191,191,198,128,124,121,202,202,205,148,134,124,192,175,162,186,173,164,143,146,157,191,198,217,145,144,155,101,100,103,182,177,177,147,133,126,196,178,166,200,184,173,163,151,146,156,148,147,197,200,214,192,195,207,144,131,126,141,126,119,207,190,181,207,192,182,196,181,172,186,173,166,162,152,150,157,149,152,163,149,141,150,135,128,208,192,184,206,191,183,209,195,188,205,190,183,189,173,166,185,171,165,180,164,157,166,151,143],"h":[2,149,74,4,5,8,6,0,0,0,0,0,0,0,4,3,0,0,0,0,0,0,0,0],"s":[102,111,36,6,1,0,0,0],"v":[3,4,10,14,40,107,55,23]}, {"g":[97,93,83,125,120,112,104,97,77,108,82,67,182,143,130,108,86,85,91,75,78,90,74,77,93,86,72,87,82,67,73,68,52,104,77,62,167,134,122,133,122,125,114,104,109,100,87,92,86,81,64,94,89,69,85,80,57,110,85,69,134,105,96,193,187,196,182,185,198,174,177,192,100,94,76,109,102,81,90,79,67,131,112,103,121,105,101,215,210,215,213,206,212,213,207,214,86,78,60,96,85,68,172,159,154,215,206,206,137,125,122,210,205,208,201,199,206,210,206,214,146,135,125,220,209,209,216,208,209,183,172,168,172,160,156,160,149,143,193,185,184,203,198,204,198,186,183,205,195,195,149,139,128,96,83,77,136,120,113,163,151,144,181,171,166,181,171,167,176,160,156,148,131,125,125,109,101,130,118,116,147,138,136,150,140,134,160,149,143,184,171,164],"h":[38,113,39,28,17,0,0,0,0,0,0,0,0,0,2,1,0,0,0,0,0,0,2,17],"s":[126,68,35,17,8,1,0,0],"v":[0,13,49,36,42,42,60,13]}, {"g":[200,188,184,186,171,159,121,97,52,92,53,29,104,62,33,113,75,49,129,91,62,222,210,206,166,155,133,170,164,142,131,124,83,148,124,103,133,99,64,121,119,60,119,103,84,232,222,219,142,138,106,222,213,213,167,155,147,140,130,83,210,196,177,204,195,174,199,185,177,235,225,224,122,109,94,205,198,199,142,137,133,118,89,74,161,141,112,175,165,143,201,195,184,233,223,222,130,113,101,195,188,187,136,128,125,110,99,92,158,136,120,143,133,111,178,174,170,229,219,219,149,136,132,169,154,147,158,142,132,151,140,134,157,148,144,136,131,133,186,179,176,220,211,210,143,133,129,149,137,133,126,117,113,148,129,117,112,95,85,129,122,122,192,181,177,209,199,195,143,131,126,146,135,132,114,107,106,112,99,91,99,83,73,99,92,88,170,149,137,177,163,157],"h":[7,156,29,29,29,1,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0],"s":[130,50,32,10,14,14,5,0],"v":[0,7,17,51,67,31,44,38]}],
+    c56: [{"g":[200,188,184,186,171,159,121,97,52,92,53,29,104,62,33,113,75,49,129,91,62,222,210,206,166,155,133,170,164,142,131,124,83,148,124,103,133,99,64,121,119,60,119,103,84,232,222,219,142,138,106,222,213,213,167,155,147,140,130,83,210,196,177,204,195,174,199,185,177,235,225,224,122,109,94,205,198,199,142,137,133,118,89,74,161,141,112,175,165,143,201,195,184,233,223,222,130,113,101,195,188,187,136,128,125,110,99,92,158,136,120,143,133,111,178,174,170,229,219,219,149,136,132,169,154,147,158,142,132,151,140,134,157,148,144,136,131,133,186,179,176,220,211,210,143,133,129,149,137,133,126,117,113,148,129,117,112,95,85,129,122,122,192,181,177,209,199,195,143,131,126,146,135,132,114,107,106,112,99,91,99,83,73,99,92,88,170,149,137,177,163,157],"h":[7,156,29,29,29,1,0,0,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0],"s":[130,50,32,10,14,14,5,0],"v":[0,7,17,51,67,31,44,38]}, {"g":[97,93,83,125,120,112,104,97,77,108,82,67,182,143,130,108,86,85,91,75,78,90,74,77,93,86,72,87,82,67,73,68,52,104,77,62,167,134,122,133,122,125,114,104,109,100,87,92,86,81,64,94,89,69,85,80,57,110,85,69,134,105,96,193,187,196,182,185,198,174,177,192,100,94,76,109,102,81,90,79,67,131,112,103,121,105,101,215,210,215,213,206,212,213,207,214,86,78,60,96,85,68,172,159,154,215,206,206,137,125,122,210,205,208,201,199,206,210,206,214,146,135,125,220,209,209,216,208,209,183,172,168,172,160,156,160,149,143,193,185,184,203,198,204,198,186,183,205,195,195,149,139,128,96,83,77,136,120,113,163,151,144,181,171,166,181,171,167,176,160,156,148,131,125,125,109,101,130,118,116,147,138,136,150,140,134,160,149,143,184,171,164],"h":[38,113,39,28,17,0,0,0,0,0,0,0,0,0,2,1,0,0,0,0,0,0,2,17],"s":[126,68,35,17,8,1,0,0],"v":[0,13,49,36,42,42,60,13]}, {"g":[170,149,129,171,150,129,172,150,129,172,150,129,166,145,124,127,124,91,98,102,69,100,99,70,171,151,133,175,155,135,174,155,136,169,149,128,169,148,127,109,112,79,131,122,96,143,128,106,177,159,144,178,160,143,120,114,110,216,212,212,184,170,155,142,130,105,161,143,122,153,135,119,181,164,149,173,161,152,121,123,131,225,233,248,191,191,198,128,124,121,202,202,205,148,134,124,192,175,162,186,173,164,143,146,157,191,198,217,145,144,155,101,100,103,182,177,177,147,133,126,196,178,166,200,184,173,163,151,146,156,148,147,197,200,214,192,195,207,144,131,126,141,126,119,207,190,181,207,192,182,196,181,172,186,173,166,162,152,150,157,149,152,163,149,141,150,135,128,208,192,184,206,191,183,209,195,188,205,190,183,189,173,166,185,171,165,180,164,157,166,151,143],"h":[2,149,74,4,5,8,6,0,0,0,0,0,0,0,4,3,0,0,0,0,0,0,0,0],"s":[102,111,36,6,1,0,0,0],"v":[3,4,10,14,40,107,55,23]}],
     c57: [{"g":[165,158,157,167,163,162,171,166,167,176,169,172,180,171,177,181,171,179,183,174,182,184,177,184,157,150,148,159,155,154,164,158,160,164,158,161,168,162,168,173,167,174,176,170,178,179,171,179,149,141,139,150,145,144,150,145,144,143,138,141,150,146,150,158,152,157,163,158,165,167,162,168,137,130,124,158,147,139,157,145,145,141,126,143,147,138,131,141,132,125,151,142,140,152,143,142,191,175,160,199,180,151,192,180,163,136,125,120,156,141,134,138,121,110,169,158,153,168,155,146,215,197,182,228,209,182,195,188,175,159,144,139,126,100,97,89,74,77,91,87,90,164,151,145,220,204,198,223,208,202,226,211,203,199,185,180,203,186,181,163,135,138,124,119,126,161,150,147,227,212,206,230,215,210,230,215,210,228,213,208,225,209,206,223,206,202,219,201,196,212,194,188],"h":[33,95,86,5,0,0,0,0,0,0,0,0,0,0,0,2,2,0,7,4,1,1,2,17],"s":[197,41,14,2,1,0,0,0],"v":[0,2,12,13,56,96,36,40]}],
     c58: [{"g":[147,151,159,183,182,187,188,187,190,192,191,195,198,197,201,194,195,201,192,192,201,187,190,204,132,137,147,129,130,136,124,125,129,124,125,128,125,126,132,125,126,132,124,125,134,123,126,138,136,145,162,119,125,134,105,109,118,102,103,107,105,106,110,100,101,107,122,122,132,121,126,140,109,117,132,101,108,117,51,53,58,28,28,25,164,149,131,160,142,136,147,142,152,111,117,133,125,128,134,146,141,130,203,179,148,202,188,161,177,158,146,202,179,174,149,148,160,119,124,138,175,168,160,161,156,148,164,161,149,171,169,162,171,157,141,180,161,143,180,179,182,184,183,192,206,195,180,191,181,166,183,179,168,184,177,164,176,162,152,174,161,155,205,200,197,200,195,194,227,215,196,206,195,178,230,217,199,230,217,199,228,215,196,225,214,199,222,213,202,214,206,197],"h":[17,36,115,20,1,0,0,0,0,0,0,0,0,0,53,10,0,0,0,0,0,0,0,3],"s":[158,80,12,3,1,0,0,0],"v":[6,4,5,29,70,54,50,37]}],
   };
@@ -1728,27 +1733,28 @@
     { id: 'r128', cafeId: 'c46', nick: '인스타감성', rating: 4, purpose: '휴식', text: '처음엔 성산일출봉 뷰 때문에 갔는데, 크루아상가 생각보다 좋았습니다. 다만 주말 오후에는 사람이 많아요.', createdAt: '2026-11-21T11:26:00' },
     { id: 'r129', cafeId: 'c46', nick: '커피콩', rating: 4, purpose: '휴식', text: '주말에 다시 다녀왔는데 성산일출봉 뷰는 여전했고 아메리카노 맛도 그대로였습니다. #휴식 #모던', createdAt: '2026-11-21T11:26:00' },
     { id: 'r130', cafeId: 'c56', nick: '새이', userId: 'seed-saeyi', rating: 5, purpose: '조용한 휴식', text: '행궁동 테르소. 고양이 두 마리가 나란히 앉아 있을 때가 제일 예뻤어요. 수플레 나오는 20분 동안 구경했습니다.', createdAt: '2026-12-10T15:40:00', photo: 'assets/visit-11.jpg'},
-    { id: 'r131', cafeId: 'c56', nick: '새이', userId: 'seed-saeyi', rating: 5, purpose: '조용한 휴식', text: '창가에 앉은 고양이가 손 내밀면 코인사를 해 줘요. 커피 식기 전에 사진부터 찍었습니다.', createdAt: '2026-12-10T15:52:00', photo: 'assets/visit-12.jpg'},
-    { id: 'r132', cafeId: 'c56', nick: '새이', userId: 'seed-saeyi', rating: 4, purpose: '감성 사진', text: '입구 화분 선반. 골목 안쪽이라 지나가다 놓치기 쉬운데, 문 앞부터 예뻐요.', createdAt: '2026-12-10T16:05:00', photo: 'assets/visit-13.jpg'},
+    { id: 'r131', cafeId: 'c56', nick: '새이', userId: 'seed-saeyi', rating: 5, purpose: '조용한 휴식', text: '창가에 앉은 고양이가 손 내밀면 코인사를 해 줘요. 커피 식기 전에 사진부터 찍었습니다.', createdAt: '2026-12-10T15:52:00'},
+    { id: 'r132', cafeId: 'c56', nick: '새이', userId: 'seed-saeyi', rating: 4, purpose: '감성 사진', text: '입구 화분 선반. 골목 안쪽이라 지나가다 놓치기 쉬운데, 문 앞부터 예뻐요.', createdAt: '2026-12-10T16:05:00'},
     { id: 'r133', cafeId: 'c57', nick: '새이', userId: 'seed-saeyi', rating: 5, purpose: '디저트', text: '썸머나츠 트레이. 케이크도 컵도 전부 키티라서 먹기 전에 사진만 열 장 찍었어요.', createdAt: '2026-12-11T11:20:00', photo: 'assets/visit-14.jpg'},
-    { id: 'r134', cafeId: 'c49', nick: '새이', userId: 'seed-saeyi', rating: 5, purpose: '조용한 휴식', text: '3단 트레이 애프터눈티. 찻잔까지 꽃무늬라서 테이블만 계속 찍게 됩니다.', createdAt: '2026-12-10T13:10:00', photo: 'assets/visit-15.jpg'},
-    { id: 'r135', cafeId: 'c49', nick: '새이', userId: 'seed-saeyi', rating: 5, purpose: '감성 사진', text: '벽면 가득한 티 캐디. 마리아쥬 프레르 틴이 차곡차곡 꽂혀 있어요.', createdAt: '2026-12-10T13:24:00', photo: 'assets/visit-16.jpg'},
-    { id: 'r136', cafeId: 'c49', nick: '새이', userId: 'seed-saeyi', rating: 4, purpose: '감성 사진', text: '금색 거울과 시계가 늘어선 벽. 이 자리에 앉으면 사진이 잘 나옵니다.', createdAt: '2026-12-10T13:38:00', photo: 'assets/visit-17.jpg'},
-    { id: 'r137', cafeId: 'c49', nick: '새이', userId: 'seed-saeyi', rating: 5, purpose: '조용한 휴식', text: '찻잔과 소품이 가득한 선반. 구석구석 볼 게 많아서 한 바퀴 돌았어요.', createdAt: '2026-12-10T13:52:00', photo: 'assets/visit-18.jpg'},
-    { id: 'r138', cafeId: 'c55', nick: '새이', userId: 'seed-saeyi', rating: 5, purpose: '감성 사진', text: '어스17 잔디 마당. 소양강 쪽으로 의자가 놓여 있어요.', createdAt: '2026-12-09T16:20:00', photo: 'assets/visit-19.jpg'},
-    { id: 'r139', cafeId: 'c55', nick: '새이', userId: 'seed-saeyi', rating: 5, purpose: '조용한 휴식', text: '해 질 무렵 마당. 이 시간에 가면 하늘이 제일 예쁩니다.', createdAt: '2026-12-09T17:05:00', photo: 'assets/visit-20.jpg'},
-    { id: 'r140', cafeId: 'c55', nick: '새이', userId: 'seed-saeyi', rating: 4, purpose: '감성 사진', text: '돌담길 따라 올라오는 길. 입구부터 뷰가 시작돼요.', createdAt: '2026-12-09T17:18:00', photo: 'assets/visit-21.jpg'},
-    { id: 'r141', cafeId: 'c52', nick: '새이', userId: 'seed-saeyi', rating: 5, purpose: '감성 사진', text: '샤르망 입구 리락쿠마. 문 열자마자 사진부터 찍었습니다.', createdAt: '2026-12-09T19:10:00', photo: 'assets/visit-22.jpg'},
-    { id: 'r142', cafeId: 'c52', nick: '새이', userId: 'seed-saeyi', rating: 5, purpose: '감성 사진', text: '곰인형 가득한 방. 테이블마다 캐릭터 소품이 놓여 있어요.', createdAt: '2026-12-09T19:22:00', photo: 'assets/visit-23.jpg'},
-    { id: 'r143', cafeId: 'c52', nick: '새이', userId: 'seed-saeyi', rating: 4, purpose: '디저트', text: '캐릭터 스티커 벽. 여기서 셀카 찍는 사람이 많더라고요.', createdAt: '2026-12-09T19:35:00', photo: 'assets/visit-24.jpg'},
-    { id: 'r144', cafeId: 'c53', nick: '새이', userId: 'seed-saeyi', rating: 4, purpose: '감성 사진', text: '로크하우스 소품숍 코너. 화분과 인형이 같이 진열돼 있어요.', createdAt: '2026-12-08T18:40:00', photo: 'assets/visit-25.jpg'},
-    { id: 'r145', cafeId: 'c53', nick: '새이', userId: 'seed-saeyi', rating: 5, purpose: '감성 사진', text: '별 가랜드 걸린 창가 자리. 조명 켜지면 더 예뻐집니다.', createdAt: '2026-12-08T18:55:00', photo: 'assets/visit-26.jpg'},
+    { id: 'r134', cafeId: 'c49', nick: '새이', userId: 'seed-saeyi', rating: 5, purpose: '조용한 휴식', text: '3단 트레이 애프터눈티. 찻잔까지 꽃무늬라서 테이블만 계속 찍게 됩니다.', createdAt: '2026-12-10T13:10:00'},
+    { id: 'r135', cafeId: 'c49', nick: '새이', userId: 'seed-saeyi', rating: 5, purpose: '감성 사진', text: '벽면 가득한 티 캐디. 마리아쥬 프레르 틴이 차곡차곡 꽂혀 있어요.', createdAt: '2026-12-10T13:24:00'},
+    { id: 'r136', cafeId: 'c49', nick: '새이', userId: 'seed-saeyi', rating: 4, purpose: '감성 사진', text: '금색 거울과 시계가 늘어선 벽. 이 자리에 앉으면 사진이 잘 나옵니다.', createdAt: '2026-12-10T13:38:00'},
+    { id: 'r137', cafeId: 'c49', nick: '새이', userId: 'seed-saeyi', rating: 5, purpose: '조용한 휴식', text: '찻잔과 소품이 가득한 선반. 구석구석 볼 게 많아서 한 바퀴 돌았어요.', createdAt: '2026-12-10T13:52:00'},
+    { id: 'r138', cafeId: 'c55', nick: '새이', userId: 'seed-saeyi', rating: 5, purpose: '감성 사진', text: '어스17 잔디 마당. 소양강 쪽으로 의자가 놓여 있어요.', createdAt: '2026-12-09T16:20:00'},
+    { id: 'r139', cafeId: 'c55', nick: '새이', userId: 'seed-saeyi', rating: 5, purpose: '조용한 휴식', text: '해 질 무렵 마당. 이 시간에 가면 하늘이 제일 예쁩니다.', createdAt: '2026-12-09T17:05:00'},
+    { id: 'r140', cafeId: 'c55', nick: '새이', userId: 'seed-saeyi', rating: 4, purpose: '감성 사진', text: '돌담길 따라 올라오는 길. 입구부터 뷰가 시작돼요.', createdAt: '2026-12-09T17:18:00'},
+    { id: 'r141', cafeId: 'c52', nick: '새이', userId: 'seed-saeyi', rating: 5, purpose: '감성 사진', text: '샤르망 입구 리락쿠마. 문 열자마자 사진부터 찍었습니다.', createdAt: '2026-12-09T19:10:00'},
+    { id: 'r142', cafeId: 'c52', nick: '새이', userId: 'seed-saeyi', rating: 5, purpose: '감성 사진', text: '곰인형 가득한 방. 테이블마다 캐릭터 소품이 놓여 있어요.', createdAt: '2026-12-09T19:22:00'},
+    { id: 'r143', cafeId: 'c52', nick: '새이', userId: 'seed-saeyi', rating: 4, purpose: '디저트', text: '캐릭터 스티커 벽. 여기서 셀카 찍는 사람이 많더라고요.', createdAt: '2026-12-09T19:35:00'},
+    { id: 'r144', cafeId: 'c53', nick: '새이', userId: 'seed-saeyi', rating: 4, purpose: '감성 사진', text: '로크하우스 소품숍 코너. 화분과 인형이 같이 진열돼 있어요.', createdAt: '2026-12-08T18:40:00'},
+    { id: 'r145', cafeId: 'c53', nick: '새이', userId: 'seed-saeyi', rating: 5, purpose: '감성 사진', text: '별 가랜드 걸린 창가 자리. 조명 켜지면 더 예뻐집니다.', createdAt: '2026-12-08T18:55:00'},
     { id: 'r146', cafeId: 'c58', nick: '새이', userId: 'seed-saeyi', rating: 5, purpose: '디저트', text: '갈마동 멜로. 멜로 파르페와 딸기라떼. 파르페가 진짜 큽니다.', createdAt: '2026-12-11T14:05:00', photo: 'assets/visit-27.jpg'},
   ];
 
   /* --- 사진 리뷰 · 예시 리뷰 일부에 카페 사진과 메뉴 사진을 붙입니다 (과제용 가상 데이터) ---
      첫 리뷰에는 카페 사진(카드·상세와 같은 매장 사진), 두 번째 리뷰에는 대표 메뉴 사진을 붙여
-     리뷰 목록에서 사진이 붙은 후기와 글만 있는 후기가 섞여 보이게 했습니다. */
+     리뷰 목록에서 사진이 붙은 후기와 글만 있는 후기가 섞여 보이게 했습니다.
+     직접 방문한 카페의 추가 사진은 리뷰가 아니라 상세 상단 소개 사진 갤러리(cafe.photos)에 넣습니다. */
   (function attachReviewPhotos() {
     var seen = {};
     SEED_REVIEWS.forEach(function (r) {
@@ -1756,6 +1762,8 @@
       if (!cafe) return;
       var n = seen[r.cafeId] || 0;
       seen[r.cafeId] = n + 1;
+      // 이미 사진을 지정한 리뷰(사진 없이 두려고 빈 값으로 둔 리뷰 포함)는 건드리지 않습니다.
+      if (r.photo !== undefined) return;
       if (n === 0) {
         r.photo = cafe.img;
       } else if (n === 1) {
@@ -3681,6 +3689,114 @@
     $('#modal').classList.add('modal--sources');
   }
 
+  /* 카페 소개 사진 갤러리 — cafe.photos[0]이 대표 사진이고, 나머지는 상세 상단에서 넘겨 봅니다.
+     사진이 1장뿐인 카페는 예전처럼 대표 사진 한 장만 보여 줍니다. */
+  var gallery = { cafeId: '', index: 0, photos: [] };
+
+  function cafePhotos(cafe) {
+    var list = (cafe && cafe.photos && cafe.photos.length) ? cafe.photos.slice() : [];
+    if (cafe && cafe.img && list.indexOf(cafe.img) === -1) list.unshift(cafe.img);
+    return list;
+  }
+
+  function chevronIcon(dir) {
+    return '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+      '<path d="' + (dir === 'prev' ? 'M14.5 5 7.5 12l7 7' : 'M9.5 5l7 7-7 7') + '"/></svg>';
+  }
+
+  function detailHeroHTML(cafe, photos, favOn) {
+    var n = photos.length;
+    var region = '<span class="detail__region">' + esc(placeOf(cafe)) + '</span>';
+    var fav = '<button class="fav fav--lg' + (favOn ? ' is-on' : '') + '" type="button" data-fav="' + esc(cafe.id) + '"' +
+      ' aria-pressed="' + favOn + '" aria-label="' + esc(cafe.name) + ' 즐겨찾기">' + heartIcon() + '</button>';
+
+    if (n < 2) {
+      return '<div class="detail__hero">' +
+        '<img src="' + esc(photos[0] || cafe.img) + '" alt="' + esc(cafe.name) + ' 매장 사진" width="900" height="500">' +
+        region + fav +
+      '</div>';
+    }
+
+    var cur = photos[gallery.index] || photos[0];
+    var curCap = cafe.name + ' 소개 사진 ' + (gallery.index + 1) + ' / ' + n;
+
+    var thumbs = photos.map(function (pic, i) {
+      var on = i === gallery.index;
+      return '<button class="detail__thumb' + (on ? ' is-on' : '') + '" type="button" data-gal-to="' + i + '"' +
+        ' aria-label="' + esc(cafe.name) + ' 소개 사진 ' + (i + 1) + ' 보기"' +
+        (on ? ' aria-current="true"' : '') + '>' +
+        '<img src="' + esc(pic) + '" alt="" width="116" height="92" loading="lazy" decoding="async">' +
+      '</button>';
+    }).join('');
+
+    return '<div class="detail__gallery" id="detailGallery" data-count="' + n + '">' +
+      '<div class="detail__hero">' +
+        '<button class="detail__slide" type="button" id="detailPhoto" data-lightbox="' + esc(cur) + '" data-lightbox-cap="' + esc(curCap) + '"' +
+          ' aria-label="' + esc(cafe.name) + ' 소개 사진 ' + (gallery.index + 1) + ' 크게 보기">' +
+          '<img id="detailPhotoImg" src="' + esc(cur) + '" alt="' + esc(curCap) + '" width="900" height="500">' +
+        '</button>' +
+        region + fav +
+        '<button class="detail__nav detail__nav--prev" type="button" data-gal-prev="1" aria-label="이전 사진">' + chevronIcon('prev') + '</button>' +
+        '<button class="detail__nav detail__nav--next" type="button" data-gal-next="1" aria-label="다음 사진">' + chevronIcon('next') + '</button>' +
+        '<span class="detail__gcount" id="detailCount" aria-live="polite"><b>' + (gallery.index + 1) + '</b> / ' + n + '</span>' +
+      '</div>' +
+      '<div class="detail__thumbs" aria-label="' + esc(cafe.name) + ' 소개 사진 고르기">' + thumbs + '</div>' +
+    '</div>';
+  }
+
+  /* 갤러리 이동 — 화살표·썸네일·키보드 좌우 키로 넘기고, 처음·끝에서는 이어서 돕니다 */
+  function galleryGo(index) {
+    var root = $('#detailGallery');
+    if (!root) return;
+    var n = Number(root.getAttribute('data-count')) || 0;
+    if (n < 2) return;
+    index = ((index % n) + n) % n;
+    gallery.index = index;
+
+    var cafe = findCafe(gallery.cafeId);
+    var pics = (gallery.photos && gallery.photos.length) ? gallery.photos : [];
+    var pic = pics[index];
+    if (!cafe || !pic) return;
+
+    var cap = cafe.name + ' 소개 사진 ' + (index + 1) + ' / ' + n;
+    var img = $('#detailPhotoImg');
+    if (img) {
+      img.src = pic;
+      img.alt = cap;
+      // 캐시된 사진이어도 바뀐 것이 보이도록 짧게 페이드합니다
+      img.classList.remove('is-fadein');
+      void img.offsetWidth;
+      img.classList.add('is-fadein');
+    }
+    var btn = $('#detailPhoto');
+    if (btn) {
+      btn.setAttribute('data-lightbox', pic);
+      btn.setAttribute('data-lightbox-cap', cap);
+      btn.setAttribute('aria-label', cafe.name + ' 소개 사진 ' + (index + 1) + ' 크게 보기');
+    }
+
+    var count = $('#detailCount');
+    if (count) count.innerHTML = '<b>' + (index + 1) + '</b> / ' + n;
+
+    var strip = $('.detail__thumbs', root);
+    $$('.detail__thumb', root).forEach(function (b) {
+      var on = Number(b.getAttribute('data-gal-to')) === index;
+      b.classList.toggle('is-on', on);
+      if (on) {
+        b.setAttribute('aria-current', 'true');
+        // 썸네일 줄만 옆으로 밀어 줍니다 (모달 본문이 스크롤되어 사진이 가려지지 않도록)
+        if (strip) {
+          var br = b.getBoundingClientRect();
+          var sr = strip.getBoundingClientRect();
+          var left = br.left - sr.left + strip.scrollLeft;
+          var right = left + br.width;
+          if (left < strip.scrollLeft) strip.scrollLeft = Math.max(0, left - 8);
+          else if (right > strip.scrollLeft + strip.clientWidth) strip.scrollLeft = right - strip.clientWidth + 8;
+        }
+      } else b.removeAttribute('aria-current');
+    });
+  }
+
   function openCafeDetail(cafeId) {
     if (!findCafe(cafeId)) return;
     state.modal.type = 'cafe';
@@ -3694,6 +3810,12 @@
     if (!cafe) return;
     var s = statsOf(cafe.id);
     var favOn = isFavorite(cafe.id);
+
+    // 소개 사진 — 카페를 바꾸면 첫 장부터, 같은 카페를 다시 그리면 보던 사진을 그대로 유지합니다
+    var photos = cafePhotos(cafe);
+    if (gallery.cafeId !== cafe.id) { gallery.cafeId = cafe.id; gallery.index = 0; }
+    if (gallery.index >= photos.length) gallery.index = 0;
+    gallery.photos = photos;
 
     var menuHTML = totalMenu(cafe).map(function (m, i) {
       var pic = MENU_PHOTOS[m.photo] || MENU_PHOTOS.americano;
@@ -3800,11 +3922,7 @@
 
     var html = '' +
       '<div class="detail">' +
-        '<div class="detail__hero">' +
-          '<img src="' + esc(cafe.img) + '" alt="' + esc(cafe.name) + ' 매장 사진" width="900" height="500">' +
-          '<span class="detail__region">' + esc(placeOf(cafe)) + '</span>' +
-          '<button class="fav fav--lg' + (favOn ? ' is-on' : '') + '" type="button" data-fav="' + esc(cafe.id) + '" aria-pressed="' + favOn + '" aria-label="' + esc(cafe.name) + ' 즐겨찾기">' + heartIcon() + '</button>' +
-        '</div>' +
+        detailHeroHTML(cafe, photos, favOn) +
 
         '<div class="detail__body">' +
           photoCreditHTML(cafe) +
@@ -5698,6 +5816,9 @@
     state.modal.type = '';
     state.modal.cafeId = '';
     state.pendingReviewDelete = null;
+    // 상세를 닫으면 다음에 열 때는 소개 사진 첫 장부터 보여 줍니다
+    gallery.cafeId = '';
+    gallery.index = 0;
     if (state.modal.lastFocus && state.modal.lastFocus.focus) {
       try { state.modal.lastFocus.focus(); } catch (err) { /* 무시 */ }
     }
@@ -5769,6 +5890,11 @@
 
     // 즐겨찾기
     if (ds.fav) { toggleFavorite(ds.fav); return; }
+
+    // 카페 상세 — 소개 사진 갤러리(좌우 화살표 · 썸네일)
+    if (ds.galPrev !== undefined) { galleryGo(gallery.index - 1); return; }
+    if (ds.galNext !== undefined) { galleryGo(gallery.index + 1); return; }
+    if (ds.galTo !== undefined) { galleryGo(Number(ds.galTo)); return; }
 
     // 조건 검색 필터 — 지역(2단계) · 가격 · 분위기
     if (ds.area) {
@@ -6108,6 +6234,16 @@
     if (e.key === 'Escape' && isLightboxOpen()) { e.preventDefault(); closeLightbox(); return; }
     if (!isModalOpen()) return;
     if (e.key === 'Escape') { e.preventDefault(); closeModal(); return; }
+    // 카페 상세의 소개 사진을 키보드 좌우 키로도 넘깁니다 (리뷰 입력 중에는 그대로 둡니다)
+    if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && $('#detailGallery')) {
+      var active = document.activeElement;
+      var typing = active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.isContentEditable);
+      if (!typing) {
+        e.preventDefault();
+        galleryGo(gallery.index + (e.key === 'ArrowRight' ? 1 : -1));
+        return;
+      }
+    }
     if (e.key === 'Tab') {
       var focusables = $$('#modal button, #modal input, #modal select, #modal textarea, #modal a[href]')
         .filter(function (node) { return !node.disabled && node.offsetParent !== null; });

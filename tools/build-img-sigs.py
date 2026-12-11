@@ -38,7 +38,8 @@ VAL_BINS = 8
 # 대표 사진 외에 같은 카페의 사진이 더 있으면 함께 넣는다 (커뮤니티 '내 피드' 사진)
 EXTRA_PHOTOS = {
     "미뉴브": ["assets/visit-06.jpg"],
-    "테르소": ["assets/visit-12.jpg", "assets/visit-13.jpg"],
+    # 테르소: 대표 사진이 입구(visit-13)로 바뀌어 나머지 두 장(마당·고양이)을 더합니다
+    "테르소": ["assets/visit-12.jpg", "assets/visit-11.jpg"],
     "더 티 캐디": ["assets/visit-15.jpg", "assets/visit-16.jpg", "assets/visit-17.jpg", "assets/visit-18.jpg"],
     "어스17": ["assets/visit-19.jpg", "assets/visit-20.jpg", "assets/visit-21.jpg"],
     "샤르망": ["assets/visit-22.jpg", "assets/visit-23.jpg", "assets/visit-24.jpg"],
